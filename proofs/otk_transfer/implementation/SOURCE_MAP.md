@@ -1,0 +1,7 @@
+# OTK source map and modeling assumptions
+
+The fixed reference is SAGA revision `7372111bea150e32cee390a616849316d2780bfc`. The Provider's issuance, policy, and quota behavior maps to `reference/saga/provider/provider.py`. The receiver's one-time key lookup and consumption, ACT issuance and quota handling map to `reference/saga/agent.py`. Cryptographic primitives and the configured application quota are bound to `reference/saga/common/crypto.py` and `reference/saga/config.py`.
+
+The model simplifies registration into initially bound identities and uses ideal authenticated endpoint facts for TLS. DH, hashing, and ideal symmetric encryption stand for the corresponding key-agreement, derivation and encryption operations. The receiver observes the first application request per ACT. Same-step state and backend events represent the selected request path at the model's granularity. Concurrency, expiry and backend availability require separate evidence.
+
+`DENY_C` is receiver-only. `DENY_C_BOTH` represents explicit Provider and receiver denial in the positive and zero initial budget cases. The counterfactual zero ACT quota control is separate from a zero OTK issuance budget. [Reference source hashes](../../../reference/SOURCE_MANIFEST.json)

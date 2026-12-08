@@ -1,0 +1,23 @@
+[
+  {
+    "archive": "proofs/acp_tamarin/evidence/20261124T111257499246Z",
+    "original_files": 61,
+    "path_redactions": 17,
+    "reviewed_archive": "proofs/acp_tamarin/evidence/20261124T111257499246Z-reviewed",
+    "reviewed_files": 60
+  },
+  {
+    "archive": "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal",
+    "original_files": 121,
+    "path_redactions": 1,
+    "reviewed_archive": "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal-reviewed",
+    "reviewed_files": 110
+  },
+  {
+    "archive": "proofs/quota_validation/evidence/delivery-20261024T150331844425Z",
+    "original_files": 123,
+    "path_redactions": 25,
+    "reviewed_archive": "proofs/quota_validation/evidence/delivery-20261024T150331844425Z-reviewed",
+    "reviewed_files": 81
+  }
+]

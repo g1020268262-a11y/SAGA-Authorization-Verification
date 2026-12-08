@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--prove",
+    "--output=proofs/acp_tamarin/evidence/staging-native-20261208/da/proof.spthy",
+    "--output-json=proofs/acp_tamarin/evidence/staging-native-20261208/da/traces.json",
+    "--output-dot=proofs/acp_tamarin/evidence/staging-native-20261208/da/traces.dot",
+    "proofs/acp_tamarin/evidence/staging-native-20261208/models/da.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "elapsed_seconds": 48.547,
+  "exit_code": 0,
+  "timeout": false
+}

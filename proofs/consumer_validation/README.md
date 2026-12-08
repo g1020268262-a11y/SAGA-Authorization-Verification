@@ -1,0 +1,5 @@
+# Consumer Validation Phase 1
+
+The paper's ACP implementation results use the final historical Phase 1 run `20260926T070021921746Z-d64c8064`. A/A, D/D and D/A completed with their recorded expectations met. The historical checks used the Provider access path and the reference policy, signature and certificate checks with local fixtures and an in-memory connection. The scope ends at the consumer effects captured under those fixtures. A full TLS handshake, full message acceptance and external LLM or tool execution were outside that run's scope.
+
+This staging directory retains the fixture definitions and a provenance-linked historical result summary. Phase 1 implementation experiments were outside the staging rerun. [Historical implementation summaries](../../docs/historical-evidence/implementation-summary.json)

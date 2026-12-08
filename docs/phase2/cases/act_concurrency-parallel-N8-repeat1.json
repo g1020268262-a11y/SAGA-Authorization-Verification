@@ -1,0 +1,24 @@
+{
+  "archive": "act_concurrency",
+  "case": "parallel-N8-repeat1",
+  "event_records_read": 74,
+  "historical_checks": {
+    "backend_calls_counted_from_history": 57,
+    "event_tally_and_recorded_cumulative_total_agree": true,
+    "matches_historical_summary": true
+  },
+  "historical_observation": {
+    "N": 8,
+    "final_remaining_quota": 0,
+    "initial_quota": 50,
+    "mode": "parallel",
+    "repeat": 1,
+    "schedule_and_evidence_complete": true,
+    "total_backend_calls": 57
+  },
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_events_sha256": "dfd8077a54d403e04e8b597cc8430e464a433b543178deed9f6dc2f41fecd0a0",
+  "source_result_path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/result.json",
+  "source_result_sha256": "17b8793ec053a3e45cfe477613aee39d3e09b42b140986f58abeb421b4a0a5eb",
+  "status": "historical evidence checked without executing the reference implementation"
+}

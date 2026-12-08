@@ -1,0 +1,356 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed -2993891225904409964 with 1 worker on 24 cores with 455MB heap and 64MB offheap memory [pid: 8876] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.12.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\inputs\SagaQuotaDelivery.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Integers.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\FiniteSets.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Naturals.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module SagaQuotaDelivery
+Starting... (2026-12-08 21:30:10)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-08 21:30:10.
+Error: Invariant ReceiverQuotaSafety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Entry" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Entry" @@ c2 :> "Entry")
+
+State 2: <AEnter line 74, col 5 to line 78, col 81 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Ready" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Read" @@ c2 :> "Entry")
+
+State 3: <BCheck line 91, col 5 to line 94, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Checked" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Read" @@ c2 :> "Entry")
+
+State 4: <BSendReturn line 107, col 5 to line 112, col 72 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [open |-> TRUE, request |-> TRUE, response |-> FALSE, fault |-> "None"] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Read" @@ c2 :> "Entry")
+
+State 5: <AReceive line 126, col 5 to line 129, col 80 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Parsed" @@ c2 :> "Entry")
+
+State 6: <ACheck line 133, col 5 to line 136, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Entry")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Entry")
+
+State 7: <AEnter line 74, col 5 to line 78, col 81 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Ready")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Read")
+
+State 8: <BCheck line 91, col 5 to line 94, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Checked")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Read")
+
+State 9: <BSendReturn line 107, col 5 to line 112, col 72 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Debit")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> TRUE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Read")
+
+State 10: <AReceive line 126, col 5 to line 129, col 80 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Debit")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Parsed")
+
+State 11: <ACheck line 133, col 5 to line 136, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 1
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Debit")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Checked" @@ c2 :> "Checked")
+
+State 12: <ADebit line 149, col 5 to line 153, col 59 of module SagaQuotaDelivery>
+/\ receiverRemaining = 0
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 1,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Debit")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Debited" @@ c2 :> "Checked")
+
+State 13: <ADebit line 149, col 5 to line 153, col 59 of module SagaQuotaDelivery>
+/\ receiverRemaining = 0
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 1,
+        calls |-> 0,
+        replies |-> 0 ] @@
+  c2 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 1,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit" @@ c2 :> "Debit")
+/\ link = ( c1 :>
+      [ open |-> TRUE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "None" ] @@
+  c2 :>
+      [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"] )
+/\ faultCount = 0
+/\ senderRemaining = 1
+/\ apc = (c1 :> "Debited" @@ c2 :> "Debited")
+
+415 states generated, 209 distinct states found, 38 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).
+Finished in 01s at (2026-12-08 21:30:11)

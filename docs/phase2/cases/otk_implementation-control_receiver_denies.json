@@ -1,0 +1,19 @@
+{
+  "archive": "otk_implementation",
+  "case": "control_receiver_denies",
+  "event_records_read": 14,
+  "historical_checks": {
+    "case_matches_manifest": true
+  },
+  "historical_observation": {
+    "C_application_success_count": 0,
+    "case_id": "control_receiver_denies",
+    "execution_status": "completed",
+    "structural_checks_passed": true
+  },
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_events_sha256": "71dd292bf02638f5b1bb2d1688479de910645e740130512cd1101103a79afc2b",
+  "source_result_path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/result.json",
+  "source_result_sha256": "7def0190ced303041570078c4e53eacaf1c1d45edba09e0c6ccc6cbec6840aa0",
+  "status": "historical evidence checked without executing the reference implementation"
+}

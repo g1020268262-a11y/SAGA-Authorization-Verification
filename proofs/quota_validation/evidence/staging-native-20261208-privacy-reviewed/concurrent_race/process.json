@@ -1,0 +1,27 @@
+{
+  "command": [
+    "<JAVA_EXECUTABLE>",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Dfile.encoding=UTF-8",
+    "-cp",
+    "<TLC_JAR>",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-config",
+    "delivery_configs/concurrent_race.cfg",
+    "-metadir",
+    "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\\concurrent_race\\states",
+    "-dump",
+    "dot,actionlabels",
+    "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\\concurrent_race\\state_graph",
+    "SagaQuotaDelivery.tla"
+  ],
+  "cwd": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\\inputs",
+  "returncode": 12,
+  "seconds": 1.712788,
+  "timed_out": false
+}

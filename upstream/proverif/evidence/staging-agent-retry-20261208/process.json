@@ -1,0 +1,12 @@
+{
+  "tool": "ProVerif",
+  "invocable_argv": [
+    "proverif",
+    "upstream/proverif/agent_communication.pv"
+  ],
+  "executable_sha256": "702273912616a46919d5a2ecd0c5465cffdea9ff66296171d44d01d1700b8894",
+  "model_sha256": "e2216ad73b861110620bf413237f73ed082a70d742a3ffe392bfca07cc6d30d3",
+  "exit_code": -1,
+  "timeout": true,
+  "timeout_seconds": 240
+}

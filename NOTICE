@@ -1,0 +1,19 @@
+SAGA upstream provenance
+
+Original project: SAGA (Security Architecture for Governing Agentic Systems)
+Repository: https://github.com/gsiros/saga
+Fixed revision: 7372111bea150e32cee390a616849316d2780bfc
+License: Apache License, Version 2.0. See LICENSE.
+
+The upstream files proofs/proverif/agent_communication.pv,
+proofs/proverif/registration.pv, proofs/flake.nix and proofs/flake.lock are
+retained byte for byte under upstream/proverif/. They form the original SAGA
+security baseline.
+
+The unchanged upstream reference implementation files under reference/ are
+listed in reference/SOURCE_MANIFEST.json with their Git blob identifiers and
+SHA-256 hashes. This snapshot covers the fixed study inputs from saga/,
+agent_backend/, config.yaml and requirements.txt.
+
+Research source archive: https://github.com/g1020268262-a11y/saga
+Research source revision: d9600cb7fe62d56b59d0d207e975cb5c9f867371

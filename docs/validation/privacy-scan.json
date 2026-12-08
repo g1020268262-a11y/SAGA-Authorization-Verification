@@ -1,0 +1,49 @@
+{
+  "sensitive_candidates": [],
+  "network_address_candidates": [
+    {
+      "path": "proofs/consumer_validation/fixtures.py",
+      "counts": {
+        "loopback": 3
+      }
+    },
+    {
+      "path": "proofs/quota_validation/bootstrap.ps1",
+      "counts": {
+        "other": 1
+      }
+    },
+    {
+      "path": "proofs/quota_validation/evidence/delivery-20261024T150331844425Z-reviewed/HISTORICAL_manifest.json",
+      "counts": {
+        "other": 1
+      }
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/inputs/bootstrap.ps1",
+      "counts": {
+        "other": 1
+      }
+    },
+    {
+      "path": "reference/config.yaml",
+      "counts": {
+        "other": 3,
+        "loopback": 2
+      }
+    },
+    {
+      "path": "reference/saga/common/crypto.py",
+      "counts": {
+        "loopback": 2
+      }
+    },
+    {
+      "path": "reference/saga/provider/provider.py",
+      "counts": {
+        "unspecified": 2
+      }
+    }
+  ],
+  "binary_or_state_files": []
+}

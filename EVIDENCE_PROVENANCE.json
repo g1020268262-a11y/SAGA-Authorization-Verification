@@ -1,0 +1,1411 @@
+{
+  "act_backend_calls_by_group": {
+    "parallel-2": [
+      51,
+      51,
+      51
+    ],
+    "parallel-4": [
+      53,
+      53,
+      53
+    ],
+    "parallel-8": [
+      57,
+      57,
+      57
+    ],
+    "serial-2": [
+      50,
+      50,
+      50
+    ],
+    "serial-4": [
+      50,
+      50,
+      50
+    ],
+    "serial-8": [
+      50,
+      50,
+      50
+    ]
+  },
+  "archives": {
+    "act_concurrency": {
+      "cases_projected": 18,
+      "git_blob_sha1": "70abc645faaa79d3809d6ae85549731567ef203e",
+      "git_tracked_archive_files": 113,
+      "hash_check_counts": {
+        "git_blob_only_no_historical_manifest_entry": 1,
+        "manifest_byte_match_at_fixed_commit": 112
+      },
+      "manifest_entries": 112,
+      "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/manifest.json",
+      "required_file_count": 74,
+      "required_files_missing": [],
+      "sha256": "73e585a781faadf203030aa5f2379d27648317c464596c90dbfea5fd5e87ea08"
+    },
+    "consumer_phase1": {
+      "cases_projected": 3,
+      "git_blob_sha1": "6ce04692026ec45d406aa441b83132e2bc5e73df",
+      "git_tracked_archive_files": 17,
+      "hash_check_counts": {
+        "git_blob_only_no_historical_manifest_entry": 1,
+        "manifest_byte_match_at_fixed_commit": 16
+      },
+      "manifest_entries": 16,
+      "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/manifest.json",
+      "required_file_count": 14,
+      "required_files_missing": [],
+      "sha256": "1eaf889371615e56123ff30af96ea3af5768ebbbbe56893e09460f3880bc5e68"
+    },
+    "otk_implementation": {
+      "cases_projected": 3,
+      "git_blob_sha1": "8f53b099de63eeb0b2739839fc9b6f73741e3947",
+      "git_tracked_archive_files": 115,
+      "hash_check_counts": {
+        "git_blob_only_no_historical_manifest_entry": 1,
+        "manifest_byte_match_at_fixed_commit": 114,
+        "manifest_byte_match_local_only": 1
+      },
+      "manifest_entries": 115,
+      "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/manifest.json",
+      "required_file_count": 15,
+      "required_files_missing": [],
+      "sha256": "52fa5ead5f02fed0f68bbc90bf02beec862beef538d7d582dcc09b764a7afe7f"
+    }
+  },
+  "baseline_files_unchanged_during_audit": 599,
+  "checked_utc": "2026-12-08T14:28:21.650741+00:00",
+  "formal_status_carried_forward": {
+    "ProVerif": {
+      "agent_communication": {
+        "attempt_count": 2,
+        "first_record_path": "upstream/proverif/evidence/staging-native-20261208/process.json",
+        "model_sha256": "e2216ad73b861110620bf413237f73ed082a70d742a3ffe392bfca07cc6d30d3",
+        "retry_record_path": "upstream/proverif/evidence/staging-agent-retry-20261208/process.json",
+        "status": "TIMEOUT / NOT COMPLETED"
+      },
+      "registration": {
+        "exit_code": 0,
+        "model": "upstream/proverif/registration.pv",
+        "model_sha256": "ccdefc05f52638e6ddc0f23eb5ed5ddd089c48f2a77d01efeb7b563defb6afb0",
+        "status": "COMPLETED",
+        "timeout": false
+      }
+    },
+    "TLC": {
+      "configuration_sha256": "b07a1d5dfe64ea7e8a889334679492a745101595438e6ada0802bb77f6cf8f79",
+      "expected_invariant": "ReceiverQuotaSafety",
+      "expected_kind": "violation",
+      "expected_outcome_observed": true,
+      "model_sha256": "1f01a07ae8e67fccad3fddfeafffa68b42ea001ef5e15ea5d8037ce745431e2b",
+      "observed_violations": [
+        "ReceiverQuotaSafety"
+      ],
+      "property_result": "violated",
+      "result_path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/concurrent_race/result.json",
+      "result_sha256": "fd221db704f2990af878ea62be2eb22e6ffa1170db83ffd64f001e073e48f423",
+      "timed_out": false
+    },
+    "implementation_tests_rerun": false,
+    "symbolic_models_rerun": false
+  },
+  "historical_context": {
+    "lf_normalized_bytes_equal": true,
+    "manifest_sha256": "5fae2339db3543165d8b59c8d1665e9bac14339ffbef89e1c8c765abe12ebae3",
+    "original_worktree_matches_manifest": true,
+    "original_worktree_sha256": "5fae2339db3543165d8b59c8d1665e9bac14339ffbef89e1c8c765abe12ebae3",
+    "sha256": "b30e83efb51a3d8e8f4b2e999b3fa4ba9746240e7b2188a8b8066a864687bcec",
+    "source_path": "output/analysis/qmax-20261020/results.json",
+    "used_as_runtime_input": false
+  },
+  "historical_projections": [
+    {
+      "archive": "consumer_phase1",
+      "case": "aa",
+      "excluded_fields": [
+        "after",
+        "assertions",
+        "before",
+        "handshake",
+        "http",
+        "token"
+      ],
+      "original_events": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/events.jsonl",
+      "original_events_sha256": "35573d4cfdad0117a5b3a6c28b211f1605fafb4a1aa9882d4fc472e975fd2d13",
+      "original_result": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/result.json",
+      "original_result_sha256": "a1f8e03e4eb377c905457338ad0bf4baf8f2427f88dfac9cc38559bc205469a8",
+      "projection": "docs/phase2/cases/consumer_phase1-aa.json",
+      "projection_sha256": "e3a910744391beb1b7284189844eb6eadd54439d7a83a4e04b49463f99459b31",
+      "raw_source_files": [
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/input.json",
+          "sha256": "0a3b62c1e5d1ed17c3d0e10b6c9374980bf05fb61a55129c72404f4824ca3a5f"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/result.json",
+          "sha256": "a1f8e03e4eb377c905457338ad0bf4baf8f2427f88dfac9cc38559bc205469a8"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/events.jsonl",
+          "sha256": "35573d4cfdad0117a5b3a6c28b211f1605fafb4a1aa9882d4fc472e975fd2d13"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "pair",
+        "execution_status",
+        "expectations_met"
+      ]
+    },
+    {
+      "archive": "consumer_phase1",
+      "case": "da",
+      "excluded_fields": [
+        "after",
+        "assertions",
+        "before",
+        "handshake",
+        "http",
+        "token"
+      ],
+      "original_events": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/events.jsonl",
+      "original_events_sha256": "8b521e5f3aae52cb9d38dca0637ca24d30944bf2357d2f89b752afe1a61a773f",
+      "original_result": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/result.json",
+      "original_result_sha256": "ee278226f29e25831cd4200e9a2428e3f85d1517961a0afa0018cab7d2f676b0",
+      "projection": "docs/phase2/cases/consumer_phase1-da.json",
+      "projection_sha256": "866543e30805e0d599515e8f161c80d30c75f2ad09923ce1bddc287d7cbf65f3",
+      "raw_source_files": [
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/input.json",
+          "sha256": "6bd781ba7a6f955f8141531c9f8ad7b8738cf008fce764dfd11dfbbcd30f453c"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/result.json",
+          "sha256": "ee278226f29e25831cd4200e9a2428e3f85d1517961a0afa0018cab7d2f676b0"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/events.jsonl",
+          "sha256": "8b521e5f3aae52cb9d38dca0637ca24d30944bf2357d2f89b752afe1a61a773f"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "pair",
+        "execution_status",
+        "expectations_met"
+      ]
+    },
+    {
+      "archive": "consumer_phase1",
+      "case": "dd",
+      "excluded_fields": [
+        "after",
+        "assertions",
+        "before",
+        "http"
+      ],
+      "original_events": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/events.jsonl",
+      "original_events_sha256": "3cb07b9a7263d7c35f88f511d34372e9190f6ba3e91b83fe68310b82c9e4f443",
+      "original_result": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/result.json",
+      "original_result_sha256": "9f86c813af397953d520cab2688d2e8b00cef21c88945614546a14e3f3344891",
+      "projection": "docs/phase2/cases/consumer_phase1-dd.json",
+      "projection_sha256": "29a2aeb24c256e1283dbd90d78ddc65bce880f01ceb6989e910fd8268650e0ce",
+      "raw_source_files": [
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/input.json",
+          "sha256": "c3bbbca92b7719e54e864720f41f4e7d90f9d8bd348814e624167b112c437f68"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/result.json",
+          "sha256": "9f86c813af397953d520cab2688d2e8b00cef21c88945614546a14e3f3344891"
+        },
+        {
+          "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/events.jsonl",
+          "sha256": "3cb07b9a7263d7c35f88f511d34372e9190f6ba3e91b83fe68310b82c9e4f443"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "pair",
+        "execution_status",
+        "expectations_met"
+      ]
+    },
+    {
+      "archive": "otk_implementation",
+      "case": "scenario_A_budget1",
+      "excluded_fields": [
+        "C_Provider_budget",
+        "C_receiver_budget",
+        "C_successful_distinct_OTKs",
+        "Provider_issuance_counts",
+        "access_attempts",
+        "after",
+        "backend_calls",
+        "before",
+        "configured_Q_MAX",
+        "effective_matcher_budgets",
+        "fixture_boundaries",
+        "forwarding",
+        "identities",
+        "loaded_production_modules",
+        "provider_rules",
+        "receiver_rules",
+        "sessions",
+        "structural_checks"
+      ],
+      "original_events": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/events.jsonl",
+      "original_events_sha256": "303a281de410029a4f651670d6b09532812b90f8a173bd81cc080651dbe3560c",
+      "original_result": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/result.json",
+      "original_result_sha256": "164c7dccd2b26abb70fe54e2341e40b703dd1896d55476a2741892722e46b7c9",
+      "projection": "docs/phase2/cases/otk_implementation-scenario_A_budget1.json",
+      "projection_sha256": "4c058b871506b0d4e815c3cf3d164d4197611134dc7201be1ced32ee01db089f",
+      "raw_source_files": [
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/events.jsonl",
+          "sha256": "303a281de410029a4f651670d6b09532812b90f8a173bd81cc080651dbe3560c"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/result.json",
+          "sha256": "164c7dccd2b26abb70fe54e2341e40b703dd1896d55476a2741892722e46b7c9"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/worker.stdout.txt",
+          "sha256": "125e9ca3efd1febabe660a311b4e8f8f0b62ef8a032dd17f10645876e99303b2"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/worker.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "execution_status",
+        "structural_checks_passed",
+        "C_application_success_count"
+      ]
+    },
+    {
+      "archive": "otk_implementation",
+      "case": "scenario_B_budget0",
+      "excluded_fields": [
+        "C_Provider_budget",
+        "C_receiver_budget",
+        "C_successful_distinct_OTKs",
+        "Provider_issuance_counts",
+        "access_attempts",
+        "after",
+        "backend_calls",
+        "before",
+        "configured_Q_MAX",
+        "effective_matcher_budgets",
+        "fixture_boundaries",
+        "forwarding",
+        "identities",
+        "loaded_production_modules",
+        "provider_rules",
+        "receiver_rules",
+        "sessions",
+        "structural_checks"
+      ],
+      "original_events": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/events.jsonl",
+      "original_events_sha256": "873339a465805537339a46da761dbf66f4790c721fec863709623546d50bd931",
+      "original_result": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/result.json",
+      "original_result_sha256": "d39a580ef63c27ccf2e85fd649e972443605e7b19d4f1fb2be744eac8215a953",
+      "projection": "docs/phase2/cases/otk_implementation-scenario_B_budget0.json",
+      "projection_sha256": "8c7af306d0a8922bed7ea4684317b299dc99ca88e1661030e9c31a53af0c234a",
+      "raw_source_files": [
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/events.jsonl",
+          "sha256": "873339a465805537339a46da761dbf66f4790c721fec863709623546d50bd931"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/result.json",
+          "sha256": "d39a580ef63c27ccf2e85fd649e972443605e7b19d4f1fb2be744eac8215a953"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/worker.stdout.txt",
+          "sha256": "9f908396c9b629b22c1cb4929b75e5cc952744ab4bc65d6e616b22e80e87523a"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/worker.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "execution_status",
+        "structural_checks_passed",
+        "C_application_success_count"
+      ]
+    },
+    {
+      "archive": "otk_implementation",
+      "case": "control_receiver_denies",
+      "excluded_fields": [
+        "C_Provider_budget",
+        "C_receiver_budget",
+        "C_successful_distinct_OTKs",
+        "Provider_issuance_counts",
+        "access_attempts",
+        "after",
+        "backend_calls",
+        "before",
+        "configured_Q_MAX",
+        "effective_matcher_budgets",
+        "fixture_boundaries",
+        "forwarding",
+        "identities",
+        "loaded_production_modules",
+        "provider_rules",
+        "receiver_rules",
+        "sessions",
+        "structural_checks"
+      ],
+      "original_events": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/events.jsonl",
+      "original_events_sha256": "71dd292bf02638f5b1bb2d1688479de910645e740130512cd1101103a79afc2b",
+      "original_result": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/result.json",
+      "original_result_sha256": "7def0190ced303041570078c4e53eacaf1c1d45edba09e0c6ccc6cbec6840aa0",
+      "projection": "docs/phase2/cases/otk_implementation-control_receiver_denies.json",
+      "projection_sha256": "3952ae5ba928c7b400a9a1916ae72deb53f9493728bebca667f32cc6470b4d3c",
+      "raw_source_files": [
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/events.jsonl",
+          "sha256": "71dd292bf02638f5b1bb2d1688479de910645e740130512cd1101103a79afc2b"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/result.json",
+          "sha256": "7def0190ced303041570078c4e53eacaf1c1d45edba09e0c6ccc6cbec6840aa0"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/worker.stdout.txt",
+          "sha256": "b0c4a2d64d71409e18cd7b9c864d220b5088e4f629e4da303f03955af5ebd834"
+        },
+        {
+          "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/worker.stderr.txt",
+          "sha256": "73c6ac3601b52871224491fb44c7552c08e7a865afe50d1ac6bd62dd78415477"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "case_id",
+        "execution_status",
+        "structural_checks_passed",
+        "C_application_success_count"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N2-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/events.jsonl",
+      "original_events_sha256": "d86035bd821a3e9ef79e663fedc2421946e83df8ee7c67213e97aed8652cbcf2",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/result.json",
+      "original_result_sha256": "123b5d4da8d07cbb7f92ec6520a09b2f4b9a34d1b3deb4883ad04005e9d18c64",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N2-repeat1.json",
+      "projection_sha256": "62b84306ba9b4579ec6a63cb97272f8753c8500ee3e4c489a15c2a57604e5a1f",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/events.jsonl",
+          "sha256": "d86035bd821a3e9ef79e663fedc2421946e83df8ee7c67213e97aed8652cbcf2"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/result.json",
+          "sha256": "123b5d4da8d07cbb7f92ec6520a09b2f4b9a34d1b3deb4883ad04005e9d18c64"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/native.stdout.txt",
+          "sha256": "5844077b89f697c828f2d8ad1e39739d2d43b71d3fa7a0d49f2541374e632539"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N2-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/events.jsonl",
+      "original_events_sha256": "882dd538b1dfe2bf4c2785926eb714c616c5954a3c4e099758111d199e97d67a",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/result.json",
+      "original_result_sha256": "288b0048a1fe7e920e20860a51b11d6627c63e91113956be953920a7b102b9fd",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N2-repeat2.json",
+      "projection_sha256": "2cd47ae915bdc20f106bc73a94bd0f150483eb752d982bcfe1fed74f51a51d5a",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/events.jsonl",
+          "sha256": "882dd538b1dfe2bf4c2785926eb714c616c5954a3c4e099758111d199e97d67a"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/result.json",
+          "sha256": "288b0048a1fe7e920e20860a51b11d6627c63e91113956be953920a7b102b9fd"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/native.stdout.txt",
+          "sha256": "5844077b89f697c828f2d8ad1e39739d2d43b71d3fa7a0d49f2541374e632539"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N2-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/events.jsonl",
+      "original_events_sha256": "9e00068e2d1eab76f807a96fd27304db41f47c96dd1514a619dafd439894973c",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/result.json",
+      "original_result_sha256": "a4631878339a96a66040ea3e0a630cd96e08ddb0aa2594b8834e0f33908beafa",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N2-repeat3.json",
+      "projection_sha256": "2838c7f9d2888109a4865d15816bb25fbc008e65d1275742c21c34d973f861b6",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/events.jsonl",
+          "sha256": "9e00068e2d1eab76f807a96fd27304db41f47c96dd1514a619dafd439894973c"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/result.json",
+          "sha256": "a4631878339a96a66040ea3e0a630cd96e08ddb0aa2594b8834e0f33908beafa"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/native.stdout.txt",
+          "sha256": "5844077b89f697c828f2d8ad1e39739d2d43b71d3fa7a0d49f2541374e632539"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N2-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N4-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/events.jsonl",
+      "original_events_sha256": "b76f4193cd1daf4a84f4f3a9c5b15e4439aa41fbadec2bcab7e86ffbce2254c1",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/result.json",
+      "original_result_sha256": "8581936ca37e95d1f806b3643fa08fb9f511741e2dc29893974ff7307badeed5",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N4-repeat1.json",
+      "projection_sha256": "b6c4bb189ab3ac8b190b123e5f56218f13c9c2ea1648f39e770326418287a000",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/events.jsonl",
+          "sha256": "b76f4193cd1daf4a84f4f3a9c5b15e4439aa41fbadec2bcab7e86ffbce2254c1"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/result.json",
+          "sha256": "8581936ca37e95d1f806b3643fa08fb9f511741e2dc29893974ff7307badeed5"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/native.stdout.txt",
+          "sha256": "9d8957d34cc5ff52801195f5910fb4faa9c4918293ef377a7306d4ed0bc725b8"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N4-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/events.jsonl",
+      "original_events_sha256": "22e380da759a12fa504ae78815dc3ca1d566c03412f5baafcc1b99d6715c4f28",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/result.json",
+      "original_result_sha256": "de778aef9dfa1eb7552bee85d6839f9b03879864711be9f122ec5e6dead1dccf",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N4-repeat2.json",
+      "projection_sha256": "62ad401869509c205003f2fd67cb33589d27e81a04d78333bf9fee9e28b37fb6",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/events.jsonl",
+          "sha256": "22e380da759a12fa504ae78815dc3ca1d566c03412f5baafcc1b99d6715c4f28"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/result.json",
+          "sha256": "de778aef9dfa1eb7552bee85d6839f9b03879864711be9f122ec5e6dead1dccf"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/native.stdout.txt",
+          "sha256": "41855492fa9bb3004e69791ecef4d9a6c6f0aaeb4cf5d54e274f2d36f78f2e92"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N4-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/events.jsonl",
+      "original_events_sha256": "18fb67dabf9aaaf2ec7ccc2e7c400bb74a08bd0a68d3b202c80b8c482eb3f0a7",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/result.json",
+      "original_result_sha256": "3ecf0e15a1d9b21b043b0bbdc4d0fab87712e9e6655c9351ce90ea07a03eb59d",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N4-repeat3.json",
+      "projection_sha256": "ad2736e0acf268901a748c65481b76424746cbdf46408d4ea488648520cf7d9d",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/events.jsonl",
+          "sha256": "18fb67dabf9aaaf2ec7ccc2e7c400bb74a08bd0a68d3b202c80b8c482eb3f0a7"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/result.json",
+          "sha256": "3ecf0e15a1d9b21b043b0bbdc4d0fab87712e9e6655c9351ce90ea07a03eb59d"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/native.stdout.txt",
+          "sha256": "a7717534861fc5766dfbf86e80d8d0d8f3b0aa7b6d562a576878095119a1291c"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N4-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N8-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/events.jsonl",
+      "original_events_sha256": "dfd8077a54d403e04e8b597cc8430e464a433b543178deed9f6dc2f41fecd0a0",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/result.json",
+      "original_result_sha256": "17b8793ec053a3e45cfe477613aee39d3e09b42b140986f58abeb421b4a0a5eb",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N8-repeat1.json",
+      "projection_sha256": "8a5f73a582c69898d0f10d597844f1c8770da5ea26c8c15b05cc9b062c0fd362",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/events.jsonl",
+          "sha256": "dfd8077a54d403e04e8b597cc8430e464a433b543178deed9f6dc2f41fecd0a0"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/result.json",
+          "sha256": "17b8793ec053a3e45cfe477613aee39d3e09b42b140986f58abeb421b4a0a5eb"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/native.stdout.txt",
+          "sha256": "91add03f193d822aaede13c95341b002bad7ab5adf10fba9745b8b54a4b7e868"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N8-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/events.jsonl",
+      "original_events_sha256": "31edfa31d1350e209099c51fc5bd354ac6fc73928dc6312fff242ebc40b0c5e2",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/result.json",
+      "original_result_sha256": "d5439f16d3eef9e7cfdf9c95a823fdfab7d76a1e1d2e9c6bd4651bbb61619ff4",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N8-repeat2.json",
+      "projection_sha256": "180ba3fe5996c5a82aac4eee10280d40fbf6bad4a4e1846a4c3e9ed601c1f5fb",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/events.jsonl",
+          "sha256": "31edfa31d1350e209099c51fc5bd354ac6fc73928dc6312fff242ebc40b0c5e2"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/result.json",
+          "sha256": "d5439f16d3eef9e7cfdf9c95a823fdfab7d76a1e1d2e9c6bd4651bbb61619ff4"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/native.stdout.txt",
+          "sha256": "e9496ed87dcc7543de4a44e70d1253d07820419c25bbbf7c83ed97fb1857f3f8"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "parallel-N8-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/events.jsonl",
+      "original_events_sha256": "3570bdf7594bbbe4933828ba6fafbe4be305b68e98008d9bb0dfa2fc17bdf7e1",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/result.json",
+      "original_result_sha256": "401e6d9780fbcfc73b24629dc1f1698e30a2c1e4e7de1b24bd8bcfe3172e86e8",
+      "projection": "docs/phase2/cases/act_concurrency-parallel-N8-repeat3.json",
+      "projection_sha256": "50f098278df5549064dea0a969a2c2750cb64ba72c16487643e10ff90502e057",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/events.jsonl",
+          "sha256": "3570bdf7594bbbe4933828ba6fafbe4be305b68e98008d9bb0dfa2fc17bdf7e1"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/result.json",
+          "sha256": "401e6d9780fbcfc73b24629dc1f1698e30a2c1e4e7de1b24bd8bcfe3172e86e8"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/native.stdout.txt",
+          "sha256": "e8b3f7b81913f8512f03a93f9647402d56d984fe26c06dc99da0bad5e062b449"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/parallel-N8-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N2-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/events.jsonl",
+      "original_events_sha256": "79dc98b5ec31b84d23ebdb2ee0c0d2deae2c32755b970d5f46e09c333b7f2bb3",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/result.json",
+      "original_result_sha256": "7bd99ad2780eb8c918caf80a769883929577fa7df39ed9949d4606559fc36cd8",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N2-repeat1.json",
+      "projection_sha256": "ba2e07a453fadd56ab496d140e141d56279397ee4060da75f52d062e27acc7fb",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/events.jsonl",
+          "sha256": "79dc98b5ec31b84d23ebdb2ee0c0d2deae2c32755b970d5f46e09c333b7f2bb3"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/result.json",
+          "sha256": "7bd99ad2780eb8c918caf80a769883929577fa7df39ed9949d4606559fc36cd8"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/native.stdout.txt",
+          "sha256": "6152f240de0fad9e27fdca8d40b12c9b0e94bd1bc4e5cf5749e706d8b579df07"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N2-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/events.jsonl",
+      "original_events_sha256": "50028220c8634b056742933696b2740b0881ee38c7819eff68ea41f165b7420d",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/result.json",
+      "original_result_sha256": "150405a6b28acbd7b39372d27013835dc6193ad96a54c73539b8cc0cc258a7cb",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N2-repeat2.json",
+      "projection_sha256": "3d335b1d36eff76038038c8d4326444a5bdbb27416ab9d39d762a784c1b7873f",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/events.jsonl",
+          "sha256": "50028220c8634b056742933696b2740b0881ee38c7819eff68ea41f165b7420d"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/result.json",
+          "sha256": "150405a6b28acbd7b39372d27013835dc6193ad96a54c73539b8cc0cc258a7cb"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/native.stdout.txt",
+          "sha256": "2ed85fc55e286bff15afe1d2493ba1976b9c7230a1ca2ad8ed9a9e5b22e28d24"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N2-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/events.jsonl",
+      "original_events_sha256": "5568d82be1d2cb4458df0c971354d5a5b50cd6ffd95416ac6cbad44064442427",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/result.json",
+      "original_result_sha256": "d9a2b83b75f628a08ebc916a6c967788e7e14e62db0480187fabcd4a70480d14",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N2-repeat3.json",
+      "projection_sha256": "393fcd0d7bb7d5ee9eb32f0548c0eddf0989755a4dbf7851d05f67e635387b3f",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/events.jsonl",
+          "sha256": "5568d82be1d2cb4458df0c971354d5a5b50cd6ffd95416ac6cbad44064442427"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/result.json",
+          "sha256": "d9a2b83b75f628a08ebc916a6c967788e7e14e62db0480187fabcd4a70480d14"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/native.stdout.txt",
+          "sha256": "ff558a775031b52a063f48aca322a315b640b73b3e48dc23f2a7a9c83408b55a"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N2-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N4-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/events.jsonl",
+      "original_events_sha256": "37da4b75b06fa937dc726ac94f6ab38ab590c221273428bd6304309d6bf1bb8e",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/result.json",
+      "original_result_sha256": "a38c8037fd85ff9f0966ae8d0f938de8c6ba6e5e5ffb647b771c942c5778966f",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N4-repeat1.json",
+      "projection_sha256": "305e01ab64f18760b7f816d0dc8834ae21a4de6382f24cb82aab0b1b39de1bda",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/events.jsonl",
+          "sha256": "37da4b75b06fa937dc726ac94f6ab38ab590c221273428bd6304309d6bf1bb8e"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/result.json",
+          "sha256": "a38c8037fd85ff9f0966ae8d0f938de8c6ba6e5e5ffb647b771c942c5778966f"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/native.stdout.txt",
+          "sha256": "5edcb6ef6ee6cf4683aa02bbc5e424177cd666405b609d1bb31083c41b669001"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N4-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/events.jsonl",
+      "original_events_sha256": "6fb0f7a5a3cc2c48728578f89eaac21748854e27f3f1b44b4f6c2a825fc0ecd8",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/result.json",
+      "original_result_sha256": "125b9b0e396743a5b759584f302d75d0a62a297be49a154e0dbc18d8b3d39a9a",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N4-repeat2.json",
+      "projection_sha256": "40897e8b6dc49b5da2f31e6dad9821a9a6d55d71f02eeccb270270130f678575",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/events.jsonl",
+          "sha256": "6fb0f7a5a3cc2c48728578f89eaac21748854e27f3f1b44b4f6c2a825fc0ecd8"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/result.json",
+          "sha256": "125b9b0e396743a5b759584f302d75d0a62a297be49a154e0dbc18d8b3d39a9a"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/native.stdout.txt",
+          "sha256": "5edcb6ef6ee6cf4683aa02bbc5e424177cd666405b609d1bb31083c41b669001"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N4-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/events.jsonl",
+      "original_events_sha256": "30021818e23ebce655c2637d1d36805129ce3ab1c90ec4f14586ea71bab9b311",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/result.json",
+      "original_result_sha256": "a4563a7db4d15c6923e75a369b30f81fc56821a07d06c01b8c2739e2c4e76a9d",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N4-repeat3.json",
+      "projection_sha256": "29c24404098f8992ce8396483e74f40979c6353812d878016fb9b013cd1dba92",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/events.jsonl",
+          "sha256": "30021818e23ebce655c2637d1d36805129ce3ab1c90ec4f14586ea71bab9b311"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/result.json",
+          "sha256": "a4563a7db4d15c6923e75a369b30f81fc56821a07d06c01b8c2739e2c4e76a9d"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/native.stdout.txt",
+          "sha256": "2fb9b30f773ce6e33473a053d73932ade32e56aed0ee90309cdf0929ce5d653f"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N4-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N8-repeat1",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/events.jsonl",
+      "original_events_sha256": "daa9d07016144ea9c7930d10ff37d3a223a97d24c961f4515f2bba7bbc1d7d59",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/result.json",
+      "original_result_sha256": "fdabfe30ab7edfeecf6a75582b4afe08954b2e3b318f09f65b9eb6e5c41fb914",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N8-repeat1.json",
+      "projection_sha256": "40cfb9431da294696bb2f64d63c105b4be26ac537b0d427770f6f15f8f35b93c",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/events.jsonl",
+          "sha256": "daa9d07016144ea9c7930d10ff37d3a223a97d24c961f4515f2bba7bbc1d7d59"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/result.json",
+          "sha256": "fdabfe30ab7edfeecf6a75582b4afe08954b2e3b318f09f65b9eb6e5c41fb914"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/native.stdout.txt",
+          "sha256": "e637f5621d9a25a106c25f767e919816177370520b4587de99f2c9714ad80705"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat1/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N8-repeat2",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/events.jsonl",
+      "original_events_sha256": "02c0dc850b84e1341836623cb90bdbe951cb6fd0607b5d9c4510e318f59fcbec",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/result.json",
+      "original_result_sha256": "99bd543332596a329e2f57de6e6b0ef24e7ad9aeabe54282d7c32a1fc2c99819",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N8-repeat2.json",
+      "projection_sha256": "c453789acc011cdf539cca92c723380b78efc176607f9a46128d7afe5662dceb",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/events.jsonl",
+          "sha256": "02c0dc850b84e1341836623cb90bdbe951cb6fd0607b5d9c4510e318f59fcbec"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/result.json",
+          "sha256": "99bd543332596a329e2f57de6e6b0ef24e7ad9aeabe54282d7c32a1fc2c99819"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/native.stdout.txt",
+          "sha256": "ed124c9bb6c8fe5969eda738927784daa93a06c1830a3eab840f7760aeca10d7"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat2/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    },
+    {
+      "archive": "act_concurrency",
+      "case": "serial-N8-repeat3",
+      "excluded_fields": [
+        "ACT_initial_record_matches_decryption",
+        "ACT_sha256",
+        "analytical_candidate_if_all_parallel_requests_execute",
+        "barrier_broken",
+        "decrypted_initial_quota",
+        "integrity_problems",
+        "native_lines",
+        "native_stderr_empty",
+        "observed_backend_excess_over_initial_quota",
+        "serial_prefix",
+        "successful_check_arrivals",
+        "tail_backend_calls",
+        "total_application_responses",
+        "worker_errors",
+        "workers"
+      ],
+      "original_events": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/events.jsonl",
+      "original_events_sha256": "fffd35004a0ae3eefc04037c59d58123ccd33b68d3e2f7e4c91d6faa5b31f179",
+      "original_result": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/result.json",
+      "original_result_sha256": "f3ab0a4592fce692131cb3238246ba0e44cda2eaaa910e54c48cb0b58bbe1ad6",
+      "projection": "docs/phase2/cases/act_concurrency-serial-N8-repeat3.json",
+      "projection_sha256": "94a29440916161ea295b261e8f3792deb0801da47aac44149cd021085b25b3ac",
+      "raw_source_files": [
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/events.jsonl",
+          "sha256": "fffd35004a0ae3eefc04037c59d58123ccd33b68d3e2f7e4c91d6faa5b31f179"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/result.json",
+          "sha256": "f3ab0a4592fce692131cb3238246ba0e44cda2eaaa910e54c48cb0b58bbe1ad6"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/native.stdout.txt",
+          "sha256": "33f705ee39a658c7682ef784a70f7213948f97cf1d0cb544f32aa796e7c6e748"
+        },
+        {
+          "path": "proofs/quota_validation/concurrency_scaling/evidence/20261205T142643689128Z/trials/serial-N8-repeat3/native.stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reason": "aggregate observation and source binding without replay details or local metadata",
+      "retained_result_fields": [
+        "N",
+        "repeat",
+        "mode",
+        "initial_quota",
+        "total_backend_calls",
+        "final_remaining_quota",
+        "schedule_and_evidence_complete"
+      ]
+    }
+  ],
+  "phase2_implementation_rerun_cases": 0,
+  "policy_evaluator_comparison": {
+    "executed_runtime": false,
+    "functions_with_identical_ast": [
+      "budget_decision",
+      "digest",
+      "evaluate",
+      "fingerprint",
+      "policy_hash"
+    ]
+  },
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_read_only_check": true,
+  "status": "partial evidence review; not full reproducibility acceptance",
+  "unresolved_archival_findings": []
+}

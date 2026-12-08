@@ -1,0 +1,2192 @@
+File "upstream/proverif/agent_communication.pv", line 51, character 17:
+Warning: identifier a rebound.
+File "upstream/proverif/agent_communication.pv", line 110, characters 10-14:
+Warning: identifier aid_B rebound.
+File "upstream/proverif/agent_communication.pv", line 110, characters 47-50:
+Warning: identifier ED_B rebound.
+File "upstream/proverif/agent_communication.pv", line 144, characters 52-56:
+Warning: identifier aid_A rebound.
+File "upstream/proverif/agent_communication.pv", line 144, characters 144-147:
+Warning: identifier ED_A rebound.
+File "upstream/proverif/agent_communication.pv", line 158, characters 7-11:
+Warning: identifier token rebound.
+File "upstream/proverif/agent_communication.pv", line 200, characters 10-14:
+Warning: identifier aid_A rebound.
+File "upstream/proverif/agent_communication.pv", line 200, characters 102-105:
+Warning: identifier ED_A rebound.
+File "upstream/proverif/agent_communication.pv", line 218, characters 10-14:
+Warning: identifier aid_B rebound.
+File "upstream/proverif/agent_communication.pv", line 218, characters 102-105:
+Warning: identifier ED_B rebound.
+Linear part:
+dh(pk(a_1),b) = dh(pk(b),a_1)
+Completing equations...
+Completed equations:
+dh(pk(a_1),b) = dh(pk(b),a_1)
+Convergent part: No equation.
+Process 0 (that is, the initial process):
+{1}new SK_CA: skey;
+{2}let PK_CA: pkey = pk(SK_CA) in
+{3}new SK_Prov: skey;
+{4}let PK_Prov: pkey = pk(SK_Prov) in
+{5}new SK_A: skey;
+{6}let PK_A: pkey = pk(SK_A) in
+{7}new SK_B: skey;
+{8}let PK_B: pkey = pk(SK_B) in
+{9}out(a, (PK_A,PK_B,PK_Prov,PK_CA));
+{10}event start;
+(
+    {11}!
+    {12}let SK_CA_1: skey = SK_CA in
+    {13}phase 1;
+    {14}let Cert_A: bitstring = sign(SK_CA_1,concat1(aid_A,PK_A)) in
+    {15}out(prov_ca, (Cert_A,aid_A,PK_A));
+    {16}phase 2;
+    {17}phase 3;
+    {18}let Cert_B: bitstring = sign(SK_CA_1,concat1(aid_B,PK_B)) in
+    {19}out(prov_ca, (Cert_B,aid_B,PK_B));
+    {20}phase 4
+) | (
+    {21}!
+    {22}let SK_Prov_1: skey = SK_Prov in
+    {23}phase 2;
+    {24}in(prov_ca, (Cert_A_1: bitstring,aid_r1: bitstring,PK_A_1: pkey));
+    {25}if (aid_r1 = aid_A) then
+    {26}in(c, (aid_A_1: bitstring,OTK1_A_sig: bitstring,OTK1_A: pkey,sigma_A_sig: bitstring,PAC_A: pkey,ED_A_1: bitstring));
+    {27}if (checksign(PK_CA,concat1(aid_A_1,PK_A_1),Cert_A_1) = okay) then
+    {28}if (checksign(PK_A_1,rb(OTK1_A),OTK1_A_sig) = okay) then
+    {29}if (checksign(PK_A_1,concat2(aid_A_1,ED_A_1,PK_A_1,PAC_A,PK_Prov),sigma_A_sig) = okay) then
+    {30}let sigma_Prov_sig_A: bitstring = sign(SK_Prov_1,concat3(aid_A_1,ED_A_1,PK_A_1,PAC_A,sigma_A_sig)) in
+    {31}event EndProviderAuthA(ED_A_1,aid_A_1,OTK1_A);
+    {32}out(c, sigma_Prov_sig_A);
+    {33}phase 3;
+    {34}phase 4;
+    {35}in(prov_ca, (Cert_B_1: bitstring,aid_r2: bitstring,PK_B_1: pkey));
+    {36}if (aid_r2 = aid_B) then
+    {37}in(c, (aid_B_1: bitstring,OTK1_B_sig: bitstring,OTK1_B: pkey,sigma_B_sig: bitstring,PAC_B: pkey,ED_B_1: bitstring));
+    {38}if (checksign(PK_CA,concat1(aid_B_1,PK_B_1),Cert_B_1) = okay) then
+    {39}if (checksign(PK_B_1,rb(OTK1_B),OTK1_B_sig) = okay) then
+    {40}if (checksign(PK_B_1,concat2(aid_B_1,ED_B_1,PK_B_1,PAC_B,PK_Prov),sigma_B_sig) = okay) then
+    {41}let sigma_Prov_sig_B: bitstring = sign(SK_Prov_1,concat3(aid_B_1,ED_B_1,PK_B_1,PAC_B,sigma_B_sig)) in
+    {42}event EndProviderAuthB(ED_B_1,aid_B_1,OTK1_B);
+    {43}out(c, sigma_Prov_sig_B);
+    {44}phase 5;
+    {45}out(prov_b, (Cert_A_1,Cert_B_1,aid_A_1,OTK1_A_sig,OTK1_A,sigma_A_sig,PAC_A,ED_A_1))
+) | (
+    {46}!
+    {47}let SK_A_1: skey = SK_A in
+    {48}phase 1;
+    {49}let PAC_A_1: pkey = pk(SAC_A) in
+    {50}let OTK1_A_1: pkey = pk(SOTK1_A) in
+    {51}let OTK1_A_sig_1: bitstring = sign(SK_A_1,rb(OTK1_A_1)) in
+    {52}phase 2;
+    {53}let sigma_A_sig_1: bitstring = sign(SK_A_1,concat2(aid_A,ED_A,PK_A,PAC_A_1,PK_Prov)) in
+    {54}out(c, (aid_A,OTK1_A_sig_1,OTK1_A_1,sigma_A_sig_1,PAC_A_1,ED_A));
+    {55}in(c, sigma_Prov_sig_A_1: bitstring);
+    {56}if (checksign(PK_Prov,concat3(aid_A,ED_A,PK_A,PAC_A_1,sigma_A_sig_1),sigma_Prov_sig_A_1) = okay) then
+    {57}event EndAuthA(ED_A,aid_A,OTK1_A_1);
+    {58}phase 5;
+    {59}in(c, (aid_B_2: bitstring,Cert_B_2: bitstring,ED_B_2: bitstring,PAC_B_1: pkey,sigma_B_sig_1: bitstring,sigma_Prov_sig_B_1: bitstring));
+    {60}if (checksign(PK_Prov,concat3(aid_B_2,ED_B_2,PK_B,PAC_B_1,sigma_B_sig_1),sigma_Prov_sig_B_1) = okay) then
+    {61}let DH_A: key = dh(PAC_B_1,SOTK1_A) in
+    {62}let token_sig: bitstring = sign(SK_A_1,token) in
+    {63}event EndAgentAuthA(token,ED_A,DH_A);
+    {64}out(c, (token_sig,senc(DH_A,token)))
+) | (
+    {65}!
+    {66}let SK_B_1: skey = SK_B in
+    {67}phase 3;
+    {68}let PAC_B_2: pkey = pk(SAC_B) in
+    {69}let OTK1_B_1: pkey = pk(SOTK1_B) in
+    {70}let OTK1_B_sig_1: bitstring = sign(SK_B_1,rb(OTK1_B_1)) in
+    {71}phase 4;
+    {72}let sigma_B_sig_2: bitstring = sign(SK_B_1,concat2(aid_B,ED_B,PK_B,PAC_B_2,PK_Prov)) in
+    {73}out(c, (aid_B,OTK1_B_sig_1,OTK1_B_1,sigma_B_sig_2,PAC_B_2,ED_B));
+    {74}in(c, sigma_Prov_sig_B_2: bitstring);
+    {75}if (checksign(PK_Prov,concat3(aid_B,ED_B,PK_B,PAC_B_2,sigma_B_sig_2),sigma_Prov_sig_B_2) = okay) then
+    {76}event EndAuthB(ED_B,aid_B,OTK1_B_1);
+    {77}phase 5;
+    {78}in(prov_b, (Cert_A_2: bitstring,Cert_B_3: bitstring,aid_A_2: bitstring,OTK1_A_sig_2: bitstring,OTK1_A_2: pkey,sigma_A_sig_2: bitstring,PAC_A_2: pkey,ED_A_2: bitstring));
+    {79}if (checksign(PK_CA,concat1(aid_A_2,PK_A),Cert_A_2) = okay) then
+    {80}if (checksign(PK_A,rb(OTK1_A_2),OTK1_A_sig_2) = okay) then
+    {81}if (checksign(PK_A,concat2(aid_A_2,ED_A_2,PK_A,PAC_A_2,PK_Prov),sigma_A_sig_2) = okay) then
+    {82}let DH_B: key = dh(OTK1_A_2,SAC_B) in
+    {83}out(c, (aid_B,Cert_B_3,ED_B,PAC_B_2,sigma_B_sig_2,sigma_Prov_sig_B_2));
+    {84}phase 6;
+    {85}in(c, (token_sig_1: bitstring,token_enc: bitstring));
+    {86}let token_1: bitstring = sdec(DH_B,token_enc) in
+    {87}if (checksign(PK_A,token_1,token_sig_1) = okay) then
+    {88}event EndAgentAuthB(token_1,ED_A_2,DH_B)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new SK_CA: skey;
+{3}new SK_Prov: skey;
+{5}new SK_A: skey;
+{7}new SK_B: skey;
+{8}let PK_B: pkey = pk(SK_B) in
+{6}let PK_A: pkey = pk(SK_A) in
+{4}let PK_Prov: pkey = pk(SK_Prov) in
+{2}let PK_CA: pkey = pk(SK_CA) in
+{9}out(a, (PK_A,PK_B,PK_Prov,PK_CA));
+{10}event start;
+(
+    {11}!
+    {13}phase 1;
+    {12}let SK_CA_1: skey = SK_CA in
+    {14}let Cert_A: bitstring = sign(SK_CA_1,concat1(aid_A,PK_A)) in
+    {15}out(prov_ca, (Cert_A,aid_A,PK_A));
+    {16}phase 2;
+    {17}phase 3;
+    {18}let Cert_B: bitstring = sign(SK_CA_1,concat1(aid_B,PK_B)) in
+    {19}out(prov_ca, (Cert_B,aid_B,PK_B));
+    {20}phase 4
+) | (
+    {21}!
+    {23}phase 2;
+    {24}in(prov_ca, (Cert_A_1: bitstring,aid_r1: bitstring,PK_A_1: pkey));
+    {25}if (aid_r1 = aid_A) then
+    {26}in(c, (aid_A_1: bitstring,OTK1_A_sig: bitstring,OTK1_A: pkey,sigma_A_sig: bitstring,PAC_A: pkey,ED_A_1: bitstring));
+    {27}if (checksign(PK_CA,concat1(aid_A_1,PK_A_1),Cert_A_1) = okay) then
+    {28}if (checksign(PK_A_1,rb(OTK1_A),OTK1_A_sig) = okay) then
+    {29}if (checksign(PK_A_1,concat2(aid_A_1,ED_A_1,PK_A_1,PAC_A,PK_Prov),sigma_A_sig) = okay) then
+    {31}event EndProviderAuthA(ED_A_1,aid_A_1,OTK1_A);
+    {22}let SK_Prov_1: skey = SK_Prov in
+    {30}let sigma_Prov_sig_A: bitstring = sign(SK_Prov_1,concat3(aid_A_1,ED_A_1,PK_A_1,PAC_A,sigma_A_sig)) in
+    {32}out(c, sigma_Prov_sig_A);
+    {33}phase 3;
+    {34}phase 4;
+    {35}in(prov_ca, (Cert_B_1: bitstring,aid_r2: bitstring,PK_B_1: pkey));
+    {36}if (aid_r2 = aid_B) then
+    {37}in(c, (aid_B_1: bitstring,OTK1_B_sig: bitstring,OTK1_B: pkey,sigma_B_sig: bitstring,PAC_B: pkey,ED_B_1: bitstring));
+    {38}if (checksign(PK_CA,concat1(aid_B_1,PK_B_1),Cert_B_1) = okay) then
+    {39}if (checksign(PK_B_1,rb(OTK1_B),OTK1_B_sig) = okay) then
+    {40}if (checksign(PK_B_1,concat2(aid_B_1,ED_B_1,PK_B_1,PAC_B,PK_Prov),sigma_B_sig) = okay) then
+    {42}event EndProviderAuthB(ED_B_1,aid_B_1,OTK1_B);
+    {41}let sigma_Prov_sig_B: bitstring = sign(SK_Prov_1,concat3(aid_B_1,ED_B_1,PK_B_1,PAC_B,sigma_B_sig)) in
+    {43}out(c, sigma_Prov_sig_B);
+    {44}phase 5;
+    {45}out(prov_b, (Cert_A_1,Cert_B_1,aid_A_1,OTK1_A_sig,OTK1_A,sigma_A_sig,PAC_A,ED_A_1))
+) | (
+    {46}!
+    {48}phase 1;
+    {52}phase 2;
+    {49}let PAC_A_1: pkey = pk(SAC_A) in
+    {47}let SK_A_1: skey = SK_A in
+    {53}let sigma_A_sig_1: bitstring = sign(SK_A_1,concat2(aid_A,ED_A,PK_A,PAC_A_1,PK_Prov)) in
+    {50}let OTK1_A_1: pkey = pk(SOTK1_A) in
+    {51}let OTK1_A_sig_1: bitstring = sign(SK_A_1,rb(OTK1_A_1)) in
+    {54}out(c, (aid_A,OTK1_A_sig_1,OTK1_A_1,sigma_A_sig_1,PAC_A_1,ED_A));
+    {55}in(c, sigma_Prov_sig_A_1: bitstring);
+    {56}if (checksign(PK_Prov,concat3(aid_A,ED_A,PK_A,PAC_A_1,sigma_A_sig_1),sigma_Prov_sig_A_1) = okay) then
+    {57}event EndAuthA(ED_A,aid_A,OTK1_A_1);
+    {58}phase 5;
+    {59}in(c, (aid_B_2: bitstring,Cert_B_2: bitstring,ED_B_2: bitstring,PAC_B_1: pkey,sigma_B_sig_1: bitstring,sigma_Prov_sig_B_1: bitstring));
+    {60}if (checksign(PK_Prov,concat3(aid_B_2,ED_B_2,PK_B,PAC_B_1,sigma_B_sig_1),sigma_Prov_sig_B_1) = okay) then
+    {61}let DH_A: key = dh(PAC_B_1,SOTK1_A) in
+    {63}event EndAgentAuthA(token,ED_A,DH_A);
+    {62}let token_sig: bitstring = sign(SK_A_1,token) in
+    {64}out(c, (token_sig,senc(DH_A,token)))
+) | (
+    {65}!
+    {67}phase 3;
+    {71}phase 4;
+    {68}let PAC_B_2: pkey = pk(SAC_B) in
+    {66}let SK_B_1: skey = SK_B in
+    {72}let sigma_B_sig_2: bitstring = sign(SK_B_1,concat2(aid_B,ED_B,PK_B,PAC_B_2,PK_Prov)) in
+    {69}let OTK1_B_1: pkey = pk(SOTK1_B) in
+    {70}let OTK1_B_sig_1: bitstring = sign(SK_B_1,rb(OTK1_B_1)) in
+    {73}out(c, (aid_B,OTK1_B_sig_1,OTK1_B_1,sigma_B_sig_2,PAC_B_2,ED_B));
+    {74}in(c, sigma_Prov_sig_B_2: bitstring);
+    {75}if (checksign(PK_Prov,concat3(aid_B,ED_B,PK_B,PAC_B_2,sigma_B_sig_2),sigma_Prov_sig_B_2) = okay) then
+    {76}event EndAuthB(ED_B,aid_B,OTK1_B_1);
+    {77}phase 5;
+    {78}in(prov_b, (Cert_A_2: bitstring,Cert_B_3: bitstring,aid_A_2: bitstring,OTK1_A_sig_2: bitstring,OTK1_A_2: pkey,sigma_A_sig_2: bitstring,PAC_A_2: pkey,ED_A_2: bitstring));
+    {79}if (checksign(PK_CA,concat1(aid_A_2,PK_A),Cert_A_2) = okay) then
+    {80}if (checksign(PK_A,rb(OTK1_A_2),OTK1_A_sig_2) = okay) then
+    {81}if (checksign(PK_A,concat2(aid_A_2,ED_A_2,PK_A,PAC_A_2,PK_Prov),sigma_A_sig_2) = okay) then
+    {83}out(c, (aid_B,Cert_B_3,ED_B,PAC_B_2,sigma_B_sig_2,sigma_Prov_sig_B_2));
+    {84}phase 6;
+    {85}in(c, (token_sig_1: bitstring,token_enc: bitstring));
+    {82}let DH_B: key = dh(OTK1_A_2,SAC_B) in
+    {86}let token_1: bitstring = sdec(DH_B,token_enc) in
+    {87}if (checksign(PK_A,token_1,token_sig_1) = okay) then
+    {88}event EndAgentAuthB(token_1,ED_A_2,DH_B)
+)
+
+-- Query not event(start) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 285 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 580 rules (193 with conclusion selected). Queue: 121 rules.
+800 rules inserted. Base: 761 rules (220 with conclusion selected). Queue: 410 rules.
+1000 rules inserted. Base: 882 rules (225 with conclusion selected). Queue: 567 rules.
+1200 rules inserted. Base: 994 rules (237 with conclusion selected). Queue: 688 rules.
+1400 rules inserted. Base: 1021 rules (237 with conclusion selected). Queue: 657 rules.
+1600 rules inserted. Base: 1081 rules (237 with conclusion selected). Queue: 752 rules.
+1800 rules inserted. Base: 1153 rules (245 with conclusion selected). Queue: 742 rules.
+2000 rules inserted. Base: 1129 rules (245 with conclusion selected). Queue: 772 rules.
+2200 rules inserted. Base: 1179 rules (245 with conclusion selected). Queue: 794 rules.
+2400 rules inserted. Base: 1245 rules (245 with conclusion selected). Queue: 861 rules.
+2600 rules inserted. Base: 1312 rules (251 with conclusion selected). Queue: 908 rules.
+2800 rules inserted. Base: 1342 rules (251 with conclusion selected). Queue: 921 rules.
+3000 rules inserted. Base: 1409 rules (251 with conclusion selected). Queue: 927 rules.
+3200 rules inserted. Base: 1461 rules (251 with conclusion selected). Queue: 1070 rules.
+3400 rules inserted. Base: 1457 rules (251 with conclusion selected). Queue: 1131 rules.
+3600 rules inserted. Base: 1422 rules (251 with conclusion selected). Queue: 1223 rules.
+3800 rules inserted. Base: 1431 rules (251 with conclusion selected). Queue: 1165 rules.
+4000 rules inserted. Base: 1494 rules (251 with conclusion selected). Queue: 1148 rules.
+4200 rules inserted. Base: 1557 rules (251 with conclusion selected). Queue: 1151 rules.
+4400 rules inserted. Base: 1610 rules (251 with conclusion selected). Queue: 1215 rules.
+4600 rules inserted. Base: 1622 rules (251 with conclusion selected). Queue: 1229 rules.
+4800 rules inserted. Base: 1633 rules (251 with conclusion selected). Queue: 1276 rules.
+5000 rules inserted. Base: 1654 rules (251 with conclusion selected). Queue: 1192 rules.
+5200 rules inserted. Base: 1705 rules (251 with conclusion selected). Queue: 1221 rules.
+5400 rules inserted. Base: 1783 rules (251 with conclusion selected). Queue: 1187 rules.
+5600 rules inserted. Base: 1814 rules (251 with conclusion selected). Queue: 1138 rules.
+5800 rules inserted. Base: 1851 rules (251 with conclusion selected). Queue: 1094 rules.
+6000 rules inserted. Base: 1896 rules (251 with conclusion selected). Queue: 1072 rules.
+6200 rules inserted. Base: 1919 rules (251 with conclusion selected). Queue: 982 rules.
+6400 rules inserted. Base: 1839 rules (251 with conclusion selected). Queue: 886 rules.
+6600 rules inserted. Base: 1888 rules (251 with conclusion selected). Queue: 765 rules.
+6800 rules inserted. Base: 1930 rules (251 with conclusion selected). Queue: 636 rules.
+7000 rules inserted. Base: 1866 rules (251 with conclusion selected). Queue: 509 rules.
+7200 rules inserted. Base: 1754 rules (251 with conclusion selected). Queue: 508 rules.
+7400 rules inserted. Base: 1800 rules (251 with conclusion selected). Queue: 443 rules.
+7600 rules inserted. Base: 1730 rules (252 with conclusion selected). Queue: 493 rules.
+7800 rules inserted. Base: 1799 rules (252 with conclusion selected). Queue: 510 rules.
+8000 rules inserted. Base: 1502 rules (252 with conclusion selected). Queue: 638 rules.
+8200 rules inserted. Base: 1552 rules (252 with conclusion selected). Queue: 675 rules.
+8400 rules inserted. Base: 1592 rules (252 with conclusion selected). Queue: 708 rules.
+8600 rules inserted. Base: 1655 rules (252 with conclusion selected). Queue: 812 rules.
+8800 rules inserted. Base: 1635 rules (252 with conclusion selected). Queue: 835 rules.
+9000 rules inserted. Base: 1609 rules (252 with conclusion selected). Queue: 806 rules.
+9200 rules inserted. Base: 1639 rules (252 with conclusion selected). Queue: 797 rules.
+9400 rules inserted. Base: 1599 rules (252 with conclusion selected). Queue: 772 rules.
+9600 rules inserted. Base: 1636 rules (252 with conclusion selected). Queue: 793 rules.
+9800 rules inserted. Base: 1669 rules (252 with conclusion selected). Queue: 797 rules.
+10000 rules inserted. Base: 1692 rules (252 with conclusion selected). Queue: 772 rules.
+10200 rules inserted. Base: 1712 rules (252 with conclusion selected). Queue: 774 rules.
+10400 rules inserted. Base: 1773 rules (252 with conclusion selected). Queue: 771 rules.
+10600 rules inserted. Base: 1803 rules (252 with conclusion selected). Queue: 801 rules.
+10800 rules inserted. Base: 1801 rules (252 with conclusion selected). Queue: 807 rules.
+11000 rules inserted. Base: 1767 rules (252 with conclusion selected). Queue: 794 rules.
+11200 rules inserted. Base: 1687 rules (252 with conclusion selected). Queue: 780 rules.
+11400 rules inserted. Base: 1688 rules (252 with conclusion selected). Queue: 779 rules.
+11600 rules inserted. Base: 1688 rules (252 with conclusion selected). Queue: 763 rules.
+11800 rules inserted. Base: 1687 rules (252 with conclusion selected). Queue: 752 rules.
+12000 rules inserted. Base: 1739 rules (252 with conclusion selected). Queue: 748 rules.
+12200 rules inserted. Base: 1778 rules (252 with conclusion selected). Queue: 723 rules.
+12400 rules inserted. Base: 1782 rules (252 with conclusion selected). Queue: 715 rules.
+12600 rules inserted. Base: 1789 rules (252 with conclusion selected). Queue: 694 rules.
+12800 rules inserted. Base: 1796 rules (252 with conclusion selected). Queue: 658 rules.
+13000 rules inserted. Base: 1749 rules (252 with conclusion selected). Queue: 589 rules.
+13200 rules inserted. Base: 1750 rules (252 with conclusion selected). Queue: 548 rules.
+13400 rules inserted. Base: 1758 rules (252 with conclusion selected). Queue: 531 rules.
+13600 rules inserted. Base: 1799 rules (252 with conclusion selected). Queue: 487 rules.
+13800 rules inserted. Base: 1809 rules (252 with conclusion selected). Queue: 444 rules.
+14000 rules inserted. Base: 1788 rules (252 with conclusion selected). Queue: 425 rules.
+14200 rules inserted. Base: 1754 rules (252 with conclusion selected). Queue: 384 rules.
+14400 rules inserted. Base: 1715 rules (252 with conclusion selected). Queue: 343 rules.
+14600 rules inserted. Base: 1610 rules (253 with conclusion selected). Queue: 355 rules.
+14800 rules inserted. Base: 1648 rules (254 with conclusion selected). Queue: 357 rules.
+15000 rules inserted. Base: 1696 rules (256 with conclusion selected). Queue: 353 rules.
+15200 rules inserted. Base: 1647 rules (252 with conclusion selected). Queue: 321 rules.
+15400 rules inserted. Base: 1635 rules (252 with conclusion selected). Queue: 304 rules.
+15600 rules inserted. Base: 1575 rules (253 with conclusion selected). Queue: 317 rules.
+15800 rules inserted. Base: 1551 rules (253 with conclusion selected). Queue: 311 rules.
+16000 rules inserted. Base: 1536 rules (253 with conclusion selected). Queue: 318 rules.
+16200 rules inserted. Base: 1571 rules (253 with conclusion selected). Queue: 304 rules.
+16400 rules inserted. Base: 1583 rules (253 with conclusion selected). Queue: 306 rules.
+16600 rules inserted. Base: 1375 rules (253 with conclusion selected). Queue: 280 rules.
+16800 rules inserted. Base: 1400 rules (253 with conclusion selected). Queue: 257 rules.
+17000 rules inserted. Base: 1403 rules (253 with conclusion selected). Queue: 250 rules.
+17200 rules inserted. Base: 1369 rules (255 with conclusion selected). Queue: 299 rules.
+17400 rules inserted. Base: 1391 rules (256 with conclusion selected). Queue: 353 rules.
+17600 rules inserted. Base: 1336 rules (257 with conclusion selected). Queue: 525 rules.
+17800 rules inserted. Base: 1358 rules (259 with conclusion selected). Queue: 601 rules.
+18000 rules inserted. Base: 1393 rules (262 with conclusion selected). Queue: 772 rules.
+18200 rules inserted. Base: 1365 rules (255 with conclusion selected). Queue: 853 rules.
+18400 rules inserted. Base: 1379 rules (255 with conclusion selected). Queue: 845 rules.
+18600 rules inserted. Base: 1402 rules (257 with conclusion selected). Queue: 915 rules.
+18800 rules inserted. Base: 1453 rules (257 with conclusion selected). Queue: 972 rules.
+19000 rules inserted. Base: 1406 rules (262 with conclusion selected). Queue: 1073 rules.
+19200 rules inserted. Base: 1418 rules (262 with conclusion selected). Queue: 997 rules.
+19400 rules inserted. Base: 1445 rules (262 with conclusion selected). Queue: 1003 rules.
+19600 rules inserted. Base: 1478 rules (264 with conclusion selected). Queue: 986 rules.
+19800 rules inserted. Base: 1500 rules (264 with conclusion selected). Queue: 960 rules.
+20000 rules inserted. Base: 1437 rules (254 with conclusion selected). Queue: 1022 rules.
+20200 rules inserted. Base: 1472 rules (254 with conclusion selected). Queue: 900 rules.
+20400 rules inserted. Base: 1488 rules (254 with conclusion selected). Queue: 811 rules.
+20600 rules inserted. Base: 1551 rules (254 with conclusion selected). Queue: 753 rules.
+20800 rules inserted. Base: 1568 rules (254 with conclusion selected). Queue: 712 rules.
+21000 rules inserted. Base: 1485 rules (256 with conclusion selected). Queue: 677 rules.
+21200 rules inserted. Base: 1524 rules (256 with conclusion selected). Queue: 572 rules.
+21400 rules inserted. Base: 1571 rules (256 with conclusion selected). Queue: 475 rules.
+21600 rules inserted. Base: 1492 rules (256 with conclusion selected). Queue: 417 rules.
+21800 rules inserted. Base: 1520 rules (256 with conclusion selected). Queue: 279 rules.
+22000 rules inserted. Base: 1468 rules (256 with conclusion selected). Queue: 183 rules.
+22200 rules inserted. Base: 1433 rules (256 with conclusion selected). Queue: 44 rules.
+Starting query not event(start)
+goal reachable: event(start)
+
+Derivation:
+
+1. Event start may be executed at {10}.
+event(start).
+
+2. By 1, event(start).
+The goal is reached, represented in the following fact:
+event(start).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10} (goal)
+
+The event start is executed at {10}.
+A trace has been found.
+RESULT not event(start) is false.
+-- Query not event(EndAuthB(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 285 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 580 rules (192 with conclusion selected). Queue: 121 rules.
+800 rules inserted. Base: 762 rules (214 with conclusion selected). Queue: 345 rules.
+1000 rules inserted. Base: 886 rules (224 with conclusion selected). Queue: 575 rules.
+1200 rules inserted. Base: 1007 rules (236 with conclusion selected). Queue: 697 rules.
+1400 rules inserted. Base: 1033 rules (236 with conclusion selected). Queue: 662 rules.
+1600 rules inserted. Base: 1091 rules (236 with conclusion selected). Queue: 759 rules.
+1800 rules inserted. Base: 1178 rules (244 with conclusion selected). Queue: 738 rules.
+2000 rules inserted. Base: 1155 rules (244 with conclusion selected). Queue: 763 rules.
+2200 rules inserted. Base: 1187 rules (244 with conclusion selected). Queue: 759 rules.
+2400 rules inserted. Base: 1243 rules (244 with conclusion selected). Queue: 873 rules.
+2600 rules inserted. Base: 1320 rules (250 with conclusion selected). Queue: 897 rules.
+2800 rules inserted. Base: 1369 rules (250 with conclusion selected). Queue: 937 rules.
+3000 rules inserted. Base: 1413 rules (250 with conclusion selected). Queue: 911 rules.
+3200 rules inserted. Base: 1464 rules (250 with conclusion selected). Queue: 1039 rules.
+3400 rules inserted. Base: 1479 rules (250 with conclusion selected). Queue: 1138 rules.
+3600 rules inserted. Base: 1454 rules (250 with conclusion selected). Queue: 1197 rules.
+3800 rules inserted. Base: 1441 rules (250 with conclusion selected). Queue: 1175 rules.
+4000 rules inserted. Base: 1514 rules (250 with conclusion selected). Queue: 1139 rules.
+4200 rules inserted. Base: 1564 rules (250 with conclusion selected). Queue: 1159 rules.
+4400 rules inserted. Base: 1629 rules (250 with conclusion selected). Queue: 1195 rules.
+4600 rules inserted. Base: 1639 rules (250 with conclusion selected). Queue: 1236 rules.
+4800 rules inserted. Base: 1653 rules (250 with conclusion selected). Queue: 1275 rules.
+5000 rules inserted. Base: 1665 rules (250 with conclusion selected). Queue: 1207 rules.
+5200 rules inserted. Base: 1713 rules (250 with conclusion selected). Queue: 1207 rules.
+5400 rules inserted. Base: 1794 rules (250 with conclusion selected). Queue: 1200 rules.
+5600 rules inserted. Base: 1833 rules (250 with conclusion selected). Queue: 1150 rules.
+5800 rules inserted. Base: 1871 rules (250 with conclusion selected). Queue: 1102 rules.
+6000 rules inserted. Base: 1903 rules (250 with conclusion selected). Queue: 1062 rules.
+6200 rules inserted. Base: 1945 rules (250 with conclusion selected). Queue: 993 rules.
+6400 rules inserted. Base: 1862 rules (250 with conclusion selected). Queue: 883 rules.
+6600 rules inserted. Base: 1908 rules (250 with conclusion selected). Queue: 786 rules.
+6800 rules inserted. Base: 1944 rules (250 with conclusion selected). Queue: 647 rules.
+7000 rules inserted. Base: 1934 rules (250 with conclusion selected). Queue: 510 rules.
+7200 rules inserted. Base: 1765 rules (250 with conclusion selected). Queue: 505 rules.
+7400 rules inserted. Base: 1810 rules (250 with conclusion selected). Queue: 452 rules.
+7600 rules inserted. Base: 1751 rules (251 with conclusion selected). Queue: 492 rules.
+7800 rules inserted. Base: 1796 rules (251 with conclusion selected). Queue: 513 rules.
+8000 rules inserted. Base: 1508 rules (251 with conclusion selected). Queue: 618 rules.
+8200 rules inserted. Base: 1566 rules (251 with conclusion selected). Queue: 662 rules.
+8400 rules inserted. Base: 1612 rules (251 with conclusion selected). Queue: 701 rules.
+8600 rules inserted. Base: 1661 rules (251 with conclusion selected). Queue: 801 rules.
+8800 rules inserted. Base: 1657 rules (251 with conclusion selected). Queue: 828 rules.
+9000 rules inserted. Base: 1645 rules (251 with conclusion selected). Queue: 809 rules.
+9200 rules inserted. Base: 1651 rules (251 with conclusion selected). Queue: 785 rules.
+9400 rules inserted. Base: 1639 rules (251 with conclusion selected). Queue: 770 rules.
+9600 rules inserted. Base: 1661 rules (251 with conclusion selected). Queue: 778 rules.
+9800 rules inserted. Base: 1681 rules (251 with conclusion selected). Queue: 795 rules.
+10000 rules inserted. Base: 1710 rules (251 with conclusion selected). Queue: 774 rules.
+10200 rules inserted. Base: 1729 rules (251 with conclusion selected). Queue: 759 rules.
+10400 rules inserted. Base: 1791 rules (251 with conclusion selected). Queue: 769 rules.
+10600 rules inserted. Base: 1807 rules (251 with conclusion selected). Queue: 803 rules.
+10800 rules inserted. Base: 1819 rules (251 with conclusion selected). Queue: 811 rules.
+11000 rules inserted. Base: 1777 rules (251 with conclusion selected). Queue: 793 rules.
+11200 rules inserted. Base: 1713 rules (251 with conclusion selected). Queue: 789 rules.
+11400 rules inserted. Base: 1699 rules (251 with conclusion selected). Queue: 778 rules.
+11600 rules inserted. Base: 1694 rules (251 with conclusion selected). Queue: 769 rules.
+11800 rules inserted. Base: 1713 rules (251 with conclusion selected). Queue: 750 rules.
+12000 rules inserted. Base: 1746 rules (251 with conclusion selected). Queue: 749 rules.
+12200 rules inserted. Base: 1785 rules (251 with conclusion selected). Queue: 723 rules.
+12400 rules inserted. Base: 1790 rules (251 with conclusion selected). Queue: 702 rules.
+12600 rules inserted. Base: 1811 rules (251 with conclusion selected). Queue: 687 rules.
+12800 rules inserted. Base: 1809 rules (251 with conclusion selected). Queue: 664 rules.
+13000 rules inserted. Base: 1789 rules (251 with conclusion selected). Queue: 596 rules.
+13200 rules inserted. Base: 1760 rules (251 with conclusion selected). Queue: 553 rules.
+13400 rules inserted. Base: 1787 rules (251 with conclusion selected). Queue: 532 rules.
+13600 rules inserted. Base: 1822 rules (251 with conclusion selected). Queue: 492 rules.
+13800 rules inserted. Base: 1822 rules (251 with conclusion selected). Queue: 448 rules.
+14000 rules inserted. Base: 1821 rules (251 with conclusion selected). Queue: 431 rules.
+14200 rules inserted. Base: 1766 rules (251 with conclusion selected). Queue: 387 rules.
+14400 rules inserted. Base: 1743 rules (251 with conclusion selected). Queue: 357 rules.
+14600 rules inserted. Base: 1641 rules (252 with conclusion selected). Queue: 365 rules.
+14800 rules inserted. Base: 1665 rules (254 with conclusion selected). Queue: 346 rules.
+15000 rules inserted. Base: 1723 rules (256 with conclusion selected). Queue: 358 rules.
+15200 rules inserted. Base: 1712 rules (259 with conclusion selected). Queue: 315 rules.
+15400 rules inserted. Base: 1671 rules (255 with conclusion selected). Queue: 303 rules.
+15600 rules inserted. Base: 1574 rules (252 with conclusion selected). Queue: 315 rules.
+15800 rules inserted. Base: 1559 rules (252 with conclusion selected). Queue: 308 rules.
+16000 rules inserted. Base: 1540 rules (253 with conclusion selected). Queue: 309 rules.
+16200 rules inserted. Base: 1564 rules (253 with conclusion selected). Queue: 312 rules.
+16400 rules inserted. Base: 1580 rules (253 with conclusion selected). Queue: 303 rules.
+16600 rules inserted. Base: 1379 rules (254 with conclusion selected). Queue: 284 rules.
+16800 rules inserted. Base: 1387 rules (253 with conclusion selected). Queue: 272 rules.
+17000 rules inserted. Base: 1404 rules (253 with conclusion selected). Queue: 254 rules.
+17200 rules inserted. Base: 1368 rules (254 with conclusion selected). Queue: 295 rules.
+17400 rules inserted. Base: 1387 rules (254 with conclusion selected). Queue: 306 rules.
+17600 rules inserted. Base: 1344 rules (257 with conclusion selected). Queue: 535 rules.
+17800 rules inserted. Base: 1383 rules (257 with conclusion selected). Queue: 567 rules.
+18000 rules inserted. Base: 1377 rules (262 with conclusion selected). Queue: 763 rules.
+18200 rules inserted. Base: 1359 rules (255 with conclusion selected). Queue: 849 rules.
+18400 rules inserted. Base: 1385 rules (255 with conclusion selected). Queue: 859 rules.
+18600 rules inserted. Base: 1390 rules (257 with conclusion selected). Queue: 920 rules.
+18800 rules inserted. Base: 1446 rules (257 with conclusion selected). Queue: 978 rules.
+19000 rules inserted. Base: 1388 rules (262 with conclusion selected). Queue: 1101 rules.
+19200 rules inserted. Base: 1433 rules (262 with conclusion selected). Queue: 1018 rules.
+19400 rules inserted. Base: 1461 rules (262 with conclusion selected). Queue: 987 rules.
+19600 rules inserted. Base: 1484 rules (262 with conclusion selected). Queue: 973 rules.
+19800 rules inserted. Base: 1526 rules (264 with conclusion selected). Queue: 964 rules.
+20000 rules inserted. Base: 1524 rules (266 with conclusion selected). Queue: 1010 rules.
+20200 rules inserted. Base: 1464 rules (254 with conclusion selected). Queue: 916 rules.
+20400 rules inserted. Base: 1473 rules (254 with conclusion selected). Queue: 821 rules.
+20600 rules inserted. Base: 1547 rules (254 with conclusion selected). Queue: 772 rules.
+20800 rules inserted. Base: 1565 rules (254 with conclusion selected). Queue: 729 rules.
+21000 rules inserted. Base: 1476 rules (256 with conclusion selected). Queue: 701 rules.
+21200 rules inserted. Base: 1515 rules (256 with conclusion selected). Queue: 575 rules.
+21400 rules inserted. Base: 1554 rules (256 with conclusion selected). Queue: 480 rules.
+21600 rules inserted. Base: 1559 rules (256 with conclusion selected). Queue: 430 rules.
+21800 rules inserted. Base: 1519 rules (256 with conclusion selected). Queue: 299 rules.
+22000 rules inserted. Base: 1458 rules (256 with conclusion selected). Queue: 214 rules.
+22200 rules inserted. Base: 1427 rules (256 with conclusion selected). Queue: 71 rules.
+Starting query not event(EndAuthB(x,y,k))
+goal reachable: event(EndAuthB(ED_B[],aid_B[],pk(SOTK1_B[])))
+
+Derivation:
+
+1. The message (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])) may be sent to the attacker at output {9}.
+attacker((pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[]))).
+
+2. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 1-proj-4-tuple the attacker may obtain pk(SK_A[]).
+attacker(pk(SK_A[])).
+
+3. By 2, the attacker may know pk(SK_A[]).
+So the attacker may know pk(SK_A[]) in phase 1.
+attacker_p1(pk(SK_A[])).
+
+4. By 3, the attacker may know pk(SK_A[]) in phase 1.
+So the attacker may know pk(SK_A[]) in phase 2.
+attacker_p2(pk(SK_A[])).
+
+5. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) may be sent to the attacker in phase 1 at output {15}.
+attacker_p1((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+6. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain aid_A[] in phase 1.
+attacker_p1(aid_A[]).
+
+7. By 6, the attacker may know aid_A[] in phase 1.
+So the attacker may know aid_A[] in phase 2.
+attacker_p2(aid_A[]).
+
+8. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+attacker_p1(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+9. By 8, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+So the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+attacker_p2(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+10. By 9, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+By 7, the attacker may know aid_A[] in phase 2.
+By 4, the attacker may know pk(SK_A[]) in phase 2.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 2.
+attacker_p2((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+11. The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) may be sent to the attacker in phase 2 at output {54}.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+12. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 6-proj-6-tuple the attacker may obtain ED_A[] in phase 2.
+attacker_p2(ED_A[]).
+
+13. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_A[]) in phase 2.
+attacker_p2(pk(SAC_A[])).
+
+14. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+attacker_p2(sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))).
+
+15. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_A[]) in phase 2.
+attacker_p2(pk(SOTK1_A[])).
+
+16. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+attacker_p2(sign(SK_A[],rb(pk(SOTK1_A[])))).
+
+17. By 7, the attacker may know aid_A[] in phase 2.
+By 16, the attacker may know sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+By 15, the attacker may know pk(SOTK1_A[]) in phase 2.
+By 14, the attacker may know sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+By 13, the attacker may know pk(SAC_A[]) in phase 2.
+By 12, the attacker may know ED_A[] in phase 2.
+Using the function 6-tuple the attacker may obtain (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+18. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 2-proj-4-tuple the attacker may obtain pk(SK_B[]).
+attacker(pk(SK_B[])).
+
+19. By 18, the attacker may know pk(SK_B[]).
+So the attacker may know pk(SK_B[]) in phase 1.
+attacker_p1(pk(SK_B[])).
+
+20. By 19, the attacker may know pk(SK_B[]) in phase 1.
+So the attacker may know pk(SK_B[]) in phase 2.
+attacker_p2(pk(SK_B[])).
+
+21. By 20, the attacker may know pk(SK_B[]) in phase 2.
+So the attacker may know pk(SK_B[]) in phase 3.
+attacker_p3(pk(SK_B[])).
+
+22. By 21, the attacker may know pk(SK_B[]) in phase 3.
+So the attacker may know pk(SK_B[]) in phase 4.
+attacker_p4(pk(SK_B[])).
+
+23. The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) may be sent to the attacker in phase 3 at output {19}.
+attacker_p3((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+24. By 23, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 2-proj-3-tuple the attacker may obtain aid_B[] in phase 3.
+attacker_p3(aid_B[]).
+
+25. By 24, the attacker may know aid_B[] in phase 3.
+So the attacker may know aid_B[] in phase 4.
+attacker_p4(aid_B[]).
+
+26. By 23, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+attacker_p3(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+27. By 26, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+So the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+attacker_p4(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+28. By 27, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+By 25, the attacker may know aid_B[] in phase 4.
+By 22, the attacker may know pk(SK_B[]) in phase 4.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 4.
+attacker_p4((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+29. The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) may be sent to the attacker in phase 4 at output {73}.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+30. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 6-proj-6-tuple the attacker may obtain ED_B[] in phase 4.
+attacker_p4(ED_B[]).
+
+31. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_B[]) in phase 4.
+attacker_p4(pk(SAC_B[])).
+
+32. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+attacker_p4(sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))).
+
+33. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_B[]) in phase 4.
+attacker_p4(pk(SOTK1_B[])).
+
+34. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+attacker_p4(sign(SK_B[],rb(pk(SOTK1_B[])))).
+
+35. By 25, the attacker may know aid_B[] in phase 4.
+By 34, the attacker may know sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+By 33, the attacker may know pk(SOTK1_B[]) in phase 4.
+By 32, the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+By 31, the attacker may know pk(SAC_B[]) in phase 4.
+By 30, the attacker may know ED_B[] in phase 4.
+Using the function 6-tuple the attacker may obtain (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+36. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) that the attacker may have in phase 4 by 28 may be received at input {35}.
+The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) that the attacker may have in phase 4 by 35 may be received at input {37}.
+So the message sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) may be sent to the attacker in phase 4 at output {43}.
+attacker_p4(sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))))).
+
+37. The message sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) that the attacker may have in phase 4 by 36 may be received at input {74}.
+So event EndAuthB(ED_B[],aid_B[],pk(SOTK1_B[])) may be executed at {76}.
+event(EndAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+
+38. By 37, event(EndAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+The goal is reached, represented in the following fact:
+event(EndAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10}
+
+out(prov_ca, (~M_4,~M_5,~M_6)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M_6 = pk(SK_A_2) at {15} in copy a_1
+
+out(prov_ca, (~M_7,~M_8,~M_9)) with ~M_7 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_8 = aid_A, ~M_9 = pk(SK_A_2) at {15} in copy a_2
+
+out(c, (~M_10,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_10 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {54} in copy a_3
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_4
+
+in(c, (~M_5,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_5 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {26} in copy a_4
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_4
+
+out(c, ~M_16) with ~M_16 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {32} in copy a_4
+
+out(prov_ca, (~M_17,~M_18,~M_19)) with ~M_17 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_18 = aid_B, ~M_19 = pk(SK_B_2) at {19} in copy a_1
+
+out(prov_ca, (~M_20,~M_21,~M_22)) with ~M_20 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_21 = aid_B, ~M_22 = pk(SK_B_2) at {19} in copy a_2
+
+out(c, (~M_23,~M_24,~M_25,~M_26,~M_27,~M_28)) with ~M_23 = aid_B, ~M_24 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_25 = pk(SOTK1_B), ~M_26 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_27 = pk(SAC_B), ~M_28 = ED_B at {73} in copy a_5
+
+out(c, (~M_29,~M_30,~M_31,~M_32,~M_33,~M_34)) with ~M_29 = aid_B, ~M_30 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_31 = pk(SOTK1_B), ~M_32 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_33 = pk(SAC_B), ~M_34 = ED_B at {73} in copy a_6
+
+in(prov_ca, (~M_17,~M_18,~M_1)) with ~M_17 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_18 = aid_B, ~M_1 = pk(SK_B_2) at {35} in copy a_4
+
+in(c, (~M_18,~M_24,~M_25,~M_26,~M_27,~M_28)) with ~M_18 = aid_B, ~M_24 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_25 = pk(SOTK1_B), ~M_26 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_27 = pk(SAC_B), ~M_28 = ED_B at {37} in copy a_4
+
+event EndProviderAuthB(ED_B,aid_B,pk(SOTK1_B)) at {42} in copy a_4
+
+out(c, ~M_35) with ~M_35 = sign(SK_Prov_2,concat3(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))))) at {43} in copy a_4
+
+in(c, ~M_35) with ~M_35 = sign(SK_Prov_2,concat3(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))))) at {74} in copy a_5
+
+event EndAuthB(ED_B,aid_B,pk(SOTK1_B)) at {76} in copy a_5 (goal)
+
+The event EndAuthB(ED_B,aid_B,pk(SOTK1_B)) is executed at {76} in copy a_5.
+A trace has been found.
+RESULT not event(EndAuthB(x,y,k)) is false.
+-- Query not event(EndAuthA(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 285 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 580 rules (192 with conclusion selected). Queue: 121 rules.
+800 rules inserted. Base: 762 rules (215 with conclusion selected). Queue: 334 rules.
+1000 rules inserted. Base: 885 rules (224 with conclusion selected). Queue: 566 rules.
+1200 rules inserted. Base: 999 rules (236 with conclusion selected). Queue: 688 rules.
+1400 rules inserted. Base: 1026 rules (236 with conclusion selected). Queue: 656 rules.
+1600 rules inserted. Base: 1086 rules (236 with conclusion selected). Queue: 752 rules.
+1800 rules inserted. Base: 1155 rules (244 with conclusion selected). Queue: 739 rules.
+2000 rules inserted. Base: 1132 rules (244 with conclusion selected). Queue: 770 rules.
+2200 rules inserted. Base: 1180 rules (244 with conclusion selected). Queue: 774 rules.
+2400 rules inserted. Base: 1245 rules (244 with conclusion selected). Queue: 862 rules.
+2600 rules inserted. Base: 1315 rules (250 with conclusion selected). Queue: 899 rules.
+2800 rules inserted. Base: 1345 rules (250 with conclusion selected). Queue: 928 rules.
+3000 rules inserted. Base: 1411 rules (250 with conclusion selected). Queue: 922 rules.
+3200 rules inserted. Base: 1462 rules (250 with conclusion selected). Queue: 1042 rules.
+3400 rules inserted. Base: 1461 rules (250 with conclusion selected). Queue: 1133 rules.
+3600 rules inserted. Base: 1440 rules (250 with conclusion selected). Queue: 1208 rules.
+3800 rules inserted. Base: 1441 rules (250 with conclusion selected). Queue: 1169 rules.
+4000 rules inserted. Base: 1506 rules (250 with conclusion selected). Queue: 1143 rules.
+4200 rules inserted. Base: 1561 rules (250 with conclusion selected). Queue: 1153 rules.
+4400 rules inserted. Base: 1616 rules (250 with conclusion selected). Queue: 1211 rules.
+4600 rules inserted. Base: 1629 rules (250 with conclusion selected). Queue: 1233 rules.
+4800 rules inserted. Base: 1637 rules (250 with conclusion selected). Queue: 1279 rules.
+5000 rules inserted. Base: 1661 rules (250 with conclusion selected). Queue: 1196 rules.
+5200 rules inserted. Base: 1710 rules (250 with conclusion selected). Queue: 1214 rules.
+5400 rules inserted. Base: 1794 rules (250 with conclusion selected). Queue: 1190 rules.
+5600 rules inserted. Base: 1817 rules (250 with conclusion selected). Queue: 1140 rules.
+5800 rules inserted. Base: 1853 rules (250 with conclusion selected). Queue: 1099 rules.
+6000 rules inserted. Base: 1901 rules (250 with conclusion selected). Queue: 1070 rules.
+6200 rules inserted. Base: 1926 rules (250 with conclusion selected). Queue: 986 rules.
+6400 rules inserted. Base: 1847 rules (250 with conclusion selected). Queue: 884 rules.
+6600 rules inserted. Base: 1889 rules (250 with conclusion selected). Queue: 772 rules.
+6800 rules inserted. Base: 1935 rules (250 with conclusion selected). Queue: 640 rules.
+7000 rules inserted. Base: 1879 rules (250 with conclusion selected). Queue: 509 rules.
+7200 rules inserted. Base: 1762 rules (250 with conclusion selected). Queue: 506 rules.
+7400 rules inserted. Base: 1803 rules (250 with conclusion selected). Queue: 450 rules.
+7600 rules inserted. Base: 1728 rules (251 with conclusion selected). Queue: 499 rules.
+7800 rules inserted. Base: 1789 rules (251 with conclusion selected). Queue: 513 rules.
+8000 rules inserted. Base: 1497 rules (252 with conclusion selected). Queue: 626 rules.
+8200 rules inserted. Base: 1542 rules (252 with conclusion selected). Queue: 660 rules.
+8400 rules inserted. Base: 1585 rules (252 with conclusion selected). Queue: 710 rules.
+8600 rules inserted. Base: 1651 rules (252 with conclusion selected). Queue: 805 rules.
+8800 rules inserted. Base: 1638 rules (252 with conclusion selected). Queue: 838 rules.
+9000 rules inserted. Base: 1634 rules (252 with conclusion selected). Queue: 806 rules.
+9200 rules inserted. Base: 1640 rules (252 with conclusion selected). Queue: 789 rules.
+9400 rules inserted. Base: 1592 rules (252 with conclusion selected). Queue: 774 rules.
+9600 rules inserted. Base: 1644 rules (252 with conclusion selected). Queue: 793 rules.
+9800 rules inserted. Base: 1668 rules (252 with conclusion selected). Queue: 797 rules.
+10000 rules inserted. Base: 1690 rules (252 with conclusion selected). Queue: 773 rules.
+10200 rules inserted. Base: 1710 rules (252 with conclusion selected). Queue: 768 rules.
+10400 rules inserted. Base: 1767 rules (252 with conclusion selected). Queue: 770 rules.
+10600 rules inserted. Base: 1795 rules (252 with conclusion selected). Queue: 803 rules.
+10800 rules inserted. Base: 1802 rules (252 with conclusion selected). Queue: 807 rules.
+11000 rules inserted. Base: 1761 rules (252 with conclusion selected). Queue: 798 rules.
+11200 rules inserted. Base: 1678 rules (252 with conclusion selected). Queue: 782 rules.
+11400 rules inserted. Base: 1690 rules (252 with conclusion selected). Queue: 778 rules.
+11600 rules inserted. Base: 1681 rules (252 with conclusion selected). Queue: 764 rules.
+11800 rules inserted. Base: 1688 rules (252 with conclusion selected). Queue: 755 rules.
+12000 rules inserted. Base: 1731 rules (252 with conclusion selected). Queue: 746 rules.
+12200 rules inserted. Base: 1776 rules (252 with conclusion selected). Queue: 726 rules.
+12400 rules inserted. Base: 1780 rules (252 with conclusion selected). Queue: 706 rules.
+12600 rules inserted. Base: 1781 rules (252 with conclusion selected). Queue: 692 rules.
+12800 rules inserted. Base: 1798 rules (252 with conclusion selected). Queue: 664 rules.
+13000 rules inserted. Base: 1743 rules (252 with conclusion selected). Queue: 595 rules.
+13200 rules inserted. Base: 1747 rules (252 with conclusion selected). Queue: 550 rules.
+13400 rules inserted. Base: 1763 rules (252 with conclusion selected). Queue: 525 rules.
+13600 rules inserted. Base: 1811 rules (252 with conclusion selected). Queue: 490 rules.
+13800 rules inserted. Base: 1812 rules (252 with conclusion selected). Queue: 443 rules.
+14000 rules inserted. Base: 1787 rules (252 with conclusion selected). Queue: 429 rules.
+14200 rules inserted. Base: 1754 rules (252 with conclusion selected). Queue: 383 rules.
+14400 rules inserted. Base: 1723 rules (252 with conclusion selected). Queue: 349 rules.
+14600 rules inserted. Base: 1604 rules (253 with conclusion selected). Queue: 356 rules.
+14800 rules inserted. Base: 1648 rules (254 with conclusion selected). Queue: 366 rules.
+15000 rules inserted. Base: 1693 rules (256 with conclusion selected). Queue: 358 rules.
+15200 rules inserted. Base: 1654 rules (252 with conclusion selected). Queue: 322 rules.
+15400 rules inserted. Base: 1641 rules (252 with conclusion selected). Queue: 302 rules.
+15600 rules inserted. Base: 1568 rules (253 with conclusion selected). Queue: 309 rules.
+15800 rules inserted. Base: 1561 rules (253 with conclusion selected). Queue: 309 rules.
+16000 rules inserted. Base: 1536 rules (253 with conclusion selected). Queue: 314 rules.
+16200 rules inserted. Base: 1567 rules (253 with conclusion selected). Queue: 304 rules.
+16400 rules inserted. Base: 1586 rules (253 with conclusion selected). Queue: 303 rules.
+16600 rules inserted. Base: 1381 rules (253 with conclusion selected). Queue: 286 rules.
+16800 rules inserted. Base: 1394 rules (253 with conclusion selected). Queue: 262 rules.
+17000 rules inserted. Base: 1399 rules (253 with conclusion selected). Queue: 248 rules.
+17200 rules inserted. Base: 1371 rules (255 with conclusion selected). Queue: 297 rules.
+17400 rules inserted. Base: 1384 rules (254 with conclusion selected). Queue: 345 rules.
+17600 rules inserted. Base: 1340 rules (257 with conclusion selected). Queue: 527 rules.
+17800 rules inserted. Base: 1362 rules (257 with conclusion selected). Queue: 601 rules.
+18000 rules inserted. Base: 1393 rules (262 with conclusion selected). Queue: 775 rules.
+18200 rules inserted. Base: 1371 rules (255 with conclusion selected). Queue: 849 rules.
+18400 rules inserted. Base: 1371 rules (255 with conclusion selected). Queue: 844 rules.
+18600 rules inserted. Base: 1400 rules (257 with conclusion selected). Queue: 920 rules.
+18800 rules inserted. Base: 1460 rules (257 with conclusion selected). Queue: 976 rules.
+19000 rules inserted. Base: 1402 rules (262 with conclusion selected). Queue: 1077 rules.
+19200 rules inserted. Base: 1412 rules (262 with conclusion selected). Queue: 1006 rules.
+19400 rules inserted. Base: 1452 rules (262 with conclusion selected). Queue: 1000 rules.
+19600 rules inserted. Base: 1472 rules (264 with conclusion selected). Queue: 994 rules.
+19800 rules inserted. Base: 1522 rules (264 with conclusion selected). Queue: 969 rules.
+20000 rules inserted. Base: 1431 rules (254 with conclusion selected). Queue: 1033 rules.
+20200 rules inserted. Base: 1469 rules (254 with conclusion selected). Queue: 907 rules.
+20400 rules inserted. Base: 1482 rules (254 with conclusion selected). Queue: 815 rules.
+20600 rules inserted. Base: 1553 rules (254 with conclusion selected). Queue: 758 rules.
+20800 rules inserted. Base: 1572 rules (254 with conclusion selected). Queue: 714 rules.
+21000 rules inserted. Base: 1483 rules (256 with conclusion selected). Queue: 684 rules.
+21200 rules inserted. Base: 1517 rules (256 with conclusion selected). Queue: 572 rules.
+21400 rules inserted. Base: 1564 rules (256 with conclusion selected). Queue: 477 rules.
+21600 rules inserted. Base: 1491 rules (256 with conclusion selected). Queue: 429 rules.
+21800 rules inserted. Base: 1514 rules (256 with conclusion selected). Queue: 285 rules.
+22000 rules inserted. Base: 1468 rules (256 with conclusion selected). Queue: 192 rules.
+22200 rules inserted. Base: 1439 rules (256 with conclusion selected). Queue: 52 rules.
+Starting query not event(EndAuthA(x,y,k))
+goal reachable: event(EndAuthA(ED_A[],aid_A[],pk(SOTK1_A[])))
+
+Derivation:
+
+1. The message (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])) may be sent to the attacker at output {9}.
+attacker((pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[]))).
+
+2. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 1-proj-4-tuple the attacker may obtain pk(SK_A[]).
+attacker(pk(SK_A[])).
+
+3. By 2, the attacker may know pk(SK_A[]).
+So the attacker may know pk(SK_A[]) in phase 1.
+attacker_p1(pk(SK_A[])).
+
+4. By 3, the attacker may know pk(SK_A[]) in phase 1.
+So the attacker may know pk(SK_A[]) in phase 2.
+attacker_p2(pk(SK_A[])).
+
+5. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) may be sent to the attacker in phase 1 at output {15}.
+attacker_p1((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+6. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain aid_A[] in phase 1.
+attacker_p1(aid_A[]).
+
+7. By 6, the attacker may know aid_A[] in phase 1.
+So the attacker may know aid_A[] in phase 2.
+attacker_p2(aid_A[]).
+
+8. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+attacker_p1(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+9. By 8, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+So the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+attacker_p2(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+10. By 9, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+By 7, the attacker may know aid_A[] in phase 2.
+By 4, the attacker may know pk(SK_A[]) in phase 2.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 2.
+attacker_p2((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+11. The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) may be sent to the attacker in phase 2 at output {54}.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+12. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 6-proj-6-tuple the attacker may obtain ED_A[] in phase 2.
+attacker_p2(ED_A[]).
+
+13. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_A[]) in phase 2.
+attacker_p2(pk(SAC_A[])).
+
+14. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+attacker_p2(sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))).
+
+15. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_A[]) in phase 2.
+attacker_p2(pk(SOTK1_A[])).
+
+16. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+attacker_p2(sign(SK_A[],rb(pk(SOTK1_A[])))).
+
+17. By 7, the attacker may know aid_A[] in phase 2.
+By 16, the attacker may know sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+By 15, the attacker may know pk(SOTK1_A[]) in phase 2.
+By 14, the attacker may know sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+By 13, the attacker may know pk(SAC_A[]) in phase 2.
+By 12, the attacker may know ED_A[] in phase 2.
+Using the function 6-tuple the attacker may obtain (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+18. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+So the message sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))))) may be sent to the attacker in phase 2 at output {32}.
+attacker_p2(sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))))).
+
+19. The message sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))))) that the attacker may have in phase 2 by 18 may be received at input {55}.
+So event EndAuthA(ED_A[],aid_A[],pk(SOTK1_A[])) may be executed at {57}.
+event(EndAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+
+20. By 19, event(EndAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+The goal is reached, represented in the following fact:
+event(EndAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10}
+
+out(prov_ca, (~M_4,~M_5,~M_6)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M_6 = pk(SK_A_2) at {15} in copy a_1
+
+out(c, (~M_7,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_7 = aid_A, ~M_8 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_9 = pk(SOTK1_A), ~M_10 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_11 = pk(SAC_A), ~M_12 = ED_A at {54} in copy a_2
+
+out(c, (~M_13,~M_14,~M_15,~M_16,~M_17,~M_18)) with ~M_13 = aid_A, ~M_14 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_15 = pk(SOTK1_A), ~M_16 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_17 = pk(SAC_A), ~M_18 = ED_A at {54} in copy a_3
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_4
+
+in(c, (~M_5,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_5 = aid_A, ~M_8 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_9 = pk(SOTK1_A), ~M_10 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_11 = pk(SAC_A), ~M_12 = ED_A at {26} in copy a_4
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_4
+
+out(c, ~M_19) with ~M_19 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {32} in copy a_4
+
+in(c, ~M_19) with ~M_19 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {55} in copy a_2
+
+event EndAuthA(ED_A,aid_A,pk(SOTK1_A)) at {57} in copy a_2 (goal)
+
+The event EndAuthA(ED_A,aid_A,pk(SOTK1_A)) is executed at {57} in copy a_2.
+A trace has been found.
+RESULT not event(EndAuthA(x,y,k)) is false.
+-- Query not event(EndProviderAuthA(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 285 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 579 rules (192 with conclusion selected). Queue: 122 rules.
+800 rules inserted. Base: 760 rules (210 with conclusion selected). Queue: 287 rules.
+1000 rules inserted. Base: 880 rules (224 with conclusion selected). Queue: 536 rules.
+1200 rules inserted. Base: 1009 rules (236 with conclusion selected). Queue: 705 rules.
+1400 rules inserted. Base: 1035 rules (236 with conclusion selected). Queue: 675 rules.
+1600 rules inserted. Base: 1095 rules (236 with conclusion selected). Queue: 773 rules.
+1800 rules inserted. Base: 1189 rules (244 with conclusion selected). Queue: 745 rules.
+2000 rules inserted. Base: 1150 rules (244 with conclusion selected). Queue: 778 rules.
+2200 rules inserted. Base: 1172 rules (244 with conclusion selected). Queue: 743 rules.
+2400 rules inserted. Base: 1230 rules (244 with conclusion selected). Queue: 880 rules.
+2600 rules inserted. Base: 1320 rules (250 with conclusion selected). Queue: 896 rules.
+2800 rules inserted. Base: 1367 rules (250 with conclusion selected). Queue: 971 rules.
+3000 rules inserted. Base: 1393 rules (250 with conclusion selected). Queue: 900 rules.
+3200 rules inserted. Base: 1452 rules (250 with conclusion selected). Queue: 1059 rules.
+3400 rules inserted. Base: 1500 rules (250 with conclusion selected). Queue: 1129 rules.
+3600 rules inserted. Base: 1475 rules (250 with conclusion selected). Queue: 1195 rules.
+3800 rules inserted. Base: 1462 rules (250 with conclusion selected). Queue: 1216 rules.
+4000 rules inserted. Base: 1526 rules (250 with conclusion selected). Queue: 1138 rules.
+4200 rules inserted. Base: 1551 rules (250 with conclusion selected). Queue: 1196 rules.
+4400 rules inserted. Base: 1651 rules (250 with conclusion selected). Queue: 1197 rules.
+4600 rules inserted. Base: 1664 rules (250 with conclusion selected). Queue: 1225 rules.
+4800 rules inserted. Base: 1676 rules (250 with conclusion selected). Queue: 1264 rules.
+5000 rules inserted. Base: 1680 rules (250 with conclusion selected). Queue: 1263 rules.
+5200 rules inserted. Base: 1728 rules (250 with conclusion selected). Queue: 1169 rules.
+5400 rules inserted. Base: 1778 rules (250 with conclusion selected). Queue: 1241 rules.
+5600 rules inserted. Base: 1845 rules (250 with conclusion selected). Queue: 1158 rules.
+5800 rules inserted. Base: 1881 rules (250 with conclusion selected). Queue: 1116 rules.
+6000 rules inserted. Base: 1928 rules (250 with conclusion selected). Queue: 1094 rules.
+6200 rules inserted. Base: 1984 rules (250 with conclusion selected). Queue: 1042 rules.
+6400 rules inserted. Base: 1874 rules (250 with conclusion selected). Queue: 877 rules.
+6600 rules inserted. Base: 1930 rules (250 with conclusion selected). Queue: 836 rules.
+6800 rules inserted. Base: 1956 rules (250 with conclusion selected). Queue: 699 rules.
+7000 rules inserted. Base: 2002 rules (250 with conclusion selected). Queue: 567 rules.
+7200 rules inserted. Base: 1799 rules (250 with conclusion selected). Queue: 504 rules.
+7400 rules inserted. Base: 1806 rules (250 with conclusion selected). Queue: 484 rules.
+7600 rules inserted. Base: 1774 rules (252 with conclusion selected). Queue: 466 rules.
+7800 rules inserted. Base: 1802 rules (252 with conclusion selected). Queue: 513 rules.
+8000 rules inserted. Base: 1673 rules (252 with conclusion selected). Queue: 566 rules.
+8200 rules inserted. Base: 1573 rules (252 with conclusion selected). Queue: 659 rules.
+8400 rules inserted. Base: 1629 rules (252 with conclusion selected). Queue: 683 rules.
+8600 rules inserted. Base: 1680 rules (252 with conclusion selected). Queue: 768 rules.
+8800 rules inserted. Base: 1704 rules (252 with conclusion selected). Queue: 823 rules.
+9000 rules inserted. Base: 1664 rules (252 with conclusion selected). Queue: 830 rules.
+9200 rules inserted. Base: 1680 rules (252 with conclusion selected). Queue: 786 rules.
+9400 rules inserted. Base: 1667 rules (252 with conclusion selected). Queue: 780 rules.
+9600 rules inserted. Base: 1676 rules (252 with conclusion selected). Queue: 771 rules.
+9800 rules inserted. Base: 1708 rules (252 with conclusion selected). Queue: 809 rules.
+10000 rules inserted. Base: 1735 rules (252 with conclusion selected). Queue: 777 rules.
+10200 rules inserted. Base: 1749 rules (252 with conclusion selected). Queue: 772 rules.
+10400 rules inserted. Base: 1801 rules (252 with conclusion selected). Queue: 761 rules.
+10600 rules inserted. Base: 1843 rules (252 with conclusion selected). Queue: 795 rules.
+10800 rules inserted. Base: 1837 rules (252 with conclusion selected). Queue: 802 rules.
+11000 rules inserted. Base: 1836 rules (252 with conclusion selected). Queue: 800 rules.
+11200 rules inserted. Base: 1775 rules (252 with conclusion selected). Queue: 796 rules.
+11400 rules inserted. Base: 1739 rules (252 with conclusion selected). Queue: 777 rules.
+11600 rules inserted. Base: 1740 rules (252 with conclusion selected). Queue: 777 rules.
+11800 rules inserted. Base: 1737 rules (252 with conclusion selected). Queue: 754 rules.
+12000 rules inserted. Base: 1753 rules (252 with conclusion selected). Queue: 740 rules.
+12200 rules inserted. Base: 1785 rules (252 with conclusion selected). Queue: 735 rules.
+12400 rules inserted. Base: 1829 rules (252 with conclusion selected). Queue: 708 rules.
+12600 rules inserted. Base: 1834 rules (252 with conclusion selected). Queue: 690 rules.
+12800 rules inserted. Base: 1840 rules (252 with conclusion selected). Queue: 689 rules.
+13000 rules inserted. Base: 1839 rules (252 with conclusion selected). Queue: 615 rules.
+13200 rules inserted. Base: 1799 rules (252 with conclusion selected). Queue: 568 rules.
+13400 rules inserted. Base: 1802 rules (252 with conclusion selected). Queue: 526 rules.
+13600 rules inserted. Base: 1839 rules (252 with conclusion selected). Queue: 504 rules.
+13800 rules inserted. Base: 1864 rules (252 with conclusion selected). Queue: 465 rules.
+14000 rules inserted. Base: 1857 rules (252 with conclusion selected). Queue: 448 rules.
+14200 rules inserted. Base: 1829 rules (252 with conclusion selected). Queue: 404 rules.
+14400 rules inserted. Base: 1790 rules (252 with conclusion selected). Queue: 382 rules.
+14600 rules inserted. Base: 1726 rules (253 with conclusion selected). Queue: 362 rules.
+14800 rules inserted. Base: 1682 rules (253 with conclusion selected). Queue: 365 rules.
+15000 rules inserted. Base: 1732 rules (256 with conclusion selected). Queue: 372 rules.
+15200 rules inserted. Base: 1729 rules (256 with conclusion selected). Queue: 336 rules.
+15400 rules inserted. Base: 1691 rules (252 with conclusion selected). Queue: 309 rules.
+15600 rules inserted. Base: 1722 rules (252 with conclusion selected). Queue: 320 rules.
+15800 rules inserted. Base: 1608 rules (253 with conclusion selected). Queue: 313 rules.
+16000 rules inserted. Base: 1592 rules (253 with conclusion selected). Queue: 310 rules.
+16200 rules inserted. Base: 1592 rules (253 with conclusion selected). Queue: 330 rules.
+16400 rules inserted. Base: 1633 rules (253 with conclusion selected). Queue: 312 rules.
+16600 rules inserted. Base: 1434 rules (253 with conclusion selected). Queue: 288 rules.
+16800 rules inserted. Base: 1433 rules (253 with conclusion selected). Queue: 280 rules.
+17000 rules inserted. Base: 1453 rules (253 with conclusion selected). Queue: 262 rules.
+17200 rules inserted. Base: 1420 rules (253 with conclusion selected). Queue: 238 rules.
+17400 rules inserted. Base: 1413 rules (254 with conclusion selected). Queue: 283 rules.
+17600 rules inserted. Base: 1435 rules (255 with conclusion selected). Queue: 515 rules.
+17800 rules inserted. Base: 1421 rules (257 with conclusion selected). Queue: 536 rules.
+18000 rules inserted. Base: 1421 rules (259 with conclusion selected). Queue: 714 rules.
+18200 rules inserted. Base: 1406 rules (255 with conclusion selected). Queue: 887 rules.
+18400 rules inserted. Base: 1444 rules (255 with conclusion selected). Queue: 824 rules.
+18600 rules inserted. Base: 1453 rules (255 with conclusion selected). Queue: 884 rules.
+18800 rules inserted. Base: 1468 rules (257 with conclusion selected). Queue: 966 rules.
+19000 rules inserted. Base: 1498 rules (259 with conclusion selected). Queue: 1061 rules.
+19200 rules inserted. Base: 1481 rules (262 with conclusion selected). Queue: 1021 rules.
+19400 rules inserted. Base: 1499 rules (262 with conclusion selected). Queue: 978 rules.
+19600 rules inserted. Base: 1509 rules (262 with conclusion selected). Queue: 952 rules.
+19800 rules inserted. Base: 1569 rules (264 with conclusion selected). Queue: 952 rules.
+20000 rules inserted. Base: 1589 rules (266 with conclusion selected). Queue: 980 rules.
+20200 rules inserted. Base: 1496 rules (254 with conclusion selected). Queue: 958 rules.
+20400 rules inserted. Base: 1516 rules (254 with conclusion selected). Queue: 868 rules.
+20600 rules inserted. Base: 1563 rules (254 with conclusion selected). Queue: 804 rules.
+20800 rules inserted. Base: 1595 rules (254 with conclusion selected). Queue: 731 rules.
+21000 rules inserted. Base: 1610 rules (254 with conclusion selected). Queue: 724 rules.
+21200 rules inserted. Base: 1539 rules (256 with conclusion selected). Queue: 609 rules.
+21400 rules inserted. Base: 1586 rules (256 with conclusion selected). Queue: 513 rules.
+21600 rules inserted. Base: 1641 rules (256 with conclusion selected). Queue: 425 rules.
+21800 rules inserted. Base: 1558 rules (256 with conclusion selected). Queue: 344 rules.
+22000 rules inserted. Base: 1592 rules (256 with conclusion selected). Queue: 225 rules.
+22200 rules inserted. Base: 1535 rules (256 with conclusion selected). Queue: 102 rules.
+Starting query not event(EndProviderAuthA(x,y,k))
+goal reachable: event(EndProviderAuthA(ED_A[],aid_A[],pk(SOTK1_A[])))
+
+Derivation:
+
+1. The message (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])) may be sent to the attacker at output {9}.
+attacker((pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[]))).
+
+2. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 1-proj-4-tuple the attacker may obtain pk(SK_A[]).
+attacker(pk(SK_A[])).
+
+3. By 2, the attacker may know pk(SK_A[]).
+So the attacker may know pk(SK_A[]) in phase 1.
+attacker_p1(pk(SK_A[])).
+
+4. By 3, the attacker may know pk(SK_A[]) in phase 1.
+So the attacker may know pk(SK_A[]) in phase 2.
+attacker_p2(pk(SK_A[])).
+
+5. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) may be sent to the attacker in phase 1 at output {15}.
+attacker_p1((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+6. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain aid_A[] in phase 1.
+attacker_p1(aid_A[]).
+
+7. By 6, the attacker may know aid_A[] in phase 1.
+So the attacker may know aid_A[] in phase 2.
+attacker_p2(aid_A[]).
+
+8. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+attacker_p1(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+9. By 8, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+So the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+attacker_p2(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+10. By 9, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+By 7, the attacker may know aid_A[] in phase 2.
+By 4, the attacker may know pk(SK_A[]) in phase 2.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 2.
+attacker_p2((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+11. The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) may be sent to the attacker in phase 2 at output {54}.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+12. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 6-proj-6-tuple the attacker may obtain ED_A[] in phase 2.
+attacker_p2(ED_A[]).
+
+13. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_A[]) in phase 2.
+attacker_p2(pk(SAC_A[])).
+
+14. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+attacker_p2(sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))).
+
+15. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_A[]) in phase 2.
+attacker_p2(pk(SOTK1_A[])).
+
+16. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+attacker_p2(sign(SK_A[],rb(pk(SOTK1_A[])))).
+
+17. By 7, the attacker may know aid_A[] in phase 2.
+By 16, the attacker may know sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+By 15, the attacker may know pk(SOTK1_A[]) in phase 2.
+By 14, the attacker may know sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+By 13, the attacker may know pk(SAC_A[]) in phase 2.
+By 12, the attacker may know ED_A[] in phase 2.
+Using the function 6-tuple the attacker may obtain (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+18. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+So event EndProviderAuthA(ED_A[],aid_A[],pk(SOTK1_A[])) may be executed at {31}.
+event(EndProviderAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+
+19. By 18, event(EndProviderAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+The goal is reached, represented in the following fact:
+event(EndProviderAuthA(ED_A[],aid_A[],pk(SOTK1_A[]))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10}
+
+out(prov_ca, (~M_4,~M_5,~M_6)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M_6 = pk(SK_A_2) at {15} in copy a_1
+
+out(c, (~M_7,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_7 = aid_A, ~M_8 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_9 = pk(SOTK1_A), ~M_10 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_11 = pk(SAC_A), ~M_12 = ED_A at {54} in copy a_2
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_3
+
+in(c, (~M_5,~M_8,~M_9,~M_10,~M_11,~M_12)) with ~M_5 = aid_A, ~M_8 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_9 = pk(SOTK1_A), ~M_10 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_11 = pk(SAC_A), ~M_12 = ED_A at {26} in copy a_3
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_3 (goal)
+
+The event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) is executed at {31} in copy a_3.
+A trace has been found.
+RESULT not event(EndProviderAuthA(x,y,k)) is false.
+-- Query not event(EndProviderAuthB(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 285 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 579 rules (192 with conclusion selected). Queue: 124 rules.
+800 rules inserted. Base: 760 rules (210 with conclusion selected). Queue: 298 rules.
+1000 rules inserted. Base: 888 rules (224 with conclusion selected). Queue: 565 rules.
+1200 rules inserted. Base: 1026 rules (236 with conclusion selected). Queue: 753 rules.
+1400 rules inserted. Base: 1055 rules (236 with conclusion selected). Queue: 739 rules.
+1600 rules inserted. Base: 1100 rules (236 with conclusion selected). Queue: 825 rules.
+1800 rules inserted. Base: 1195 rules (242 with conclusion selected). Queue: 799 rules.
+2000 rules inserted. Base: 1210 rules (244 with conclusion selected). Queue: 842 rules.
+2200 rules inserted. Base: 1190 rules (244 with conclusion selected). Queue: 842 rules.
+2400 rules inserted. Base: 1242 rules (244 with conclusion selected). Queue: 956 rules.
+2600 rules inserted. Base: 1324 rules (250 with conclusion selected). Queue: 924 rules.
+2800 rules inserted. Base: 1383 rules (250 with conclusion selected). Queue: 1013 rules.
+3000 rules inserted. Base: 1430 rules (250 with conclusion selected). Queue: 1074 rules.
+3200 rules inserted. Base: 1460 rules (250 with conclusion selected). Queue: 1018 rules.
+3400 rules inserted. Base: 1518 rules (250 with conclusion selected). Queue: 1163 rules.
+3600 rules inserted. Base: 1590 rules (250 with conclusion selected). Queue: 1229 rules.
+3800 rules inserted. Base: 1548 rules (250 with conclusion selected). Queue: 1318 rules.
+4000 rules inserted. Base: 1524 rules (250 with conclusion selected). Queue: 1385 rules.
+4200 rules inserted. Base: 1560 rules (250 with conclusion selected). Queue: 1314 rules.
+4400 rules inserted. Base: 1599 rules (250 with conclusion selected). Queue: 1310 rules.
+4600 rules inserted. Base: 1689 rules (250 with conclusion selected). Queue: 1334 rules.
+4800 rules inserted. Base: 1718 rules (250 with conclusion selected). Queue: 1371 rules.
+5000 rules inserted. Base: 1728 rules (250 with conclusion selected). Queue: 1419 rules.
+5200 rules inserted. Base: 1752 rules (250 with conclusion selected). Queue: 1440 rules.
+5400 rules inserted. Base: 1748 rules (250 with conclusion selected). Queue: 1464 rules.
+5600 rules inserted. Base: 1795 rules (250 with conclusion selected). Queue: 1356 rules.
+5800 rules inserted. Base: 1834 rules (250 with conclusion selected). Queue: 1442 rules.
+6000 rules inserted. Base: 1928 rules (250 with conclusion selected). Queue: 1344 rules.
+6200 rules inserted. Base: 1977 rules (250 with conclusion selected). Queue: 1332 rules.
+6400 rules inserted. Base: 2013 rules (250 with conclusion selected). Queue: 1289 rules.
+6600 rules inserted. Base: 2058 rules (250 with conclusion selected). Queue: 1267 rules.
+6800 rules inserted. Base: 2117 rules (250 with conclusion selected). Queue: 1210 rules.
+7000 rules inserted. Base: 2005 rules (250 with conclusion selected). Queue: 1055 rules.
+7200 rules inserted. Base: 2060 rules (250 with conclusion selected). Queue: 1012 rules.
+7400 rules inserted. Base: 2120 rules (250 with conclusion selected). Queue: 891 rules.
+7600 rules inserted. Base: 2152 rules (250 with conclusion selected). Queue: 758 rules.
+7800 rules inserted. Base: 2174 rules (250 with conclusion selected). Queue: 621 rules.
+8000 rules inserted. Base: 1989 rules (250 with conclusion selected). Queue: 597 rules.
+8200 rules inserted. Base: 1991 rules (250 with conclusion selected). Queue: 541 rules.
+8400 rules inserted. Base: 2024 rules (251 with conclusion selected). Queue: 495 rules.
+8600 rules inserted. Base: 1997 rules (251 with conclusion selected). Queue: 554 rules.
+8800 rules inserted. Base: 2082 rules (251 with conclusion selected). Queue: 570 rules.
+9000 rules inserted. Base: 1768 rules (251 with conclusion selected). Queue: 700 rules.
+9200 rules inserted. Base: 1818 rules (251 with conclusion selected). Queue: 737 rules.
+9400 rules inserted. Base: 1862 rules (251 with conclusion selected). Queue: 760 rules.
+9600 rules inserted. Base: 1911 rules (251 with conclusion selected). Queue: 859 rules.
+9800 rules inserted. Base: 1923 rules (251 with conclusion selected). Queue: 907 rules.
+10000 rules inserted. Base: 1909 rules (251 with conclusion selected). Queue: 895 rules.
+10200 rules inserted. Base: 1889 rules (251 with conclusion selected). Queue: 868 rules.
+10400 rules inserted. Base: 1895 rules (251 with conclusion selected). Queue: 855 rules.
+10600 rules inserted. Base: 1886 rules (251 with conclusion selected). Queue: 848 rules.
+10800 rules inserted. Base: 1927 rules (251 with conclusion selected). Queue: 864 rules.
+11000 rules inserted. Base: 1964 rules (251 with conclusion selected). Queue: 850 rules.
+11200 rules inserted. Base: 1974 rules (251 with conclusion selected). Queue: 843 rules.
+11400 rules inserted. Base: 1998 rules (251 with conclusion selected). Queue: 841 rules.
+11600 rules inserted. Base: 2055 rules (251 with conclusion selected). Queue: 842 rules.
+11800 rules inserted. Base: 2085 rules (251 with conclusion selected). Queue: 879 rules.
+12000 rules inserted. Base: 2092 rules (251 with conclusion selected). Queue: 879 rules.
+12200 rules inserted. Base: 2095 rules (251 with conclusion selected). Queue: 889 rules.
+12400 rules inserted. Base: 2000 rules (251 with conclusion selected). Queue: 862 rules.
+12600 rules inserted. Base: 1977 rules (251 with conclusion selected). Queue: 858 rules.
+12800 rules inserted. Base: 1955 rules (251 with conclusion selected). Queue: 853 rules.
+13000 rules inserted. Base: 1960 rules (251 with conclusion selected). Queue: 838 rules.
+13200 rules inserted. Base: 1979 rules (251 with conclusion selected). Queue: 821 rules.
+13400 rules inserted. Base: 2009 rules (251 with conclusion selected). Queue: 828 rules.
+13600 rules inserted. Base: 2047 rules (251 with conclusion selected). Queue: 810 rules.
+13800 rules inserted. Base: 2064 rules (251 with conclusion selected). Queue: 783 rules.
+14000 rules inserted. Base: 2085 rules (251 with conclusion selected). Queue: 767 rules.
+14200 rules inserted. Base: 2069 rules (251 with conclusion selected). Queue: 773 rules.
+14400 rules inserted. Base: 2042 rules (251 with conclusion selected). Queue: 698 rules.
+14600 rules inserted. Base: 2040 rules (251 with conclusion selected). Queue: 655 rules.
+14800 rules inserted. Base: 2042 rules (251 with conclusion selected). Queue: 614 rules.
+15000 rules inserted. Base: 2062 rules (251 with conclusion selected). Queue: 620 rules.
+15200 rules inserted. Base: 2101 rules (251 with conclusion selected). Queue: 566 rules.
+15400 rules inserted. Base: 2117 rules (251 with conclusion selected). Queue: 536 rules.
+15600 rules inserted. Base: 2105 rules (251 with conclusion selected). Queue: 536 rules.
+15800 rules inserted. Base: 2062 rules (251 with conclusion selected). Queue: 487 rules.
+16000 rules inserted. Base: 2038 rules (251 with conclusion selected). Queue: 482 rules.
+16200 rules inserted. Base: 2005 rules (253 with conclusion selected). Queue: 460 rules.
+16400 rules inserted. Base: 1913 rules (253 with conclusion selected). Queue: 451 rules.
+16600 rules inserted. Base: 1957 rules (253 with conclusion selected). Queue: 466 rules.
+16800 rules inserted. Base: 2025 rules (259 with conclusion selected). Queue: 472 rules.
+17000 rules inserted. Base: 2011 rules (259 with conclusion selected). Queue: 468 rules.
+17200 rules inserted. Base: 1930 rules (251 with conclusion selected). Queue: 411 rules.
+17400 rules inserted. Base: 1964 rules (251 with conclusion selected). Queue: 424 rules.
+17600 rules inserted. Base: 1881 rules (253 with conclusion selected). Queue: 428 rules.
+17800 rules inserted. Base: 1874 rules (253 with conclusion selected). Queue: 414 rules.
+18000 rules inserted. Base: 1824 rules (253 with conclusion selected). Queue: 424 rules.
+18200 rules inserted. Base: 1844 rules (253 with conclusion selected). Queue: 410 rules.
+18400 rules inserted. Base: 1859 rules (253 with conclusion selected). Queue: 418 rules.
+18600 rules inserted. Base: 1900 rules (253 with conclusion selected). Queue: 398 rules.
+18800 rules inserted. Base: 1899 rules (253 with conclusion selected). Queue: 400 rules.
+19000 rules inserted. Base: 1700 rules (253 with conclusion selected). Queue: 358 rules.
+19200 rules inserted. Base: 1689 rules (253 with conclusion selected). Queue: 348 rules.
+19400 rules inserted. Base: 1716 rules (256 with conclusion selected). Queue: 318 rules.
+19600 rules inserted. Base: 1697 rules (253 with conclusion selected). Queue: 291 rules.
+19800 rules inserted. Base: 1664 rules (255 with conclusion selected). Queue: 349 rules.
+20000 rules inserted. Base: 1678 rules (255 with conclusion selected). Queue: 350 rules.
+20200 rules inserted. Base: 1636 rules (260 with conclusion selected). Queue: 559 rules.
+20400 rules inserted. Base: 1673 rules (259 with conclusion selected). Queue: 579 rules.
+20600 rules inserted. Base: 1662 rules (264 with conclusion selected). Queue: 790 rules.
+20800 rules inserted. Base: 1621 rules (258 with conclusion selected). Queue: 873 rules.
+21000 rules inserted. Base: 1674 rules (258 with conclusion selected). Queue: 858 rules.
+21200 rules inserted. Base: 1660 rules (258 with conclusion selected). Queue: 931 rules.
+21400 rules inserted. Base: 1706 rules (260 with conclusion selected). Queue: 968 rules.
+21600 rules inserted. Base: 1699 rules (262 with conclusion selected). Queue: 1107 rules.
+21800 rules inserted. Base: 1698 rules (268 with conclusion selected). Queue: 1027 rules.
+22000 rules inserted. Base: 1741 rules (268 with conclusion selected). Queue: 978 rules.
+22200 rules inserted. Base: 1741 rules (268 with conclusion selected). Queue: 961 rules.
+22400 rules inserted. Base: 1808 rules (270 with conclusion selected). Queue: 946 rules.
+22600 rules inserted. Base: 1811 rules (272 with conclusion selected). Queue: 1000 rules.
+22800 rules inserted. Base: 1694 rules (254 with conclusion selected). Queue: 938 rules.
+23000 rules inserted. Base: 1709 rules (254 with conclusion selected). Queue: 852 rules.
+23200 rules inserted. Base: 1776 rules (254 with conclusion selected). Queue: 793 rules.
+23400 rules inserted. Base: 1807 rules (254 with conclusion selected). Queue: 743 rules.
+23600 rules inserted. Base: 1737 rules (257 with conclusion selected). Queue: 733 rules.
+23800 rules inserted. Base: 1755 rules (257 with conclusion selected). Queue: 590 rules.
+24000 rules inserted. Base: 1786 rules (257 with conclusion selected). Queue: 500 rules.
+24200 rules inserted. Base: 1854 rules (257 with conclusion selected). Queue: 420 rules.
+24400 rules inserted. Base: 1766 rules (257 with conclusion selected). Queue: 328 rules.
+24600 rules inserted. Base: 1774 rules (257 with conclusion selected). Queue: 222 rules.
+24800 rules inserted. Base: 1694 rules (257 with conclusion selected). Queue: 92 rules.
+Starting query not event(EndProviderAuthB(x,y,k))
+goal reachable: event(EndProviderAuthB(ED_B[],aid_B[],pk(SOTK1_B[])))
+
+Derivation:
+
+1. The message (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])) may be sent to the attacker at output {9}.
+attacker((pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[]))).
+
+2. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 1-proj-4-tuple the attacker may obtain pk(SK_A[]).
+attacker(pk(SK_A[])).
+
+3. By 2, the attacker may know pk(SK_A[]).
+So the attacker may know pk(SK_A[]) in phase 1.
+attacker_p1(pk(SK_A[])).
+
+4. By 3, the attacker may know pk(SK_A[]) in phase 1.
+So the attacker may know pk(SK_A[]) in phase 2.
+attacker_p2(pk(SK_A[])).
+
+5. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) may be sent to the attacker in phase 1 at output {15}.
+attacker_p1((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+6. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain aid_A[] in phase 1.
+attacker_p1(aid_A[]).
+
+7. By 6, the attacker may know aid_A[] in phase 1.
+So the attacker may know aid_A[] in phase 2.
+attacker_p2(aid_A[]).
+
+8. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+attacker_p1(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+9. By 8, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+So the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+attacker_p2(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+10. By 9, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+By 7, the attacker may know aid_A[] in phase 2.
+By 4, the attacker may know pk(SK_A[]) in phase 2.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 2.
+attacker_p2((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+11. The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) may be sent to the attacker in phase 2 at output {54}.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+12. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 6-proj-6-tuple the attacker may obtain ED_A[] in phase 2.
+attacker_p2(ED_A[]).
+
+13. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_A[]) in phase 2.
+attacker_p2(pk(SAC_A[])).
+
+14. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+attacker_p2(sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))).
+
+15. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_A[]) in phase 2.
+attacker_p2(pk(SOTK1_A[])).
+
+16. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+attacker_p2(sign(SK_A[],rb(pk(SOTK1_A[])))).
+
+17. By 7, the attacker may know aid_A[] in phase 2.
+By 16, the attacker may know sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+By 15, the attacker may know pk(SOTK1_A[]) in phase 2.
+By 14, the attacker may know sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+By 13, the attacker may know pk(SAC_A[]) in phase 2.
+By 12, the attacker may know ED_A[] in phase 2.
+Using the function 6-tuple the attacker may obtain (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+18. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 2-proj-4-tuple the attacker may obtain pk(SK_B[]).
+attacker(pk(SK_B[])).
+
+19. By 18, the attacker may know pk(SK_B[]).
+So the attacker may know pk(SK_B[]) in phase 1.
+attacker_p1(pk(SK_B[])).
+
+20. By 19, the attacker may know pk(SK_B[]) in phase 1.
+So the attacker may know pk(SK_B[]) in phase 2.
+attacker_p2(pk(SK_B[])).
+
+21. By 20, the attacker may know pk(SK_B[]) in phase 2.
+So the attacker may know pk(SK_B[]) in phase 3.
+attacker_p3(pk(SK_B[])).
+
+22. By 21, the attacker may know pk(SK_B[]) in phase 3.
+So the attacker may know pk(SK_B[]) in phase 4.
+attacker_p4(pk(SK_B[])).
+
+23. The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) may be sent to the attacker in phase 3 at output {19}.
+attacker_p3((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+24. By 23, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 2-proj-3-tuple the attacker may obtain aid_B[] in phase 3.
+attacker_p3(aid_B[]).
+
+25. By 24, the attacker may know aid_B[] in phase 3.
+So the attacker may know aid_B[] in phase 4.
+attacker_p4(aid_B[]).
+
+26. By 23, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+attacker_p3(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+27. By 26, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+So the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+attacker_p4(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+28. By 27, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+By 25, the attacker may know aid_B[] in phase 4.
+By 22, the attacker may know pk(SK_B[]) in phase 4.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 4.
+attacker_p4((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+29. The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) may be sent to the attacker in phase 4 at output {73}.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+30. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 6-proj-6-tuple the attacker may obtain ED_B[] in phase 4.
+attacker_p4(ED_B[]).
+
+31. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_B[]) in phase 4.
+attacker_p4(pk(SAC_B[])).
+
+32. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+attacker_p4(sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))).
+
+33. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_B[]) in phase 4.
+attacker_p4(pk(SOTK1_B[])).
+
+34. By 29, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+attacker_p4(sign(SK_B[],rb(pk(SOTK1_B[])))).
+
+35. By 25, the attacker may know aid_B[] in phase 4.
+By 34, the attacker may know sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+By 33, the attacker may know pk(SOTK1_B[]) in phase 4.
+By 32, the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+By 31, the attacker may know pk(SAC_B[]) in phase 4.
+By 30, the attacker may know ED_B[] in phase 4.
+Using the function 6-tuple the attacker may obtain (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+36. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) that the attacker may have in phase 4 by 28 may be received at input {35}.
+The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) that the attacker may have in phase 4 by 35 may be received at input {37}.
+So event EndProviderAuthB(ED_B[],aid_B[],pk(SOTK1_B[])) may be executed at {42}.
+event(EndProviderAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+
+37. By 36, event(EndProviderAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+The goal is reached, represented in the following fact:
+event(EndProviderAuthB(ED_B[],aid_B[],pk(SOTK1_B[]))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10}
+
+out(prov_ca, (~M_4,~M_5,~M_6)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M_6 = pk(SK_A_2) at {15} in copy a_1
+
+out(prov_ca, (~M_7,~M_8,~M_9)) with ~M_7 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_8 = aid_A, ~M_9 = pk(SK_A_2) at {15} in copy a_2
+
+out(c, (~M_10,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_10 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {54} in copy a_3
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_4
+
+in(c, (~M_5,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_5 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {26} in copy a_4
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_4
+
+out(c, ~M_16) with ~M_16 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {32} in copy a_4
+
+out(prov_ca, (~M_17,~M_18,~M_19)) with ~M_17 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_18 = aid_B, ~M_19 = pk(SK_B_2) at {19} in copy a_1
+
+out(prov_ca, (~M_20,~M_21,~M_22)) with ~M_20 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_21 = aid_B, ~M_22 = pk(SK_B_2) at {19} in copy a_2
+
+out(c, (~M_23,~M_24,~M_25,~M_26,~M_27,~M_28)) with ~M_23 = aid_B, ~M_24 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_25 = pk(SOTK1_B), ~M_26 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_27 = pk(SAC_B), ~M_28 = ED_B at {73} in copy a_5
+
+in(prov_ca, (~M_17,~M_18,~M_1)) with ~M_17 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_18 = aid_B, ~M_1 = pk(SK_B_2) at {35} in copy a_4
+
+in(c, (~M_18,~M_24,~M_25,~M_26,~M_27,~M_28)) with ~M_18 = aid_B, ~M_24 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_25 = pk(SOTK1_B), ~M_26 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_27 = pk(SAC_B), ~M_28 = ED_B at {37} in copy a_4
+
+event EndProviderAuthB(ED_B,aid_B,pk(SOTK1_B)) at {42} in copy a_4 (goal)
+
+The event EndProviderAuthB(ED_B,aid_B,pk(SOTK1_B)) is executed at {42} in copy a_4.
+A trace has been found.
+RESULT not event(EndProviderAuthB(x,y,k)) is false.
+-- Query not event(EndAgentAuthA(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 286 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 95 rules.
+600 rules inserted. Base: 580 rules (192 with conclusion selected). Queue: 127 rules.
+800 rules inserted. Base: 762 rules (210 with conclusion selected). Queue: 308 rules.
+1000 rules inserted. Base: 893 rules (224 with conclusion selected). Queue: 592 rules.
+1200 rules inserted. Base: 1025 rules (224 with conclusion selected). Queue: 686 rules.
+1400 rules inserted. Base: 1075 rules (236 with conclusion selected). Queue: 831 rules.
+1600 rules inserted. Base: 1126 rules (236 with conclusion selected). Queue: 925 rules.
+1800 rules inserted. Base: 1185 rules (236 with conclusion selected). Queue: 1008 rules.
+2000 rules inserted. Base: 1292 rules (244 with conclusion selected). Queue: 1000 rules.
+2200 rules inserted. Base: 1270 rules (244 with conclusion selected). Queue: 1031 rules.
+2400 rules inserted. Base: 1295 rules (244 with conclusion selected). Queue: 1009 rules.
+2600 rules inserted. Base: 1338 rules (244 with conclusion selected). Queue: 1112 rules.
+2800 rules inserted. Base: 1400 rules (244 with conclusion selected). Queue: 1238 rules.
+3000 rules inserted. Base: 1514 rules (250 with conclusion selected). Queue: 1195 rules.
+3200 rules inserted. Base: 1561 rules (250 with conclusion selected). Queue: 1268 rules.
+3400 rules inserted. Base: 1580 rules (250 with conclusion selected). Queue: 1209 rules.
+3600 rules inserted. Base: 1619 rules (250 with conclusion selected). Queue: 1300 rules.
+3800 rules inserted. Base: 1680 rules (250 with conclusion selected). Queue: 1286 rules.
+4000 rules inserted. Base: 1731 rules (250 with conclusion selected). Queue: 1410 rules.
+4200 rules inserted. Base: 1750 rules (250 with conclusion selected). Queue: 1497 rules.
+4400 rules inserted. Base: 1725 rules (250 with conclusion selected). Queue: 1556 rules.
+4600 rules inserted. Base: 1712 rules (250 with conclusion selected). Queue: 1534 rules.
+4800 rules inserted. Base: 1785 rules (250 with conclusion selected). Queue: 1498 rules.
+5000 rules inserted. Base: 1826 rules (250 with conclusion selected). Queue: 1435 rules.
+5200 rules inserted. Base: 1876 rules (250 with conclusion selected). Queue: 1430 rules.
+5400 rules inserted. Base: 1952 rules (250 with conclusion selected). Queue: 1447 rules.
+5600 rules inserted. Base: 1988 rules (250 with conclusion selected). Queue: 1492 rules.
+5800 rules inserted. Base: 2003 rules (250 with conclusion selected). Queue: 1519 rules.
+6000 rules inserted. Base: 2020 rules (250 with conclusion selected). Queue: 1543 rules.
+6200 rules inserted. Base: 2036 rules (250 with conclusion selected). Queue: 1457 rules.
+6400 rules inserted. Base: 2070 rules (250 with conclusion selected). Queue: 1369 rules.
+6600 rules inserted. Base: 2118 rules (250 with conclusion selected). Queue: 1295 rules.
+6800 rules inserted. Base: 2184 rules (250 with conclusion selected). Queue: 1353 rules.
+7000 rules inserted. Base: 2232 rules (250 with conclusion selected). Queue: 1283 rules.
+7200 rules inserted. Base: 2282 rules (250 with conclusion selected). Queue: 1256 rules.
+7400 rules inserted. Base: 2311 rules (250 with conclusion selected). Queue: 1206 rules.
+7600 rules inserted. Base: 2360 rules (250 with conclusion selected). Queue: 1148 rules.
+7800 rules inserted. Base: 2343 rules (250 with conclusion selected). Queue: 1024 rules.
+8000 rules inserted. Base: 2271 rules (250 with conclusion selected). Queue: 934 rules.
+8200 rules inserted. Base: 2320 rules (250 with conclusion selected). Queue: 809 rules.
+8400 rules inserted. Base: 2352 rules (250 with conclusion selected). Queue: 676 rules.
+8600 rules inserted. Base: 2324 rules (250 with conclusion selected). Queue: 532 rules.
+8800 rules inserted. Base: 2146 rules (250 with conclusion selected). Queue: 523 rules.
+9000 rules inserted. Base: 2178 rules (250 with conclusion selected). Queue: 469 rules.
+9200 rules inserted. Base: 2124 rules (251 with conclusion selected). Queue: 481 rules.
+9400 rules inserted. Base: 2155 rules (251 with conclusion selected). Queue: 512 rules.
+9600 rules inserted. Base: 1996 rules (251 with conclusion selected). Queue: 608 rules.
+9800 rules inserted. Base: 1940 rules (251 with conclusion selected). Queue: 675 rules.
+10000 rules inserted. Base: 1981 rules (251 with conclusion selected). Queue: 689 rules.
+10200 rules inserted. Base: 2048 rules (251 with conclusion selected). Queue: 789 rules.
+10400 rules inserted. Base: 2039 rules (251 with conclusion selected). Queue: 826 rules.
+10600 rules inserted. Base: 2041 rules (251 with conclusion selected). Queue: 821 rules.
+10800 rules inserted. Base: 2019 rules (251 with conclusion selected). Queue: 788 rules.
+11000 rules inserted. Base: 2005 rules (251 with conclusion selected). Queue: 775 rules.
+11200 rules inserted. Base: 2039 rules (251 with conclusion selected). Queue: 783 rules.
+11400 rules inserted. Base: 2066 rules (251 with conclusion selected). Queue: 797 rules.
+11600 rules inserted. Base: 2111 rules (251 with conclusion selected). Queue: 775 rules.
+11800 rules inserted. Base: 2109 rules (251 with conclusion selected). Queue: 757 rules.
+12000 rules inserted. Base: 2156 rules (251 with conclusion selected). Queue: 778 rules.
+12200 rules inserted. Base: 2204 rules (251 with conclusion selected). Queue: 799 rules.
+12400 rules inserted. Base: 2192 rules (251 with conclusion selected). Queue: 801 rules.
+12600 rules inserted. Base: 2183 rules (251 with conclusion selected). Queue: 809 rules.
+12800 rules inserted. Base: 2116 rules (251 with conclusion selected). Queue: 781 rules.
+13000 rules inserted. Base: 2083 rules (251 with conclusion selected). Queue: 783 rules.
+13200 rules inserted. Base: 2097 rules (251 with conclusion selected). Queue: 767 rules.
+13400 rules inserted. Base: 2091 rules (251 with conclusion selected). Queue: 749 rules.
+13600 rules inserted. Base: 2110 rules (251 with conclusion selected). Queue: 758 rules.
+13800 rules inserted. Base: 2154 rules (251 with conclusion selected). Queue: 726 rules.
+14000 rules inserted. Base: 2186 rules (251 with conclusion selected). Queue: 706 rules.
+14200 rules inserted. Base: 2188 rules (251 with conclusion selected). Queue: 700 rules.
+14400 rules inserted. Base: 2176 rules (251 with conclusion selected). Queue: 677 rules.
+14600 rules inserted. Base: 2155 rules (251 with conclusion selected). Queue: 603 rules.
+14800 rules inserted. Base: 2150 rules (251 with conclusion selected). Queue: 559 rules.
+15000 rules inserted. Base: 2154 rules (251 with conclusion selected). Queue: 535 rules.
+15200 rules inserted. Base: 2207 rules (251 with conclusion selected). Queue: 498 rules.
+15400 rules inserted. Base: 2215 rules (251 with conclusion selected). Queue: 459 rules.
+15600 rules inserted. Base: 2199 rules (251 with conclusion selected). Queue: 436 rules.
+15800 rules inserted. Base: 2175 rules (251 with conclusion selected). Queue: 396 rules.
+16000 rules inserted. Base: 2131 rules (251 with conclusion selected). Queue: 369 rules.
+16200 rules inserted. Base: 2036 rules (252 with conclusion selected). Queue: 375 rules.
+16400 rules inserted. Base: 2053 rules (252 with conclusion selected). Queue: 368 rules.
+16600 rules inserted. Base: 2099 rules (255 with conclusion selected). Queue: 429 rules.
+16800 rules inserted. Base: 2094 rules (255 with conclusion selected). Queue: 398 rules.
+17000 rules inserted. Base: 2069 rules (251 with conclusion selected). Queue: 394 rules.
+17200 rules inserted. Base: 2064 rules (251 with conclusion selected). Queue: 397 rules.
+17400 rules inserted. Base: 1997 rules (252 with conclusion selected). Queue: 416 rules.
+17600 rules inserted. Base: 1978 rules (252 with conclusion selected). Queue: 423 rules.
+17800 rules inserted. Base: 1943 rules (252 with conclusion selected). Queue: 431 rules.
+18000 rules inserted. Base: 1948 rules (252 with conclusion selected). Queue: 441 rules.
+18200 rules inserted. Base: 1981 rules (252 with conclusion selected). Queue: 445 rules.
+18400 rules inserted. Base: 2008 rules (252 with conclusion selected). Queue: 432 rules.
+18600 rules inserted. Base: 2002 rules (252 with conclusion selected). Queue: 435 rules.
+18800 rules inserted. Base: 1779 rules (252 with conclusion selected). Queue: 402 rules.
+19000 rules inserted. Base: 1790 rules (252 with conclusion selected). Queue: 404 rules.
+19200 rules inserted. Base: 1812 rules (252 with conclusion selected). Queue: 370 rules.
+19400 rules inserted. Base: 1818 rules (252 with conclusion selected). Queue: 344 rules.
+19600 rules inserted. Base: 1773 rules (254 with conclusion selected). Queue: 376 rules.
+19800 rules inserted. Base: 1775 rules (254 with conclusion selected). Queue: 347 rules.
+20000 rules inserted. Base: 1778 rules (256 with conclusion selected). Queue: 539 rules.
+20200 rules inserted. Base: 1726 rules (260 with conclusion selected). Queue: 545 rules.
+20400 rules inserted. Base: 1753 rules (263 with conclusion selected). Queue: 658 rules.
+20600 rules inserted. Base: 1783 rules (268 with conclusion selected). Queue: 796 rules.
+20800 rules inserted. Base: 1745 rules (255 with conclusion selected). Queue: 866 rules.
+21000 rules inserted. Base: 1750 rules (255 with conclusion selected). Queue: 858 rules.
+21200 rules inserted. Base: 1780 rules (258 with conclusion selected). Queue: 933 rules.
+21400 rules inserted. Base: 1838 rules (258 with conclusion selected). Queue: 989 rules.
+21600 rules inserted. Base: 1775 rules (266 with conclusion selected). Queue: 1090 rules.
+21800 rules inserted. Base: 1806 rules (266 with conclusion selected). Queue: 1006 rules.
+22000 rules inserted. Base: 1833 rules (266 with conclusion selected). Queue: 1002 rules.
+22200 rules inserted. Base: 1854 rules (266 with conclusion selected). Queue: 1002 rules.
+22400 rules inserted. Base: 1907 rules (269 with conclusion selected). Queue: 969 rules.
+22600 rules inserted. Base: 1910 rules (272 with conclusion selected). Queue: 1028 rules.
+22800 rules inserted. Base: 1844 rules (254 with conclusion selected). Queue: 912 rules.
+23000 rules inserted. Base: 1856 rules (254 with conclusion selected). Queue: 820 rules.
+23200 rules inserted. Base: 1925 rules (254 with conclusion selected). Queue: 767 rules.
+23400 rules inserted. Base: 1944 rules (254 with conclusion selected). Queue: 726 rules.
+23600 rules inserted. Base: 1853 rules (257 with conclusion selected). Queue: 699 rules.
+23800 rules inserted. Base: 1896 rules (257 with conclusion selected). Queue: 575 rules.
+24000 rules inserted. Base: 1937 rules (257 with conclusion selected). Queue: 481 rules.
+24200 rules inserted. Base: 1936 rules (257 with conclusion selected). Queue: 431 rules.
+24400 rules inserted. Base: 1890 rules (257 with conclusion selected). Queue: 297 rules.
+24600 rules inserted. Base: 1842 rules (257 with conclusion selected). Queue: 209 rules.
+24800 rules inserted. Base: 1807 rules (257 with conclusion selected). Queue: 67 rules.
+Starting query not event(EndAgentAuthA(x,y,k))
+goal reachable: event(EndAgentAuthA(token[],ED_A[],dh(pk(SOTK1_A[]),SAC_B[])))
+
+Derivation:
+
+1. The message (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])) may be sent to the attacker at output {9}.
+attacker((pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[]))).
+
+2. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 1-proj-4-tuple the attacker may obtain pk(SK_A[]).
+attacker(pk(SK_A[])).
+
+3. By 2, the attacker may know pk(SK_A[]).
+So the attacker may know pk(SK_A[]) in phase 1.
+attacker_p1(pk(SK_A[])).
+
+4. By 3, the attacker may know pk(SK_A[]) in phase 1.
+So the attacker may know pk(SK_A[]) in phase 2.
+attacker_p2(pk(SK_A[])).
+
+5. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) may be sent to the attacker in phase 1 at output {15}.
+attacker_p1((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+6. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 2-proj-3-tuple the attacker may obtain aid_A[] in phase 1.
+attacker_p1(aid_A[]).
+
+7. By 6, the attacker may know aid_A[] in phase 1.
+So the attacker may know aid_A[] in phase 2.
+attacker_p2(aid_A[]).
+
+8. By 5, the attacker may know (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 1.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+attacker_p1(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+9. By 8, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 1.
+So the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+attacker_p2(sign(SK_CA[],concat1(aid_A[],pk(SK_A[])))).
+
+10. By 9, the attacker may know sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))) in phase 2.
+By 7, the attacker may know aid_A[] in phase 2.
+By 4, the attacker may know pk(SK_A[]) in phase 2.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) in phase 2.
+attacker_p2((sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[]))).
+
+11. The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) may be sent to the attacker in phase 2 at output {54}.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+12. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 6-proj-6-tuple the attacker may obtain ED_A[] in phase 2.
+attacker_p2(ED_A[]).
+
+13. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_A[]) in phase 2.
+attacker_p2(pk(SAC_A[])).
+
+14. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+attacker_p2(sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))).
+
+15. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_A[]) in phase 2.
+attacker_p2(pk(SOTK1_A[])).
+
+16. By 11, the attacker may know (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+attacker_p2(sign(SK_A[],rb(pk(SOTK1_A[])))).
+
+17. By 7, the attacker may know aid_A[] in phase 2.
+By 16, the attacker may know sign(SK_A[],rb(pk(SOTK1_A[]))) in phase 2.
+By 15, the attacker may know pk(SOTK1_A[]) in phase 2.
+By 14, the attacker may know sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))) in phase 2.
+By 13, the attacker may know pk(SAC_A[]) in phase 2.
+By 12, the attacker may know ED_A[] in phase 2.
+Using the function 6-tuple the attacker may obtain (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) in phase 2.
+attacker_p2((aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[])).
+
+18. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+So the message sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))))) may be sent to the attacker in phase 2 at output {32}.
+attacker_p2(sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[])))))).
+
+19. By 1, the attacker may know (pk(SK_A[]),pk(SK_B[]),pk(SK_Prov[]),pk(SK_CA[])).
+Using the function 2-proj-4-tuple the attacker may obtain pk(SK_B[]).
+attacker(pk(SK_B[])).
+
+20. By 19, the attacker may know pk(SK_B[]).
+So the attacker may know pk(SK_B[]) in phase 1.
+attacker_p1(pk(SK_B[])).
+
+21. By 20, the attacker may know pk(SK_B[]) in phase 1.
+So the attacker may know pk(SK_B[]) in phase 2.
+attacker_p2(pk(SK_B[])).
+
+22. By 21, the attacker may know pk(SK_B[]) in phase 2.
+So the attacker may know pk(SK_B[]) in phase 3.
+attacker_p3(pk(SK_B[])).
+
+23. By 22, the attacker may know pk(SK_B[]) in phase 3.
+So the attacker may know pk(SK_B[]) in phase 4.
+attacker_p4(pk(SK_B[])).
+
+24. The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) may be sent to the attacker in phase 3 at output {19}.
+attacker_p3((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+25. By 24, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 2-proj-3-tuple the attacker may obtain aid_B[] in phase 3.
+attacker_p3(aid_B[]).
+
+26. By 25, the attacker may know aid_B[] in phase 3.
+So the attacker may know aid_B[] in phase 4.
+attacker_p4(aid_B[]).
+
+27. By 24, the attacker may know (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 3.
+Using the function 1-proj-3-tuple the attacker may obtain sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+attacker_p3(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+28. By 27, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 3.
+So the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+attacker_p4(sign(SK_CA[],concat1(aid_B[],pk(SK_B[])))).
+
+29. By 28, the attacker may know sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))) in phase 4.
+By 26, the attacker may know aid_B[] in phase 4.
+By 23, the attacker may know pk(SK_B[]) in phase 4.
+Using the function 3-tuple the attacker may obtain (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) in phase 4.
+attacker_p4((sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[]))).
+
+30. The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) may be sent to the attacker in phase 4 at output {73}.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+31. By 30, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 6-proj-6-tuple the attacker may obtain ED_B[] in phase 4.
+attacker_p4(ED_B[]).
+
+32. By 30, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 5-proj-6-tuple the attacker may obtain pk(SAC_B[]) in phase 4.
+attacker_p4(pk(SAC_B[])).
+
+33. By 30, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 4-proj-6-tuple the attacker may obtain sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+attacker_p4(sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))).
+
+34. By 30, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 3-proj-6-tuple the attacker may obtain pk(SOTK1_B[]) in phase 4.
+attacker_p4(pk(SOTK1_B[])).
+
+35. By 30, the attacker may know (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+Using the function 2-proj-6-tuple the attacker may obtain sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+attacker_p4(sign(SK_B[],rb(pk(SOTK1_B[])))).
+
+36. By 26, the attacker may know aid_B[] in phase 4.
+By 35, the attacker may know sign(SK_B[],rb(pk(SOTK1_B[]))) in phase 4.
+By 34, the attacker may know pk(SOTK1_B[]) in phase 4.
+By 33, the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+By 32, the attacker may know pk(SAC_B[]) in phase 4.
+By 31, the attacker may know ED_B[] in phase 4.
+Using the function 6-tuple the attacker may obtain (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) in phase 4.
+attacker_p4((aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[])).
+
+37. The message (sign(SK_CA[],concat1(aid_A[],pk(SK_A[]))),aid_A[],pk(SK_A[])) that the attacker may have in phase 2 by 10 may be received at input {24}.
+The message (aid_A[],sign(SK_A[],rb(pk(SOTK1_A[]))),pk(SOTK1_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))),pk(SAC_A[]),ED_A[]) that the attacker may have in phase 2 by 17 may be received at input {26}.
+The message (sign(SK_CA[],concat1(aid_B[],pk(SK_B[]))),aid_B[],pk(SK_B[])) that the attacker may have in phase 4 by 29 may be received at input {35}.
+The message (aid_B[],sign(SK_B[],rb(pk(SOTK1_B[]))),pk(SOTK1_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),pk(SAC_B[]),ED_B[]) that the attacker may have in phase 4 by 36 may be received at input {37}.
+So the message sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) may be sent to the attacker in phase 4 at output {43}.
+attacker_p4(sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))))).
+
+38. By 37, the attacker may know sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) in phase 4.
+So the attacker may know sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) in phase 5.
+attacker_p5(sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))))).
+
+39. By 33, the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 4.
+So the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 5.
+attacker_p5(sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))).
+
+40. By 32, the attacker may know pk(SAC_B[]) in phase 4.
+So the attacker may know pk(SAC_B[]) in phase 5.
+attacker_p5(pk(SAC_B[])).
+
+41. By 31, the attacker may know ED_B[] in phase 4.
+So the attacker may know ED_B[] in phase 5.
+attacker_p5(ED_B[]).
+
+42. The attacker has some term Cert_B_4 in phase 5.
+attacker_p5(Cert_B_4).
+
+43. By 26, the attacker may know aid_B[] in phase 4.
+So the attacker may know aid_B[] in phase 5.
+attacker_p5(aid_B[]).
+
+44. By 43, the attacker may know aid_B[] in phase 5.
+By 42, the attacker may know Cert_B_4 in phase 5.
+By 41, the attacker may know ED_B[] in phase 5.
+By 40, the attacker may know pk(SAC_B[]) in phase 5.
+By 39, the attacker may know sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))) in phase 5.
+By 38, the attacker may know sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))) in phase 5.
+Using the function 6-tuple the attacker may obtain (aid_B[],Cert_B_4,ED_B[],pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))))) in phase 5.
+attacker_p5((aid_B[],Cert_B_4,ED_B[],pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))))))).
+
+45. The message sign(SK_Prov[],concat3(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),sign(SK_A[],concat2(aid_A[],ED_A[],pk(SK_A[]),pk(SAC_A[]),pk(SK_Prov[]))))) that the attacker may have in phase 2 by 18 may be received at input {55}.
+The message (aid_B[],Cert_B_4,ED_B[],pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[]))),sign(SK_Prov[],concat3(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),sign(SK_B[],concat2(aid_B[],ED_B[],pk(SK_B[]),pk(SAC_B[]),pk(SK_Prov[])))))) that the attacker may have in phase 5 by 44 may be received at input {59}.
+So event EndAgentAuthA(token[],ED_A[],dh(pk(SOTK1_A[]),SAC_B[])) may be executed at {63}.
+event(EndAgentAuthA(token[],ED_A[],dh(pk(SOTK1_A[]),SAC_B[]))).
+
+46. By 45, event(EndAgentAuthA(token[],ED_A[],dh(pk(SOTK1_A[]),SAC_B[]))).
+The goal is reached, represented in the following fact:
+event(EndAgentAuthA(token[],ED_A[],dh(pk(SOTK1_A[]),SAC_B[]))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new SK_CA: skey creating SK_CA_2 at {1}
+
+new SK_Prov: skey creating SK_Prov_2 at {3}
+
+new SK_A: skey creating SK_A_2 at {5}
+
+new SK_B: skey creating SK_B_2 at {7}
+
+out(a, (~M,~M_1,~M_2,~M_3)) with ~M = pk(SK_A_2), ~M_1 = pk(SK_B_2), ~M_2 = pk(SK_Prov_2), ~M_3 = pk(SK_CA_2) at {9}
+
+event start at {10}
+
+out(prov_ca, (~M_4,~M_5,~M_6)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M_6 = pk(SK_A_2) at {15} in copy a_1
+
+out(prov_ca, (~M_7,~M_8,~M_9)) with ~M_7 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_8 = aid_A, ~M_9 = pk(SK_A_2) at {15} in copy a_2
+
+out(c, (~M_10,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_10 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {54} in copy a_3
+
+out(c, (~M_16,~M_17,~M_18,~M_19,~M_20,~M_21)) with ~M_16 = aid_A, ~M_17 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_18 = pk(SOTK1_A), ~M_19 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_20 = pk(SAC_A), ~M_21 = ED_A at {54} in copy a_4
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_5
+
+in(c, (~M_5,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_5 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {26} in copy a_5
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_5
+
+out(c, ~M_22) with ~M_22 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {32} in copy a_5
+
+in(prov_ca, (~M_4,~M_5,~M)) with ~M_4 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_5 = aid_A, ~M = pk(SK_A_2) at {24} in copy a_6
+
+in(c, (~M_5,~M_11,~M_12,~M_13,~M_14,~M_15)) with ~M_5 = aid_A, ~M_11 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_12 = pk(SOTK1_A), ~M_13 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_14 = pk(SAC_A), ~M_15 = ED_A at {26} in copy a_6
+
+event EndProviderAuthA(ED_A,aid_A,pk(SOTK1_A)) at {31} in copy a_6
+
+out(c, ~M_23) with ~M_23 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {32} in copy a_6
+
+in(c, ~M_22) with ~M_22 = sign(SK_Prov_2,concat3(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))))) at {55} in copy a_3
+
+event EndAuthA(ED_A,aid_A,pk(SOTK1_A)) at {57} in copy a_3
+
+out(prov_ca, (~M_24,~M_25,~M_26)) with ~M_24 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_25 = aid_B, ~M_26 = pk(SK_B_2) at {19} in copy a_1
+
+out(prov_ca, (~M_27,~M_28,~M_29)) with ~M_27 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_28 = aid_B, ~M_29 = pk(SK_B_2) at {19} in copy a_2
+
+out(c, (~M_30,~M_31,~M_32,~M_33,~M_34,~M_35)) with ~M_30 = aid_B, ~M_31 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_32 = pk(SOTK1_B), ~M_33 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_34 = pk(SAC_B), ~M_35 = ED_B at {73} in copy a_7
+
+in(prov_ca, (~M_24,~M_25,~M_1)) with ~M_24 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_25 = aid_B, ~M_1 = pk(SK_B_2) at {35} in copy a_5
+
+in(c, (~M_25,~M_31,~M_32,~M_33,~M_34,~M_35)) with ~M_25 = aid_B, ~M_31 = sign(SK_B_2,rb(pk(SOTK1_B))), ~M_32 = pk(SOTK1_B), ~M_33 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_34 = pk(SAC_B), ~M_35 = ED_B at {37} in copy a_5
+
+event EndProviderAuthB(ED_B,aid_B,pk(SOTK1_B)) at {42} in copy a_5
+
+out(c, ~M_36) with ~M_36 = sign(SK_Prov_2,concat3(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))))) at {43} in copy a_5
+
+out(prov_b, (~M_37,~M_38,~M_39,~M_40,~M_41,~M_42,~M_43,~M_44)) with ~M_37 = sign(SK_CA_2,concat1(aid_A,pk(SK_A_2))), ~M_38 = sign(SK_CA_2,concat1(aid_B,pk(SK_B_2))), ~M_39 = aid_A, ~M_40 = sign(SK_A_2,rb(pk(SOTK1_A))), ~M_41 = pk(SOTK1_A), ~M_42 = sign(SK_A_2,concat2(aid_A,ED_A,pk(SK_A_2),pk(SAC_A),pk(SK_Prov_2))), ~M_43 = pk(SAC_A), ~M_44 = ED_A at {45} in copy a_5
+
+in(c, (~M_25,a_8,~M_35,~M_34,~M_33,~M_36)) with ~M_25 = aid_B, ~M_35 = ED_B, ~M_34 = pk(SAC_B), ~M_33 = sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))), ~M_36 = sign(SK_Prov_2,concat3(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),sign(SK_B_2,concat2(aid_B,ED_B,pk(SK_B_2),pk(SAC_B),pk(SK_Prov_2))))) at {59} in copy a_3
+
+event EndAgentAuthA(token,ED_A,dh(pk(SAC_B),SOTK1_A)) at {63} in copy a_3 (goal)
+
+The event EndAgentAuthA(token,ED_A,dh(pk(SOTK1_A),SAC_B)) is executed at {63} in copy a_3.
+A trace has been found.
+RESULT not event(EndAgentAuthA(x,y,k)) is false.
+-- Query not event(EndAgentAuthB(x,y,k)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 200 rules (71 with conclusion selected). Queue: 286 rules.
+400 rules inserted. Base: 400 rules (139 with conclusion selected). Queue: 95 rules.
+600 rules inserted. Base: 580 rules (192 with conclusion selected). Queue: 124 rules.
+800 rules inserted. Base: 762 rules (210 with conclusion selected). Queue: 291 rules.
+1000 rules inserted. Base: 889 rules (224 with conclusion selected). Queue: 585 rules.
+1200 rules inserted. Base: 1022 rules (233 with conclusion selected). Queue: 760 rules.
+1400 rules inserted. Base: 1051 rules (236 with conclusion selected). Queue: 737 rules.
+1600 rules inserted. Base: 1107 rules (236 with conclusion selected). Queue: 833 rules.
+1800 rules inserted. Base: 1209 rules (242 with conclusion selected). Queue: 799 rules.
+2000 rules inserted. Base: 1202 rules (244 with conclusion selected). Queue: 838 rules.
+2200 rules inserted. Base: 1211 rules (244 with conclusion selected). Queue: 822 rules.
+2400 rules inserted. Base: 1234 rules (244 with conclusion selected). Queue: 909 rules.
+2600 rules inserted. Base: 1342 rules (244 with conclusion selected). Queue: 983 rules.
+2800 rules inserted. Base: 1387 rules (250 with conclusion selected). Queue: 1080 rules.
+3000 rules inserted. Base: 1411 rules (250 with conclusion selected). Queue: 1080 rules.
+3200 rules inserted. Base: 1496 rules (250 with conclusion selected). Queue: 1101 rules.
+3400 rules inserted. Base: 1560 rules (250 with conclusion selected). Queue: 1578 rules.
+3600 rules inserted. Base: 1677 rules (250 with conclusion selected). Queue: 1728 rules.
+3800 rules inserted. Base: 1634 rules (250 with conclusion selected). Queue: 1815 rules.
+4000 rules inserted. Base: 1613 rules (250 with conclusion selected). Queue: 1885 rules.
+4200 rules inserted. Base: 1649 rules (250 with conclusion selected). Queue: 1810 rules.
+4400 rules inserted. Base: 1688 rules (250 with conclusion selected). Queue: 1807 rules.
+4600 rules inserted. Base: 1802 rules (250 with conclusion selected). Queue: 2027 rules.
+4800 rules inserted. Base: 1932 rules (250 with conclusion selected). Queue: 2453 rules.
+5000 rules inserted. Base: 2025 rules (250 with conclusion selected). Queue: 2822 rules.
+5200 rules inserted. Base: 2139 rules (250 with conclusion selected). Queue: 2918 rules.
+5400 rules inserted. Base: 2174 rules (250 with conclusion selected). Queue: 2926 rules.
+5600 rules inserted. Base: 2187 rules (250 with conclusion selected). Queue: 2947 rules.
+5800 rules inserted. Base: 2198 rules (250 with conclusion selected). Queue: 2987 rules.
+6000 rules inserted. Base: 2219 rules (250 with conclusion selected). Queue: 2903 rules.
+6200 rules inserted. Base: 2258 rules (250 with conclusion selected). Queue: 2942 rules.
+6400 rules inserted. Base: 2322 rules (250 with conclusion selected). Queue: 2993 rules.
+6600 rules inserted. Base: 2394 rules (250 with conclusion selected). Queue: 3026 rules.
+6800 rules inserted. Base: 2515 rules (250 with conclusion selected). Queue: 3185 rules.
+7000 rules inserted. Base: 2516 rules (250 with conclusion selected). Queue: 3330 rules.
+7200 rules inserted. Base: 2582 rules (250 with conclusion selected). Queue: 3367 rules.
+7400 rules inserted. Base: 2712 rules (250 with conclusion selected). Queue: 3520 rules.
+7600 rules inserted. Base: 2724 rules (250 with conclusion selected). Queue: 3625 rules.
+7800 rules inserted. Base: 2763 rules (250 with conclusion selected). Queue: 3707 rules.
+8000 rules inserted. Base: 2841 rules (250 with conclusion selected). Queue: 3722 rules.
+8200 rules inserted. Base: 2912 rules (250 with conclusion selected). Queue: 3630 rules.
+8400 rules inserted. Base: 2948 rules (250 with conclusion selected). Queue: 3588 rules.
+8600 rules inserted. Base: 2995 rules (250 with conclusion selected). Queue: 3566 rules.
+8800 rules inserted. Base: 3052 rules (250 with conclusion selected). Queue: 3511 rules.
+9000 rules inserted. Base: 2940 rules (250 with conclusion selected). Queue: 3347 rules.
+9200 rules inserted. Base: 2980 rules (250 with conclusion selected). Queue: 3345 rules.
+9400 rules inserted. Base: 3021 rules (250 with conclusion selected). Queue: 3328 rules.
+9600 rules inserted. Base: 3094 rules (250 with conclusion selected). Queue: 3240 rules.
+9800 rules inserted. Base: 3180 rules (250 with conclusion selected). Queue: 3245 rules.
+10000 rules inserted. Base: 3259 rules (250 with conclusion selected). Queue: 3279 rules.
+10200 rules inserted. Base: 3168 rules (250 with conclusion selected). Queue: 3312 rules.
+10400 rules inserted. Base: 3211 rules (250 with conclusion selected). Queue: 3269 rules.
+10600 rules inserted. Base: 3317 rules (250 with conclusion selected). Queue: 3236 rules.
+10800 rules inserted. Base: 3393 rules (250 with conclusion selected). Queue: 3235 rules.
+11000 rules inserted. Base: 3350 rules (250 with conclusion selected). Queue: 3330 rules.
+11200 rules inserted. Base: 3414 rules (250 with conclusion selected). Queue: 3266 rules.
+11400 rules inserted. Base: 3415 rules (250 with conclusion selected). Queue: 3264 rules.
+11600 rules inserted. Base: 3455 rules (250 with conclusion selected). Queue: 3222 rules.
+11800 rules inserted. Base: 3487 rules (250 with conclusion selected). Queue: 3080 rules.
+12000 rules inserted. Base: 3526 rules (250 with conclusion selected). Queue: 2953 rules.
+12200 rules inserted. Base: 3329 rules (250 with conclusion selected). Queue: 2862 rules.
+12400 rules inserted. Base: 3340 rules (250 with conclusion selected). Queue: 2858 rules.
+12600 rules inserted. Base: 3356 rules (250 with conclusion selected). Queue: 2771 rules.
+12800 rules inserted. Base: 3430 rules (250 with conclusion selected). Queue: 2633 rules.
+13000 rules inserted. Base: 3437 rules (250 with conclusion selected). Queue: 2552 rules.
+13200 rules inserted. Base: 3516 rules (250 with conclusion selected). Queue: 2458 rules.
+13400 rules inserted. Base: 3390 rules (250 with conclusion selected). Queue: 2420 rules.
+13600 rules inserted. Base: 3425 rules (250 with conclusion selected). Queue: 2331 rules.
+13800 rules inserted. Base: 3480 rules (250 with conclusion selected). Queue: 2219 rules.
+14000 rules inserted. Base: 3538 rules (250 with conclusion selected). Queue: 2128 rules.
+14200 rules inserted. Base: 3476 rules (250 with conclusion selected). Queue: 2152 rules.
+14400 rules inserted. Base: 3436 rules (250 with conclusion selected). Queue: 2130 rules.
+14600 rules inserted. Base: 3421 rules (250 with conclusion selected). Queue: 2114 rules.
+14800 rules inserted. Base: 3406 rules (250 with conclusion selected). Queue: 2046 rules.
+15000 rules inserted. Base: 3356 rules (251 with conclusion selected). Queue: 2056 rules.
+15200 rules inserted. Base: 3397 rules (251 with conclusion selected). Queue: 2083 rules.
+15400 rules inserted. Base: 3344 rules (251 with conclusion selected). Queue: 2034 rules.
+15600 rules inserted. Base: 3314 rules (251 with conclusion selected). Queue: 1890 rules.
+15800 rules inserted. Base: 3050 rules (251 with conclusion selected). Queue: 1793 rules.
+16000 rules inserted. Base: 2999 rules (251 with conclusion selected). Queue: 1697 rules.
+16200 rules inserted. Base: 2981 rules (251 with conclusion selected). Queue: 1574 rules.
+16400 rules inserted. Base: 2882 rules (251 with conclusion selected). Queue: 1669 rules.
+16600 rules inserted. Base: 2844 rules (251 with conclusion selected). Queue: 1714 rules.
+16800 rules inserted. Base: 2866 rules (251 with conclusion selected). Queue: 1696 rules.
+17000 rules inserted. Base: 2573 rules (251 with conclusion selected). Queue: 1813 rules.
+17200 rules inserted. Base: 2619 rules (251 with conclusion selected). Queue: 1843 rules.
+17400 rules inserted. Base: 2698 rules (251 with conclusion selected). Queue: 1967 rules.
+17600 rules inserted. Base: 2719 rules (251 with conclusion selected). Queue: 1970 rules.
+17800 rules inserted. Base: 2789 rules (251 with conclusion selected). Queue: 1913 rules.
+18000 rules inserted. Base: 2833 rules (251 with conclusion selected). Queue: 1943 rules.
+18200 rules inserted. Base: 2813 rules (251 with conclusion selected). Queue: 2006 rules.
+18400 rules inserted. Base: 2833 rules (251 with conclusion selected). Queue: 2042 rules.
+18600 rules inserted. Base: 2879 rules (251 with conclusion selected). Queue: 2137 rules.
+18800 rules inserted. Base: 2906 rules (251 with conclusion selected). Queue: 2197 rules.
+19000 rules inserted. Base: 2881 rules (251 with conclusion selected). Queue: 2207 rules.
+19200 rules inserted. Base: 2919 rules (251 with conclusion selected). Queue: 2319 rules.
+19400 rules inserted. Base: 2918 rules (251 with conclusion selected). Queue: 2398 rules.
+19600 rules inserted. Base: 2941 rules (251 with conclusion selected). Queue: 2429 rules.
+19800 rules inserted. Base: 2981 rules (251 with conclusion selected). Queue: 2422 rules.
+20000 rules inserted. Base: 2973 rules (251 with conclusion selected). Queue: 2440 rules.
+20200 rules inserted. Base: 2979 rules (251 with conclusion selected). Queue: 2518 rules.
+20400 rules inserted. Base: 2980 rules (251 with conclusion selected). Queue: 2492 rules.
+20600 rules inserted. Base: 2977 rules (251 with conclusion selected). Queue: 2485 rules.
+20800 rules inserted. Base: 2969 rules (251 with conclusion selected). Queue: 2462 rules.
+21000 rules inserted. Base: 3014 rules (251 with conclusion selected). Queue: 2490 rules.
+21200 rules inserted. Base: 3054 rules (251 with conclusion selected). Queue: 2509 rules.
+21400 rules inserted. Base: 3118 rules (251 with conclusion selected). Queue: 2547 rules.
+21600 rules inserted. Base: 3080 rules (251 with conclusion selected). Queue: 2597 rules.
+21800 rules inserted. Base: 3096 rules (251 with conclusion selected). Queue: 2666 rules.
+22000 rules inserted. Base: 3111 rules (251 with conclusion selected). Queue: 2652 rules.
+22200 rules inserted. Base: 3109 rules (251 with conclusion selected). Queue: 2644 rules.
+22400 rules inserted. Base: 3136 rules (251 with conclusion selected). Queue: 2724 rules.
+22600 rules inserted. Base: 3146 rules (251 with conclusion selected). Queue: 2784 rules.
+22800 rules inserted. Base: 3176 rules (251 with conclusion selected). Queue: 2752 rules.
+23000 rules inserted. Base: 3189 rules (251 with conclusion selected). Queue: 2749 rules.
+23200 rules inserted. Base: 3233 rules (251 with conclusion selected). Queue: 2742 rules.
+23400 rules inserted. Base: 3298 rules (251 with conclusion selected). Queue: 2746 rules.
+23600 rules inserted. Base: 3290 rules (251 with conclusion selected). Queue: 2755 rules.
+23800 rules inserted. Base: 3308 rules (251 with conclusion selected). Queue: 2741 rules.
+24000 rules inserted. Base: 3332 rules (251 with conclusion selected). Queue: 2821 rules.
+24200 rules inserted. Base: 3349 rules (251 with conclusion selected). Queue: 2898 rules.
+24400 rules inserted. Base: 3383 rules (251 with conclusion selected). Queue: 2887 rules.
+24600 rules inserted. Base: 3347 rules (251 with conclusion selected). Queue: 2872 rules.
+24800 rules inserted. Base: 3365 rules (251 with conclusion selected). Queue: 2946 rules.
+25000 rules inserted. Base: 3359 rules (251 with conclusion selected). Queue: 3012 rules.
+25200 rules inserted. Base: 3380 rules (251 with conclusion selected). Queue: 3051 rules.
+25400 rules inserted. Base: 3389 rules (251 with conclusion selected). Queue: 3058 rules.
+25600 rules inserted. Base: 3351 rules (251 with conclusion selected). Queue: 3045 rules.
+25800 rules inserted. Base: 3290 rules (251 with conclusion selected). Queue: 3034 rules.
+26000 rules inserted. Base: 3318 rules (251 with conclusion selected). Queue: 3009 rules.
+26200 rules inserted. Base: 3320 rules (251 with conclusion selected). Queue: 3009 rules.
+26400 rules inserted. Base: 3284 rules (251 with conclusion selected). Queue: 3039 rules.
+26600 rules inserted. Base: 3294 rules (251 with conclusion selected). Queue: 3116 rules.
+26800 rules inserted. Base: 3371 rules (251 with conclusion selected). Queue: 3171 rules.
+27000 rules inserted. Base: 3386 rules (251 with conclusion selected). Queue: 3199 rules.
+27200 rules inserted. Base: 3331 rules (251 with conclusion selected). Queue: 3192 rules.
+27400 rules inserted. Base: 3364 rules (251 with conclusion selected). Queue: 3230 rules.
+27600 rules inserted. Base: 3380 rules (251 with conclusion selected). Queue: 3295 rules.
+27800 rules inserted. Base: 3373 rules (251 with conclusion selected). Queue: 3315 rules.
+28000 rules inserted. Base: 3379 rules (251 with conclusion selected). Queue: 3314 rules.
+28200 rules inserted. Base: 3366 rules (251 with conclusion selected). Queue: 3300 rules.
+28400 rules inserted. Base: 3371 rules (251 with conclusion selected). Queue: 3282 rules.
+28600 rules inserted. Base: 3412 rules (251 with conclusion selected). Queue: 3308 rules.
+28800 rules inserted. Base: 3424 rules (251 with conclusion selected). Queue: 3310 rules.
+29000 rules inserted. Base: 3404 rules (251 with conclusion selected). Queue: 3306 rules.
+29200 rules inserted. Base: 3423 rules (251 with conclusion selected). Queue: 3365 rules.
+29400 rules inserted. Base: 3432 rules (251 with conclusion selected). Queue: 3416 rules.
+29600 rules inserted. Base: 3418 rules (251 with conclusion selected). Queue: 3454 rules.
+29800 rules inserted. Base: 3469 rules (251 with conclusion selected). Queue: 3460 rules.
+30000 rules inserted. Base: 3435 rules (251 with conclusion selected). Queue: 3463 rules.
+30200 rules inserted. Base: 3438 rules (251 with conclusion selected). Queue: 3511 rules.
+30400 rules inserted. Base: 3477 rules (251 with conclusion selected). Queue: 3544 rules.
+30600 rules inserted. Base: 3490 rules (251 with conclusion selected). Queue: 3583 rules.
+30800 rules inserted. Base: 3544 rules (251 with conclusion selected). Queue: 3602 rules.
+31000 rules inserted. Base: 3588 rules (251 with conclusion selected). Queue: 3581 rules.
+31200 rules inserted. Base: 3582 rules (251 with conclusion selected). Queue: 3564 rules.
+31400 rules inserted. Base: 3596 rules (251 with conclusion selected). Queue: 3557 rules.
+31600 rules inserted. Base: 3630 rules (251 with conclusion selected). Queue: 3595 rules.
+31800 rules inserted. Base: 3671 rules (251 with conclusion selected). Queue: 3599 rules.
+32000 rules inserted. Base: 3630 rules (251 with conclusion selected). Queue: 3616 rules.
+32200 rules inserted. Base: 3662 rules (251 with conclusion selected). Queue: 3663 rules.
+32400 rules inserted. Base: 3685 rules (251 with conclusion selected). Queue: 3707 rules.
+32600 rules inserted. Base: 3723 rules (251 with conclusion selected). Queue: 3748 rules.
+32800 rules inserted. Base: 3760 rules (251 with conclusion selected). Queue: 3745 rules.
+33000 rules inserted. Base: 3798 rules (251 with conclusion selected). Queue: 3705 rules.
+33200 rules inserted. Base: 3777 rules (251 with conclusion selected). Queue: 3737 rules.
+33400 rules inserted. Base: 3808 rules (251 with conclusion selected). Queue: 3767 rules.
+33600 rules inserted. Base: 3833 rules (251 with conclusion selected). Queue: 3821 rules.
+33800 rules inserted. Base: 3809 rules (251 with conclusion selected). Queue: 3845 rules.
+34000 rules inserted. Base: 3823 rules (251 with conclusion selected). Queue: 3847 rules.
+34200 rules inserted. Base: 3815 rules (251 with conclusion selected). Queue: 3786 rules.
+34400 rules inserted. Base: 3783 rules (251 with conclusion selected). Queue: 3732 rules.
+34600 rules inserted. Base: 3790 rules (251 with conclusion selected). Queue: 3690 rules.
+34800 rules inserted. Base: 3840 rules (251 with conclusion selected). Queue: 3686 rules.
+35000 rules inserted. Base: 3836 rules (251 with conclusion selected). Queue: 3673 rules.
+35200 rules inserted. Base: 3824 rules (251 with conclusion selected). Queue: 3673 rules.
+35400 rules inserted. Base: 3841 rules (251 with conclusion selected). Queue: 3731 rules.
+35600 rules inserted. Base: 3870 rules (251 with conclusion selected). Queue: 3763 rules.
+35800 rules inserted. Base: 3884 rules (251 with conclusion selected). Queue: 3799 rules.
+36000 rules inserted. Base: 3911 rules (251 with conclusion selected). Queue: 3818 rules.
+36200 rules inserted. Base: 3955 rules (251 with conclusion selected). Queue: 3783 rules.
+36400 rules inserted. Base: 3963 rules (251 with conclusion selected). Queue: 3732 rules.
+36600 rules inserted. Base: 4020 rules (251 with conclusion selected). Queue: 3808 rules.
+36800 rules inserted. Base: 4040 rules (251 with conclusion selected). Queue: 3851 rules.
+37000 rules inserted. Base: 4053 rules (251 with conclusion selected). Queue: 3883 rules.
+37200 rules inserted. Base: 4037 rules (251 with conclusion selected). Queue: 3924 rules.
+37400 rules inserted. Base: 4050 rules (251 with conclusion selected). Queue: 3927 rules.
+37600 rules inserted. Base: 4041 rules (251 with conclusion selected). Queue: 3916 rules.
+37800 rules inserted. Base: 4086 rules (251 with conclusion selected). Queue: 3875 rules.
+38000 rules inserted. Base: 4103 rules (251 with conclusion selected). Queue: 3837 rules.
+38200 rules inserted. Base: 4130 rules (251 with conclusion selected). Queue: 3823 rules.
+38400 rules inserted. Base: 4179 rules (251 with conclusion selected). Queue: 3758 rules.
+38600 rules inserted. Base: 4138 rules (251 with conclusion selected). Queue: 3783 rules.
+38800 rules inserted. Base: 4121 rules (251 with conclusion selected). Queue: 3861 rules.
+39000 rules inserted. Base: 4118 rules (251 with conclusion selected). Queue: 3874 rules.
+39200 rules inserted. Base: 4100 rules (251 with conclusion selected). Queue: 3925 rules.
+39400 rules inserted. Base: 4102 rules (251 with conclusion selected). Queue: 3934 rules.
+39600 rules inserted. Base: 4105 rules (251 with conclusion selected). Queue: 3906 rules.
+39800 rules inserted. Base: 4088 rules (251 with conclusion selected). Queue: 3862 rules.
+40000 rules inserted. Base: 4133 rules (251 with conclusion selected). Queue: 3978 rules.
+40200 rules inserted. Base: 4133 rules (251 with conclusion selected). Queue: 3979 rules.
+40400 rules inserted. Base: 4204 rules (251 with conclusion selected). Queue: 4078 rules.
+40600 rules inserted. Base: 4273 rules (251 with conclusion selected). Queue: 4107 rules.
+40800 rules inserted. Base: 4254 rules (251 with conclusion selected). Queue: 4176 rules.
+41000 rules inserted. Base: 4288 rules (251 with conclusion selected). Queue: 4151 rules.
+41200 rules inserted. Base: 4261 rules (251 with conclusion selected). Queue: 4145 rules.
+41400 rules inserted. Base: 4208 rules (251 with conclusion selected). Queue: 4100 rules.
+41600 rules inserted. Base: 4234 rules (251 with conclusion selected). Queue: 4070 rules.
+41800 rules inserted. Base: 4290 rules (251 with conclusion selected). Queue: 4027 rules.
+42000 rules inserted. Base: 4274 rules (251 with conclusion selected). Queue: 4074 rules.
+42200 rules inserted. Base: 4278 rules (251 with conclusion selected). Queue: 4110 rules.
+42400 rules inserted. Base: 4355 rules (251 with conclusion selected). Queue: 4190 rules.
+42600 rules inserted. Base: 4366 rules (251 with conclusion selected). Queue: 4218 rules.
+42800 rules inserted. Base: 4373 rules (251 with conclusion selected). Queue: 4275 rules.
+43000 rules inserted. Base: 4379 rules (251 with conclusion selected). Queue: 4276 rules.
+43200 rules inserted. Base: 4401 rules (251 with conclusion selected). Queue: 4246 rules.
+43400 rules inserted. Base: 4400 rules (251 with conclusion selected). Queue: 4228 rules.
+43600 rules inserted. Base: 4408 rules (251 with conclusion selected). Queue: 4290 rules.
+43800 rules inserted. Base: 4412 rules (251 with conclusion selected). Queue: 4336 rules.
+44000 rules inserted. Base: 4475 rules (251 with conclusion selected). Queue: 4430 rules.
+44200 rules inserted. Base: 4515 rules (251 with conclusion selected). Queue: 4527 rules.
+44400 rules inserted. Base: 4489 rules (251 with conclusion selected). Queue: 4568 rules.
+44600 rules inserted. Base: 4527 rules (251 with conclusion selected). Queue: 4611 rules.
+44800 rules inserted. Base: 4549 rules (251 with conclusion selected). Queue: 4582 rules.
+45000 rules inserted. Base: 4499 rules (251 with conclusion selected). Queue: 4552 rules.
+45200 rules inserted. Base: 4389 rules (252 with conclusion selected). Queue: 4556 rules.
+45400 rules inserted. Base: 4423 rules (252 with conclusion selected). Queue: 4523 rules.
+45600 rules inserted. Base: 4430 rules (252 with conclusion selected). Queue: 4498 rules.
+45800 rules inserted. Base: 4471 rules (252 with conclusion selected). Queue: 4577 rules.
+46000 rules inserted. Base: 4465 rules (252 with conclusion selected). Queue: 4643 rules.
+46200 rules inserted. Base: 4507 rules (252 with conclusion selected). Queue: 4742 rules.
+46400 rules inserted. Base: 4563 rules (252 with conclusion selected). Queue: 4796 rules.
+46600 rules inserted. Base: 4547 rules (252 with conclusion selected). Queue: 4857 rules.
+46800 rules inserted. Base: 4606 rules (252 with conclusion selected). Queue: 4868 rules.
+47000 rules inserted. Base: 4607 rules (252 with conclusion selected). Queue: 4840 rules.
+47200 rules inserted. Base: 4583 rules (252 with conclusion selected). Queue: 4783 rules.
+47400 rules inserted. Base: 4642 rules (252 with conclusion selected). Queue: 4838 rules.
+47600 rules inserted. Base: 4641 rules (252 with conclusion selected). Queue: 4882 rules.
+47800 rules inserted. Base: 4636 rules (252 with conclusion selected). Queue: 4894 rules.
+48000 rules inserted. Base: 4716 rules (252 with conclusion selected). Queue: 4935 rules.
+48200 rules inserted. Base: 4745 rules (252 with conclusion selected). Queue: 4988 rules.
+48400 rules inserted. Base: 4750 rules (252 with conclusion selected). Queue: 5057 rules.
+48600 rules inserted. Base: 4705 rules (252 with conclusion selected). Queue: 5150 rules.
+48800 rules inserted. Base: 4762 rules (252 with conclusion selected). Queue: 5142 rules.
+49000 rules inserted. Base: 4732 rules (252 with conclusion selected). Queue: 5114 rules.
+49200 rules inserted. Base: 4717 rules (252 with conclusion selected). Queue: 5116 rules.
+49400 rules inserted. Base: 4771 rules (255 with conclusion selected). Queue: 5126 rules.
+49600 rules inserted. Base: 4810 rules (255 with conclusion selected). Queue: 5071 rules.
+49800 rules inserted. Base: 4820 rules (255 with conclusion selected). Queue: 5041 rules.
+50000 rules inserted. Base: 4852 rules (255 with conclusion selected). Queue: 5119 rules.
+50200 rules inserted. Base: 4786 rules (255 with conclusion selected). Queue: 5215 rules.
+50400 rules inserted. Base: 4824 rules (255 with conclusion selected). Queue: 5204 rules.
+50600 rules inserted. Base: 4879 rules (255 with conclusion selected). Queue: 5292 rules.
+50800 rules inserted. Base: 4907 rules (255 with conclusion selected). Queue: 5406 rules.
+51000 rules inserted. Base: 4893 rules (255 with conclusion selected). Queue: 5453 rules.
+51200 rules inserted. Base: 4887 rules (255 with conclusion selected). Queue: 5492 rules.
+51400 rules inserted. Base: 4916 rules (255 with conclusion selected). Queue: 5476 rules.
+51600 rules inserted. Base: 4867 rules (255 with conclusion selected). Queue: 5445 rules.
+51800 rules inserted. Base: 4874 rules (255 with conclusion selected). Queue: 5434 rules.
+52000 rules inserted. Base: 4891 rules (255 with conclusion selected). Queue: 5462 rules.
+52200 rules inserted. Base: 4955 rules (255 with conclusion selected). Queue: 5532 rules.
+52400 rules inserted. Base: 4998 rules (255 with conclusion selected). Queue: 5561 rules.
+52600 rules inserted. Base: 5066 rules (255 with conclusion selected). Queue: 5584 rules.
+52800 rules inserted. Base: 5113 rules (255 with conclusion selected). Queue: 5631 rules.
+53000 rules inserted. Base: 5128 rules (255 with conclusion selected). Queue: 5677 rules.
+53200 rules inserted. Base: 5136 rules (255 with conclusion selected). Queue: 5688 rules.
+53400 rules inserted. Base: 5134 rules (255 with conclusion selected). Queue: 5751 rules.
+53600 rules inserted. Base: 5155 rules (255 with conclusion selected). Queue: 5736 rules.
+53800 rules inserted. Base: 5118 rules (255 with conclusion selected). Queue: 5691 rules.
+54000 rules inserted. Base: 5063 rules (255 with conclusion selected). Queue: 5663 rules.
+54200 rules inserted. Base: 5041 rules (251 with conclusion selected). Queue: 5614 rules.
+54400 rules inserted. Base: 5041 rules (251 with conclusion selected). Queue: 5565 rules.
+54600 rules inserted. Base: 5108 rules (251 with conclusion selected). Queue: 5603 rules.
+54800 rules inserted. Base: 5140 rules (251 with conclusion selected). Queue: 5647 rules.
+55000 rules inserted. Base: 5071 rules (251 with conclusion selected). Queue: 5726 rules.
+55200 rules inserted. Base: 5124 rules (251 with conclusion selected). Queue: 5748 rules.
+55400 rules inserted. Base: 5193 rules (251 with conclusion selected). Queue: 5785 rules.
+55600 rules inserted. Base: 5236 rules (251 with conclusion selected). Queue: 5818 rules.
+55800 rules inserted. Base: 5236 rules (251 with conclusion selected). Queue: 5880 rules.
+56000 rules inserted. Base: 5218 rules (251 with conclusion selected). Queue: 5909 rules.
+56200 rules inserted. Base: 5253 rules (251 with conclusion selected). Queue: 5946 rules.
+56400 rules inserted. Base: 5257 rules (251 with conclusion selected). Queue: 5907 rules.
+56600 rules inserted. Base: 5169 rules (251 with conclusion selected). Queue: 5871 rules.
+56800 rules inserted. Base: 5186 rules (251 with conclusion selected). Queue: 5873 rules.

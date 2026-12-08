@@ -1,0 +1,18 @@
+{
+  "tool": "ProVerif",
+  "executable_sha256": "702273912616a46919d5a2ecd0c5465cffdea9ff66296171d44d01d1700b8894",
+  "runs": [
+    {
+      "model": "upstream/proverif/agent_communication.pv",
+      "model_sha256": "e2216ad73b861110620bf413237f73ed082a70d742a3ffe392bfca07cc6d30d3",
+      "exit_code": -1,
+      "timeout": true
+    },
+    {
+      "model": "upstream/proverif/registration.pv",
+      "model_sha256": "ccdefc05f52638e6ddc0f23eb5ed5ddd089c48f2a77d01efeb7b563defb6afb0",
+      "exit_code": 0,
+      "timeout": false
+    }
+  ]
+}

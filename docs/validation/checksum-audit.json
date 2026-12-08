@@ -1,0 +1,13 @@
+{
+  "subarchive_sha256_entries_verified": {
+    "proofs/acp_tamarin/evidence/staging-native-20261208": 60,
+    "proofs/otk_transfer/implementation/evidence/staging-native-20261208": 89,
+    "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed": 82,
+    "upstream/proverif/evidence/staging-native-20261208": 6,
+    "upstream/proverif/evidence/staging-agent-retry-20261208": 3,
+    "proofs/acp_tamarin/evidence/20261124T111257499246Z-reviewed": 61,
+    "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal-reviewed": 111,
+    "proofs/quota_validation/evidence/delivery-20261024T150331844425Z-reviewed": 82
+  },
+  "original_otk_sha256_entries_verified_separately": 120
+}

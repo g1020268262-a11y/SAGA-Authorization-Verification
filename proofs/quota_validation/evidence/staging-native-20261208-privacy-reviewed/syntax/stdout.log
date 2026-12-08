@@ -1,0 +1,13 @@
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\inputs\SagaQuotaDelivery.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Integers.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\FiniteSets.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Naturals.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module SagaQuotaDelivery

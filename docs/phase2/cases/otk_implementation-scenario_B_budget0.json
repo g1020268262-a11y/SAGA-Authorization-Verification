@@ -1,0 +1,19 @@
+{
+  "archive": "otk_implementation",
+  "case": "scenario_B_budget0",
+  "event_records_read": 16,
+  "historical_checks": {
+    "case_matches_manifest": true
+  },
+  "historical_observation": {
+    "C_application_success_count": 1,
+    "case_id": "scenario_B_budget0",
+    "execution_status": "completed",
+    "structural_checks_passed": true
+  },
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_events_sha256": "873339a465805537339a46da761dbf66f4790c721fec863709623546d50bd931",
+  "source_result_path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/result.json",
+  "source_result_sha256": "d39a580ef63c27ccf2e85fd649e972443605e7b19d4f1fb2be744eac8215a953",
+  "status": "historical evidence checked without executing the reference implementation"
+}

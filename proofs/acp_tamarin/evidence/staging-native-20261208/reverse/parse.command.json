@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--parse-only",
+    "proofs/acp_tamarin/evidence/staging-native-20261208/models/reverse.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "elapsed_seconds": 0.13,
+  "exit_code": 0,
+  "timeout": false
+}

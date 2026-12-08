@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-12-08T13:30:07.146322+00:00",
+  "upstream_commit": "7372111bea150e32cee390a616849316d2780bfc",
+  "source_binding": "local fixed reference bytes",
+  "source": {
+    "saga/agent.py": {
+      "archived_reference_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "6c06245e21a33d4f54a7da625a76c7b87aa02cac",
+      "line_endings_only_difference": true,
+      "original_path": "saga/agent.py",
+      "repository": "gsiros/saga",
+      "sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189"
+    },
+    "saga/config.py": {
+      "archived_reference_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "e5d9265cb832153a7ce63f6cc1a53c4c034cdeb9",
+      "line_endings_only_difference": true,
+      "original_path": "saga/config.py",
+      "repository": "gsiros/saga",
+      "sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d"
+    },
+    "saga/common/crypto.py": {
+      "archived_reference_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "fa5e53da802b38449ba1511022f3c194d528ec69",
+      "line_endings_only_difference": true,
+      "original_path": "saga/common/crypto.py",
+      "repository": "gsiros/saga",
+      "sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9"
+    }
+  },
+  "python": "3.14.3 (main, Feb  5 2026, 13:34:54)  [MINGW GCC UCRT 15.2.0 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "actual_jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "java_binary_sha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+  "java_version": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)\n",
+  "process_metadata": "Local paths and hostname normalized on capture.",
+  "input_sha256": {
+    "bootstrap.ps1": "460bf1140573adfd3303825c3a4b0ef96fa4095b77c8cb7490a47b5a172e34ee",
+    "delivery_configs\\concurrent_race.cfg": "b07a1d5dfe64ea7e8a889334679492a745101595438e6ada0802bb77f6cf8f79",
+    "delivery_configs\\mixed_structure.cfg": "b6bbd0a1343406d07ae6edf90bc75074b53257870e6a14ec4295a1e35a73b683",
+    "delivery_configs\\normal_single.cfg": "022c870082c5e4f05ecd4addd6035954d6bd7d1e936b7d5a6eb28b34a0e7a468",
+    "delivery_configs\\request_abort.cfg": "9be23e7a776fe2b726994a30d80238042fabdb74fbfb908109d71b1f6615ed78",
+    "delivery_configs\\request_abort_after_progress.cfg": "99525a3013cb77e374d4e3c39fdcaca4794e58c3207dbdadbafac43fee034219",
+    "delivery_configs\\request_abort_consumption.cfg": "d0707e7fc43567e3e9329cf0e3e96d5e8bcae5a1fe3883bb7b4038425ca5677e",
+    "delivery_configs\\response_abort.cfg": "5a79c32d6c33f6e938a45dda8bca6823e665cae98ae0b6de518d097d583879f5",
+    "delivery_configs\\response_abort_witness.cfg": "659ba8edc8856080ae29b4e74c97cf373c7d2666363e5c76f8d3f3cebc2e27df",
+    "delivery_configs\\send_error.cfg": "bd5b76eef2b47e93e6d7c56252426491707e491913f32a02558c8b401c695506",
+    "delivery_configs\\send_error_witness.cfg": "e2836983c7c4e04829a53a3631a78a0696bc739f0259c45d02f18322cffee6a1",
+    "DELIVERY_MODEL.md": "9824ab6874976c5fbcd189d8e1dd13f4efd1a8707f50135e4e7dc20454748212",
+    "README.md": "295b6facf854e6d64df3bc060740b7faae52963cef8b5332b892935ca5f5a7e7",
+    "run_delivery_tlc.py": "f28f036837168aa3d38675ea33aaf0845d46c681516d84e2b4f96ce858f5af88",
+    "SagaQuotaDelivery.tla": "1f01a07ae8e67fccad3fddfeafffa68b42ea001ef5e15ea5d8037ce745431e2b"
+  },
+  "native_replay_performed": false,
+  "repair_implemented": false,
+  "scope": "Finite original-code dual-ledger model with explicit bounded connection aborts; candidate quiescent accounting properties distinguished from receiver quota safety."
+}

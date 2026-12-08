@@ -1,0 +1,117 @@
+{
+  "parse": {
+    "command": [
+      "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+      "--quit-on-warning",
+      "--derivcheck-timeout=30",
+      "--parse-only",
+      "proofs/acp_tamarin/evidence/staging-native-20261208/models/dd.spthy",
+      "+RTS",
+      "-N2",
+      "-RTS"
+    ],
+    "elapsed_seconds": 0.129,
+    "exit_code": 0,
+    "timeout": false
+  },
+  "proof": {
+    "command": [
+      "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+      "--quit-on-warning",
+      "--derivcheck-timeout=30",
+      "--prove",
+      "--output=proofs/acp_tamarin/evidence/staging-native-20261208/dd/proof.spthy",
+      "--output-json=proofs/acp_tamarin/evidence/staging-native-20261208/dd/traces.json",
+      "--output-dot=proofs/acp_tamarin/evidence/staging-native-20261208/dd/traces.dot",
+      "proofs/acp_tamarin/evidence/staging-native-20261208/models/dd.spthy",
+      "+RTS",
+      "-N2",
+      "-RTS"
+    ],
+    "elapsed_seconds": 7.631,
+    "exit_code": 0,
+    "timeout": false
+  },
+  "results": {
+    "chat_accept_reachable": {
+      "actual": "falsified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "chat_requires_decryption": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "chat_requires_policy_allow": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "chat_requires_token_issue": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "denied_chat_reachable": {
+      "actual": "falsified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "evaluation_reachable": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "policy_budget_agreement": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "provider_issue_requires_policy_allow": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "provider_matches_observation": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "provider_rejection_reachable": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "provider_release_reachable": {
+      "actual": "falsified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "receiver_evaluation_reachable": {
+      "actual": "falsified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "receiver_matches_observation": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "spec_matches_reference": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    },
+    "token_issue_reachable": {
+      "actual": "falsified",
+      "matches_expected": true,
+      "type": "exists-trace"
+    },
+    "token_issue_requires_policy_allow": {
+      "actual": "verified",
+      "matches_expected": true,
+      "type": "all-traces"
+    }
+  }
+}

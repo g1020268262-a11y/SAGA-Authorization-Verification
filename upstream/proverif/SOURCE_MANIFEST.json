@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "git_blob_sha1": "e6d920a29310184e8ff506a143c112b3a2eb8b77",
+      "path": "upstream/proverif/flake.lock",
+      "same_blob_at_fixed_source": true,
+      "sha256": "6cae8756508d30b5837bff884a0a24b0b0c6cb1e158873d2c9bd28f0f42b1cb4",
+      "upstream_path": "proofs/flake.lock"
+    },
+    {
+      "git_blob_sha1": "c0e40665bb6992158e1fb3f9b76a338940475bb5",
+      "path": "upstream/proverif/flake.nix",
+      "same_blob_at_fixed_source": true,
+      "sha256": "d1c1e3da2838bdcc53e6be5465c1c84114207ebbb1b1b74e8ed70805da6c1674",
+      "upstream_path": "proofs/flake.nix"
+    },
+    {
+      "git_blob_sha1": "4a7a6dc02a87e10d230744b6d6822732d2c0698a",
+      "path": "upstream/proverif/agent_communication.pv",
+      "same_blob_at_fixed_source": true,
+      "sha256": "e2216ad73b861110620bf413237f73ed082a70d742a3ffe392bfca07cc6d30d3",
+      "upstream_path": "proofs/proverif/agent_communication.pv"
+    },
+    {
+      "git_blob_sha1": "c2aa3608c3002774cea6996507839a3cdd51fd0d",
+      "path": "upstream/proverif/registration.pv",
+      "same_blob_at_fixed_source": true,
+      "sha256": "ccdefc05f52638e6ddc0f23eb5ed5ddd089c48f2a77d01efeb7b563defb6afb0",
+      "upstream_path": "proofs/proverif/registration.pv"
+    }
+  ],
+  "repository": "gsiros/saga",
+  "revision": "7372111bea150e32cee390a616849316d2780bfc"
+}

@@ -1,0 +1,417 @@
+{
+  "direct_migrated_files": 63,
+  "direct_migration_breakdown": {
+    "same_bytes": 57,
+    "adapted_for_staging": 6
+  },
+  "reviewed_formal_evidence_files": 251,
+  "total_migrated_or_derived_files": 314,
+  "file_origins": {
+    "proofs/acp_tamarin/contact_policy.template.spthy": {
+      "source_path": "proofs/acp_tamarin/contact_policy.template.spthy",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "5749a2fc93938226bc2ac29bc1a2388251f629949f950dd6c522c8bc173627ea",
+      "migration": "same_bytes"
+    },
+    "proofs/acp_tamarin/cases.json": {
+      "source_path": "proofs/acp_tamarin/cases.json",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "0288abb8203ea6f4bc27479a06d6b66aeb2eecfe493d069b1f9dd2ea63a46a3d",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/acp_tamarin/run_model.py": {
+      "source_path": "proofs/acp_tamarin/run_model.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "d51965332b48dcbb7ffeaba353ef47a66d6f3ee1571b4aa360e7887b47de0e14",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/acp_tamarin/test_models.py": {
+      "source_path": "proofs/acp_tamarin/test_models.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "b4aeed56922514ea5610252f2d4cfb64f992b5f25100c0f9b20ea6571c65ce79",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/acp_tamarin/inspect_native_trace.py": {
+      "source_path": "proofs/acp_tamarin/inspect_native_trace.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "9bbcaa694a91e86cd21ed46562a09f5057db861ba84b04d87f685404eeedb741",
+      "migration": "same_bytes"
+    },
+    "proofs/consumer_validation/fixtures.py": {
+      "source_path": "proofs/consumer_validation/fixtures.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "ccaba853112cdbd55152842cc5b291b31ec8a7822d77624c22496895b09ca1c1",
+      "migration": "same_bytes"
+    },
+    "proofs/consumer_validation/requirements.txt": {
+      "source_path": "proofs/consumer_validation/requirements.txt",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "7d4946ba69ced73b051ca57ed75a357a75eeef0c09444b6fbf7eb1a654bbd692",
+      "migration": "same_bytes"
+    },
+    "proofs/otk_transfer/implementation/saga_otk_source.spthy": {
+      "source_path": "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "9ca6268e7e7f3e1f4c3af3036d09150057ae0f21a0ff417738c13bf8847ff9eb",
+      "migration": "same_bytes"
+    },
+    "proofs/otk_transfer/implementation/verify_model.py": {
+      "source_path": "proofs/otk_transfer/implementation/verify_model.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "efc6c2b7657b52e6341018257d547b35de288168839ebabb1e10adac0744f383",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/SagaQuotaDelivery.tla": {
+      "source_path": "proofs/quota_validation/SagaQuotaDelivery.tla",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "1f01a07ae8e67fccad3fddfeafffa68b42ea001ef5e15ea5d8037ce745431e2b",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/DELIVERY_MODEL.md": {
+      "source_path": "proofs/quota_validation/DELIVERY_MODEL.md",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "363a6716a69e7dec2f04d8e8149f5a49ce0ac2ec4f70b820c46b6a3370334d2e",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/quota_validation/README.md": {
+      "source_path": "proofs/quota_validation/README.md",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "3bbf8be9c6dcca530421415ff9c1bcadffd0efdbd272dd5742c1a0a2b61f2ce6",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/quota_validation/run_delivery_tlc.py": {
+      "source_path": "proofs/quota_validation/run_delivery_tlc.py",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "5a4ab15b1b6e95948043ae1d067c4ed4001b7a7c573c148706a382604286dfc4",
+      "migration": "adapted_for_staging"
+    },
+    "proofs/quota_validation/bootstrap.ps1": {
+      "source_path": "proofs/quota_validation/bootstrap.ps1",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "460bf1140573adfd3303825c3a4b0ef96fa4095b77c8cb7490a47b5a172e34ee",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/concurrent_race.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/concurrent_race.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "b07a1d5dfe64ea7e8a889334679492a745101595438e6ada0802bb77f6cf8f79",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/mixed_structure.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/mixed_structure.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "b6bbd0a1343406d07ae6edf90bc75074b53257870e6a14ec4295a1e35a73b683",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/normal_single.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/normal_single.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "022c870082c5e4f05ecd4addd6035954d6bd7d1e936b7d5a6eb28b34a0e7a468",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/request_abort.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/request_abort.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "9be23e7a776fe2b726994a30d80238042fabdb74fbfb908109d71b1f6615ed78",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/request_abort_after_progress.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/request_abort_after_progress.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "99525a3013cb77e374d4e3c39fdcaca4794e58c3207dbdadbafac43fee034219",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/request_abort_consumption.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/request_abort_consumption.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "d0707e7fc43567e3e9329cf0e3e96d5e8bcae5a1fe3883bb7b4038425ca5677e",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/response_abort.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/response_abort.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "5a79c32d6c33f6e938a45dda8bca6823e665cae98ae0b6de518d097d583879f5",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/response_abort_witness.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/response_abort_witness.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "659ba8edc8856080ae29b4e74c97cf373c7d2666363e5c76f8d3f3cebc2e27df",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/send_error.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/send_error.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "bd5b76eef2b47e93e6d7c56252426491707e491913f32a02558c8b401c695506",
+      "migration": "same_bytes"
+    },
+    "proofs/quota_validation/delivery_configs/send_error_witness.cfg": {
+      "source_path": "proofs/quota_validation/delivery_configs/send_error_witness.cfg",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "e2836983c7c4e04829a53a3631a78a0696bc739f0259c45d02f18322cffee6a1",
+      "migration": "same_bytes"
+    },
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "migration": "same_bytes"
+    },
+    "upstream/proverif/flake.lock": {
+      "source_path": "proofs/flake.lock",
+      "source_sha256": "6cae8756508d30b5837bff884a0a24b0b0c6cb1e158873d2c9bd28f0f42b1cb4",
+      "migration": "same_bytes"
+    },
+    "upstream/proverif/flake.nix": {
+      "source_path": "proofs/flake.nix",
+      "source_sha256": "d1c1e3da2838bdcc53e6be5465c1c84114207ebbb1b1b74e8ed70805da6c1674",
+      "migration": "same_bytes"
+    },
+    "upstream/proverif/agent_communication.pv": {
+      "source_path": "proofs/proverif/agent_communication.pv",
+      "source_sha256": "e2216ad73b861110620bf413237f73ed082a70d742a3ffe392bfca07cc6d30d3",
+      "migration": "same_bytes"
+    },
+    "upstream/proverif/registration.pv": {
+      "source_path": "proofs/proverif/registration.pv",
+      "source_sha256": "ccdefc05f52638e6ddc0f23eb5ed5ddd089c48f2a77d01efeb7b563defb6afb0",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/__init__.py": {
+      "source_path": "agent_backend/__init__.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/base.py": {
+      "source_path": "agent_backend/base.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "d24e1c741a829a80babafe85f321e8dad15220daadcb7e029026c49701c2851c",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/config.py": {
+      "source_path": "agent_backend/config.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "d51b021df8ed2209f70e3049d9b0df283a0f1d0cf308888b89133c568f61d1fc",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/tools/__init__.py": {
+      "source_path": "agent_backend/tools/__init__.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/tools/base.py": {
+      "source_path": "agent_backend/tools/base.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "8363505e2c81ea671a29abaf3b85b8f443b9f26bf49992e8ccfe828c557863b7",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/tools/calendar.py": {
+      "source_path": "agent_backend/tools/calendar.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "7ae290e3e533fe374644644ef38d67f526f374b5f483eec3dbbc53450973ed57",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/tools/documents.py": {
+      "source_path": "agent_backend/tools/documents.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "c3c113c5300c8e4944b71bfb1bc5271b9fc6084390d54f82b9e01965049cf7f5",
+      "migration": "same_bytes"
+    },
+    "reference/agent_backend/tools/email.py": {
+      "source_path": "agent_backend/tools/email.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "135371e1613f67b193b3c3442722a2eeb5d870bce50b85aa3ece0065cf185d0b",
+      "migration": "same_bytes"
+    },
+    "reference/config.yaml": {
+      "source_path": "config.yaml",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "94298d69a291141eec57e8ec58a9bc43e940d57fc9f4be9605034c17c8ed0d91",
+      "migration": "same_bytes"
+    },
+    "reference/requirements.txt": {
+      "source_path": "requirements.txt",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "64e8f1ac0ccc855f168a169fd61f439e56c108c5931b069095020a28061a5da6",
+      "migration": "same_bytes"
+    },
+    "reference/saga/__init__.py": {
+      "source_path": "saga/__init__.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "migration": "same_bytes"
+    },
+    "reference/saga/agent.py": {
+      "source_path": "saga/agent.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A1.py": {
+      "source_path": "saga/attack_models/adversaries/A1.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "845dd4bb5ba7fc0399223e143d2a330d10d0f622cba43a577e474b239924a7ee",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A2.py": {
+      "source_path": "saga/attack_models/adversaries/A2.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "70836987f9417032491952183ad6c3784adefc16371684fba7535560426ba52c",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A3.py": {
+      "source_path": "saga/attack_models/adversaries/A3.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "fbe9fbd8cc7756d63601a12e6adefe4c92ac68637958c7ea5471c2c650610eaa",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A4.py": {
+      "source_path": "saga/attack_models/adversaries/A4.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "b7d5cae5359b46b04b69e9fda3deb4dffc6c5234901833d4923d7423bd3878f9",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A5.py": {
+      "source_path": "saga/attack_models/adversaries/A5.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "1b15dd71fd70c818f803f300f4a872f6bcc895f47ac24cc5d3a5af9f3a285215",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A6.py": {
+      "source_path": "saga/attack_models/adversaries/A6.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "8e99d8bfd8677d3f0d57276cdf3f61c401095359a46acfd2197f58eead2f8220",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/adversaries/A8.py": {
+      "source_path": "saga/attack_models/adversaries/A8.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "9285b7b1fd03633e3063d56403ac98cdc5e42e3ad40173ae0d9fe49177c91ca3",
+      "migration": "same_bytes"
+    },
+    "reference/saga/attack_models/benign/A5.py": {
+      "source_path": "saga/attack_models/benign/A5.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "79a5cb027b7b0d75cc3fa868bafc2d7003abd9dbfae027f21b975f7f1bc30860",
+      "migration": "same_bytes"
+    },
+    "reference/saga/ca/CA.py": {
+      "source_path": "saga/ca/CA.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "92c9b1c4adb45b88abdc1c3140e0d85c1e6dbdd1905db088b808b2692d2bb02f",
+      "migration": "same_bytes"
+    },
+    "reference/saga/common/contact_policy.py": {
+      "source_path": "saga/common/contact_policy.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "c95b91e2d9bfa99d562423c4356e8e2532b202fe33e4d84da4b8059abe8e60b5",
+      "migration": "same_bytes"
+    },
+    "reference/saga/common/crypto.py": {
+      "source_path": "saga/common/crypto.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9",
+      "migration": "same_bytes"
+    },
+    "reference/saga/common/logger.py": {
+      "source_path": "saga/common/logger.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "32eb6333df4228ddc5073281a94640630192853d7a343cacae3fb676ff773d00",
+      "migration": "same_bytes"
+    },
+    "reference/saga/common/overhead.py": {
+      "source_path": "saga/common/overhead.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "c1419896b2808c2b421c7b172f022f457e72d6fccbcd1d3f240f3d1c8a51b339",
+      "migration": "same_bytes"
+    },
+    "reference/saga/config.py": {
+      "source_path": "saga/config.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d",
+      "migration": "same_bytes"
+    },
+    "reference/saga/local_agent.py": {
+      "source_path": "saga/local_agent.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "4c20260c021ffbc241f2ccac0325997ca5caa0fe66cdea595c139625bf1bdb3b",
+      "migration": "same_bytes"
+    },
+    "reference/saga/logger.py": {
+      "source_path": "saga/logger.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "bb8a4791dcfb4f7521ae23f227f34aaf7fcec353d5c74a1e254464c4cac4eab3",
+      "migration": "same_bytes"
+    },
+    "reference/saga/provider/provider.py": {
+      "source_path": "saga/provider/provider.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "e41619f38d7e09d44b8ae3f186af098b8ca153367ef480a331335cf98d5e4c85",
+      "migration": "same_bytes"
+    },
+    "reference/saga/user/__init__.py": {
+      "source_path": "saga/user/__init__.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "0c2e79d6ea75390f3260a401d1ac4542992deec71d7edeef42cb1622f747ad3e",
+      "migration": "same_bytes"
+    },
+    "reference/saga/user/user.py": {
+      "source_path": "saga/user/user.py",
+      "source_commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "source_sha256": "53d6c4b6599dd4c31e3abb2a224682a7bae3be826aec6adac0c955a4269b215d",
+      "migration": "same_bytes"
+    },
+    "proofs/acp_tamarin/observations/policy-matcher-sanity.json": {
+      "source_path": "proofs/evidence/authz-stage1-20260916T123834944479Z/policy-matcher-sanity.json",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "5b2527135c76737bbdef6d4f90f648ecba1089102c3d73f2321be9b08bb4450f",
+      "migration": "same_bytes"
+    },
+    "proofs/acp_tamarin/observations/allow.json": {
+      "source_path": "proofs/decision_bridge/observations/20260922T064049858703Z/allow.json",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "f7c4237de82d17bfa76a9a44c95bd2f973140c2d996a3731f17d4a25c03814b8",
+      "migration": "same_bytes"
+    },
+    "proofs/acp_tamarin/observations/deny.json": {
+      "source_path": "proofs/decision_bridge/observations/20260922T064049858703Z/deny.json",
+      "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+      "source_sha256": "c63c55027569112cbb81ec3eaf3f28a3b5c09d5221908a50c2f1848175e64807",
+      "migration": "same_bytes"
+    }
+  },
+  "formal_evidence_derivations": [
+    {
+      "archive": "proofs/acp_tamarin/evidence/20261124T111257499246Z",
+      "original_files": 61,
+      "path_redactions": 17,
+      "reviewed_archive": "proofs/acp_tamarin/evidence/20261124T111257499246Z-reviewed",
+      "reviewed_files": 60
+    },
+    {
+      "archive": "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal",
+      "original_files": 121,
+      "path_redactions": 1,
+      "reviewed_archive": "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal-reviewed",
+      "reviewed_files": 110
+    },
+    {
+      "archive": "proofs/quota_validation/evidence/delivery-20261024T150331844425Z",
+      "original_files": 123,
+      "path_redactions": 25,
+      "reviewed_archive": "proofs/quota_validation/evidence/delivery-20261024T150331844425Z-reviewed",
+      "reviewed_files": 81
+    }
+  ],
+  "excluded": [
+    "paper source and PDFs",
+    "obsolete ProVerif authorization files and Verifpal",
+    "earlier ACP/consumer attempts and legacy Decision Bridge implementation",
+    "legacy E1/E2 OTK models, implementation and regression scripts",
+    "implementation vulnerability replay scripts and raw tracks",
+    "raw MongoDB logs and runtime stores",
+    "unrelated analysis output, local runtime binaries and credentials"
+  ]
+}

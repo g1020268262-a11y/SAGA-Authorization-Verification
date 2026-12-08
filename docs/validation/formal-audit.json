@@ -1,0 +1,221 @@
+{
+  "ACP": {
+    "queries": 64,
+    "cases": [
+      {
+        "case": "aa",
+        "queries": 16,
+        "verified": 14,
+        "falsified": 2,
+        "graphs": 5
+      },
+      {
+        "case": "da",
+        "queries": 16,
+        "verified": 11,
+        "falsified": 5,
+        "graphs": 10
+      },
+      {
+        "case": "dd",
+        "queries": 16,
+        "verified": 11,
+        "falsified": 5,
+        "graphs": 2
+      },
+      {
+        "case": "reverse",
+        "queries": 16,
+        "verified": 11,
+        "falsified": 5,
+        "graphs": 2
+      }
+    ],
+    "generated_model_sha256": {
+      "aa": "80f13606e796570f3f4c124287c9a4a6f3c804dc9418f28835e7114e37710f79",
+      "da": "736b08e74d601c31ffe630c3d6ffb23c13d2f493f35bf58da51e7d4279b46b77",
+      "dd": "a3e7c2e74bdac1d54da1dce382052cc81535fcefba9306d22dc54b76bfc769bc",
+      "reverse": "8f7eb9c9428d361d0ccfc4727aff248039c82923335588c383d5356ea08d6d26"
+    }
+  },
+  "OTK": {
+    "queries": 121,
+    "cases": [
+      {
+        "case": "scenario_A_budget1",
+        "queries": 13,
+        "verified": 11,
+        "falsified": 2,
+        "graphs": 5
+      },
+      {
+        "case": "scenario_B_budget0",
+        "queries": 16,
+        "verified": 12,
+        "falsified": 4,
+        "graphs": 4
+      },
+      {
+        "case": "control_no_forward",
+        "queries": 16,
+        "verified": 13,
+        "falsified": 3,
+        "graphs": 1
+      },
+      {
+        "case": "control_receiver_denies",
+        "queries": 16,
+        "verified": 13,
+        "falsified": 3,
+        "graphs": 1
+      },
+      {
+        "case": "control_ACT_quota0",
+        "queries": 18,
+        "verified": 14,
+        "falsified": 4,
+        "graphs": 1
+      },
+      {
+        "case": "control_no_forward_budget1",
+        "queries": 13,
+        "verified": 12,
+        "falsified": 1,
+        "graphs": 2
+      },
+      {
+        "case": "control_both_deny_budget1",
+        "queries": 13,
+        "verified": 11,
+        "falsified": 2,
+        "graphs": 1
+      },
+      {
+        "case": "control_both_deny_budget0",
+        "queries": 16,
+        "verified": 13,
+        "falsified": 3,
+        "graphs": 1
+      }
+    ],
+    "model_sha256": "9ca6268e7e7f3e1f4c3af3036d09150057ae0f21a0ff417738c13bf8847ff9eb"
+  },
+  "ACT_TLC": {
+    "cases": [
+      {
+        "case": "normal_single",
+        "result": "no_violation_found",
+        "violations": [],
+        "states": {
+          "generated": 43,
+          "distinct": 32,
+          "queued": 0
+        }
+      },
+      {
+        "case": "concurrent_race",
+        "result": "violated",
+        "violations": [
+          "ReceiverQuotaSafety"
+        ],
+        "states": {
+          "generated": 415,
+          "distinct": 209,
+          "queued": 38
+        }
+      },
+      {
+        "case": "request_abort",
+        "result": "violated",
+        "violations": [
+          "QuiescentAgreement"
+        ],
+        "states": {
+          "generated": 21,
+          "distinct": 17,
+          "queued": 3
+        }
+      },
+      {
+        "case": "request_abort_after_progress",
+        "result": "violated",
+        "violations": [
+          "QuiescentAgreementAfterProgress"
+        ],
+        "states": {
+          "generated": 50,
+          "distinct": 37,
+          "queued": 3
+        }
+      },
+      {
+        "case": "request_abort_consumption",
+        "result": "violated",
+        "violations": [
+          "NoUnadmittedConsumption"
+        ],
+        "states": {
+          "generated": 21,
+          "distinct": 17,
+          "queued": 3
+        }
+      },
+      {
+        "case": "response_abort",
+        "result": "no_violation_found",
+        "violations": [],
+        "states": {
+          "generated": 91,
+          "distinct": 56,
+          "queued": 0
+        }
+      },
+      {
+        "case": "send_error",
+        "result": "no_violation_found",
+        "violations": [],
+        "states": {
+          "generated": 49,
+          "distinct": 36,
+          "queued": 0
+        }
+      },
+      {
+        "case": "response_abort_witness",
+        "result": "witness_reached",
+        "violations": [
+          "NoResponseAbort"
+        ],
+        "states": {
+          "generated": 16,
+          "distinct": 13,
+          "queued": 2
+        }
+      },
+      {
+        "case": "send_error_witness",
+        "result": "witness_reached",
+        "violations": [
+          "NoSendError"
+        ],
+        "states": {
+          "generated": 5,
+          "distinct": 5,
+          "queued": 1
+        }
+      },
+      {
+        "case": "mixed_structure",
+        "result": "no_violation_found",
+        "violations": [],
+        "states": {
+          "generated": 8972,
+          "distinct": 3290,
+          "queued": 0
+        }
+      }
+    ]
+  },
+  "fixed_reference_files_verified": 31,
+  "upstream_proverif_files_verified": 4
+}

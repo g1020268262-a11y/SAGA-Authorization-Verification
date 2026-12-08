@@ -1,0 +1,145 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 3146016977028356524 with 1 worker on 24 cores with 455MB heap and 64MB offheap memory [pid: 7072] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.12.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\inputs\SagaQuotaDelivery.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Integers.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\FiniteSets.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Naturals.tla
+Parsing file <LOCAL_PATH>/AppData\Local\Temp\Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module SagaQuotaDelivery
+Starting... (2026-12-08 21:30:12)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-08 21:30:12.
+Error: Invariant QuiescentAgreement is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Entry")
+/\ link = (c1 :> [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"])
+/\ faultCount = 0
+/\ senderRemaining = 50
+/\ apc = (c1 :> "Entry")
+
+State 2: <AEnter line 74, col 5 to line 78, col 81 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Ready")
+/\ link = (c1 :> [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"])
+/\ faultCount = 0
+/\ senderRemaining = 50
+/\ apc = (c1 :> "Read")
+
+State 3: <BCheck line 91, col 5 to line 94, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 0,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Checked")
+/\ link = (c1 :> [open |-> TRUE, request |-> FALSE, response |-> FALSE, fault |-> "None"])
+/\ faultCount = 0
+/\ senderRemaining = 50
+/\ apc = (c1 :> "Read")
+
+State 4: <BSendReturn line 107, col 5 to line 112, col 72 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 0,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Debit")
+/\ link = (c1 :> [open |-> TRUE, request |-> TRUE, response |-> FALSE, fault |-> "None"])
+/\ faultCount = 0
+/\ senderRemaining = 50
+/\ apc = (c1 :> "Read")
+
+State 5: <BDebit line 117, col 5 to line 121, col 61 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 1,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Waiting")
+/\ link = (c1 :> [open |-> TRUE, request |-> TRUE, response |-> FALSE, fault |-> "None"])
+/\ faultCount = 0
+/\ senderRemaining = 49
+/\ apc = (c1 :> "Read")
+
+State 6: <AbortRequest line 214, col 5 to line 219, col 73 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 1,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Waiting")
+/\ link = ( c1 :>
+      [ open |-> FALSE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "RequestAbort" ] )
+/\ faultCount = 1
+/\ senderRemaining = 49
+/\ apc = (c1 :> "Read")
+
+State 7: <AReadError line 178, col 5 to line 180, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 1,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Waiting")
+/\ link = ( c1 :>
+      [ open |-> FALSE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "RequestAbort" ] )
+/\ faultCount = 1
+/\ senderRemaining = 49
+/\ apc = (c1 :> "Stopped")
+
+State 8: <BReceiveError line 192, col 5 to line 194, col 86 of module SagaQuotaDelivery>
+/\ receiverRemaining = 50
+/\ counts = ( c1 :>
+      [ writes |-> 1,
+        senderDebits |-> 1,
+        admits |-> 0,
+        calls |-> 0,
+        replies |-> 0 ] )
+/\ bpc = (c1 :> "Failed")
+/\ link = ( c1 :>
+      [ open |-> FALSE,
+        request |-> FALSE,
+        response |-> FALSE,
+        fault |-> "RequestAbort" ] )
+/\ faultCount = 1
+/\ senderRemaining = 49
+/\ apc = (c1 :> "Stopped")
+
+21 states generated, 17 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-08 21:30:12)

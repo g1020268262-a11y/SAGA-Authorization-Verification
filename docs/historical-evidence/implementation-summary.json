@@ -1,0 +1,228 @@
+{
+  "act_concurrency": [
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 1,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 51
+    },
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 1,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 51
+    },
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 1,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 51
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 3,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 53
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 3,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 53
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 3,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 53
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 7,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 57
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 7,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 57
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "parallel",
+      "observed_backend_excess_over_initial_quota": 7,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 57
+    },
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 2,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 4,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 1,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 2,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    },
+    {
+      "N": 8,
+      "final_remaining_quota": 0,
+      "initial_quota": 50,
+      "mode": "serial",
+      "observed_backend_excess_over_initial_quota": 0,
+      "repeat": 3,
+      "schedule_and_evidence_complete": true,
+      "total_backend_calls": 50
+    }
+  ],
+  "consumer": [
+    {
+      "case_id": "aa",
+      "execution_status": "completed",
+      "expectations_met": true,
+      "pair": "A/A"
+    },
+    {
+      "case_id": "dd",
+      "execution_status": "completed",
+      "expectations_met": true,
+      "pair": "D/D"
+    },
+    {
+      "case_id": "da",
+      "execution_status": "completed",
+      "expectations_met": true,
+      "pair": "D/A"
+    }
+  ],
+  "otk": [
+    {
+      "case_id": "scenario_A_budget1",
+      "execution_status": "completed",
+      "observed_C_application_success_count": 2
+    },
+    {
+      "case_id": "scenario_B_budget0",
+      "execution_status": "completed",
+      "observed_C_application_success_count": 1
+    },
+    {
+      "case_id": "control_receiver_denies",
+      "execution_status": "completed",
+      "observed_C_application_success_count": 0
+    }
+  ],
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_file_sha256": {
+    "act_concurrency": "cb20298c0c3c3b8cc9baba2fd571365f69a800cb193c88918bfbe422c5195115",
+    "consumer": "1eaf889371615e56123ff30af96ea3af5768ebbbbe56893e09460f3880bc5e68",
+    "otk": "52fa5ead5f02fed0f68bbc90bf02beec862beef538d7d582dcc09b764a7afe7f"
+  },
+  "status": "historical aggregate observations, not rerun in staging"
+}

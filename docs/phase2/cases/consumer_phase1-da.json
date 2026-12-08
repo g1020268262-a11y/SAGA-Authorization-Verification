@@ -1,0 +1,19 @@
+{
+  "archive": "consumer_phase1",
+  "case": "da",
+  "event_records_read": 8,
+  "historical_checks": {
+    "case_matches_manifest": true
+  },
+  "historical_observation": {
+    "case_id": "da",
+    "execution_status": "completed",
+    "expectations_met": true,
+    "pair": "D/A"
+  },
+  "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
+  "source_events_sha256": "8b521e5f3aae52cb9d38dca0637ca24d30944bf2357d2f89b752afe1a61a773f",
+  "source_result_path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/result.json",
+  "source_result_sha256": "ee278226f29e25831cd4200e9a2428e3f85d1517961a0afa0018cab7d2f676b0",
+  "status": "historical evidence checked without executing the reference implementation"
+}

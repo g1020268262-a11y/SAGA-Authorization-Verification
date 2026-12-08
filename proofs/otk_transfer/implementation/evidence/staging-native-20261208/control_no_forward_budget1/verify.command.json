@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "-DNO_FORWARD",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--prove",
+    "--output=proofs/otk_transfer/implementation/evidence/staging-native-20261208/control_no_forward_budget1/proof.spthy",
+    "--output-json=proofs/otk_transfer/implementation/evidence/staging-native-20261208/control_no_forward_budget1/traces.json",
+    "--output-dot=proofs/otk_transfer/implementation/evidence/staging-native-20261208/control_no_forward_budget1/traces.dot",
+    "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 27.554
+}

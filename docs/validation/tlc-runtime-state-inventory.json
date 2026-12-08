@@ -1,0 +1,165 @@
+{
+  "location": "separate local runtime archive",
+  "files": [
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/concurrent_race/states/26-12-08-21-30-10/SagaQuotaDelivery-0.st",
+      "sha256": "c1a475f984ef6e3936f944486e193b804577007de27b41eca0711aa75d8f2db3"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/concurrent_race/states/26-12-08-21-30-10/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/concurrent_race/states/26-12-08-21-30-10/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/concurrent_race/states/26-12-08-21-30-10/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/mixed_structure/states/26-12-08-21-30-23/SagaQuotaDelivery-0.st",
+      "sha256": "8fa971e149a7b619731f79ef93381a1f0f27e532d60c250b09198de9fab0e5e4"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/mixed_structure/states/26-12-08-21-30-23/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/mixed_structure/states/26-12-08-21-30-23/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/mixed_structure/states/26-12-08-21-30-23/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/normal_single/states/26-12-08-21-30-08/SagaQuotaDelivery-0.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/normal_single/states/26-12-08-21-30-08/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/normal_single/states/26-12-08-21-30-08/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/normal_single/states/26-12-08-21-30-08/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort/states/26-12-08-21-30-11/SagaQuotaDelivery-0.st",
+      "sha256": "7393098230738aa7b2b4859010ed4a53cf8c695b66db10a72681d338c9bb3b3b"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort/states/26-12-08-21-30-11/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort/states/26-12-08-21-30-11/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort/states/26-12-08-21-30-11/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_after_progress/states/26-12-08-21-30-13/SagaQuotaDelivery-0.st",
+      "sha256": "7d9c944892ea839f2886f43013cc656de656dc02c430382f37f5fd62ab255dde"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_after_progress/states/26-12-08-21-30-13/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_after_progress/states/26-12-08-21-30-13/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_after_progress/states/26-12-08-21-30-13/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_consumption/states/26-12-08-21-30-14/SagaQuotaDelivery-0.st",
+      "sha256": "7393098230738aa7b2b4859010ed4a53cf8c695b66db10a72681d338c9bb3b3b"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_consumption/states/26-12-08-21-30-14/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_consumption/states/26-12-08-21-30-14/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/request_abort_consumption/states/26-12-08-21-30-14/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort/states/26-12-08-21-30-16/SagaQuotaDelivery-0.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort/states/26-12-08-21-30-16/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort/states/26-12-08-21-30-16/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort/states/26-12-08-21-30-16/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort_witness/states/26-12-08-21-30-19/SagaQuotaDelivery-0.st",
+      "sha256": "884e983ad979108e1b9b135c6d51ed4f5bc2b497247a244e9a24729a30343d67"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort_witness/states/26-12-08-21-30-19/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort_witness/states/26-12-08-21-30-19/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/response_abort_witness/states/26-12-08-21-30-19/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error/states/26-12-08-21-30-18/SagaQuotaDelivery-0.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error/states/26-12-08-21-30-18/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error/states/26-12-08-21-30-18/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error/states/26-12-08-21-30-18/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error_witness/states/26-12-08-21-30-21/SagaQuotaDelivery-0.st",
+      "sha256": "19d2fcf1871ba0f3ec7611b57ee61b296adbbfdfca4d779c8ca2e1c8ee3692d3"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error_witness/states/26-12-08-21-30-21/SagaQuotaDelivery.st",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error_witness/states/26-12-08-21-30-21/SagaQuotaDelivery_0.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed/send_error_witness/states/26-12-08-21-30-21/SagaQuotaDelivery_1.fp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

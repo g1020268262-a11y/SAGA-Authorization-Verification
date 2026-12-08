@@ -1,0 +1,3 @@
+# Original SAGA ProVerif baseline
+
+The four files listed in [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) come from upstream SAGA revision `7372111bea150e32cee390a616849316d2780bfc`. Their mode-independent contents were checked against the upstream Git blobs before migration. The original Nix flake metadata is retained unchanged. The research artifact uses separate Tamarin and TLA+ models for its ACP, OTK and ACT claims.

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "<JAVA_EXECUTABLE>",
+    "-XX:+UseParallelGC",
+    "-Xmx512m",
+    "-Dfile.encoding=UTF-8",
+    "-cp",
+    "<TLC_JAR>",
+    "tla2sany.SANY",
+    "SagaQuotaDelivery.tla"
+  ],
+  "cwd": "proofs/quota_validation/evidence/staging-native-20261208-privacy-reviewed\\inputs",
+  "returncode": 0,
+  "seconds": 0.696267,
+  "timed_out": false
+}

@@ -1,0 +1,289 @@
+{
+  "acp_matcher_historical_git_blobs": {
+    "b5d0a6365d40fdeff240e54cce5ef7572f01808a": "1a472ea3fc4a4c7cd41b62dda33c13513150c00b",
+    "cf15d0ae79d2a2a47d74fa66e75ccfc98bcda9c6": "1a472ea3fc4a4c7cd41b62dda33c13513150c00b"
+  },
+  "commit": "7372111bea150e32cee390a616849316d2780bfc",
+  "files": {
+    "agent_backend/__init__.py": {
+      "archived_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "line_endings_only_difference": false,
+      "original_path": "agent_backend/__init__.py",
+      "repository": "gsiros/saga",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "agent_backend/base.py": {
+      "archived_reference_sha256": "60b88d145fb09d1857ee08bba9d31b3d4a67f264b19ed1eb8c7827e5bbb8aeb2",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "3f90b6042d5e7939e3813ed5bfb3474bd1fbc4c4",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/base.py",
+      "repository": "gsiros/saga",
+      "sha256": "d24e1c741a829a80babafe85f321e8dad15220daadcb7e029026c49701c2851c"
+    },
+    "agent_backend/config.py": {
+      "archived_reference_sha256": "f29c62f1533bf18f74f7c442f462766351d95aaee4699c305d1e7437b9534a12",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "7497158fa3d255139d337fb3796ef8fc2ec23da2",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/config.py",
+      "repository": "gsiros/saga",
+      "sha256": "d51b021df8ed2209f70e3049d9b0df283a0f1d0cf308888b89133c568f61d1fc"
+    },
+    "agent_backend/tools/__init__.py": {
+      "archived_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "line_endings_only_difference": false,
+      "original_path": "agent_backend/tools/__init__.py",
+      "repository": "gsiros/saga",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "agent_backend/tools/base.py": {
+      "archived_reference_sha256": "bd825b830c7524c3577ad461da292500baa0174a48726737790e95653f694a84",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "ffb4d3b00c964745a966d2529323db0c7ee7d8bb",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/tools/base.py",
+      "repository": "gsiros/saga",
+      "sha256": "8363505e2c81ea671a29abaf3b85b8f443b9f26bf49992e8ccfe828c557863b7"
+    },
+    "agent_backend/tools/calendar.py": {
+      "archived_reference_sha256": "cde8814d31ed263efd669a988263a0378543463c84124b4e0bf23e2762d90a08",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "91d8ef7393377b7a1ce76a32010582a22203a718",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/tools/calendar.py",
+      "repository": "gsiros/saga",
+      "sha256": "7ae290e3e533fe374644644ef38d67f526f374b5f483eec3dbbc53450973ed57"
+    },
+    "agent_backend/tools/documents.py": {
+      "archived_reference_sha256": "9255924d0b624904929b885afe2cd9d3e44505ad8668de2765e37cd59aad6389",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "b4bc62f62ec7e62b37dea9e0a86f598c57ad2b6d",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/tools/documents.py",
+      "repository": "gsiros/saga",
+      "sha256": "c3c113c5300c8e4944b71bfb1bc5271b9fc6084390d54f82b9e01965049cf7f5"
+    },
+    "agent_backend/tools/email.py": {
+      "archived_reference_sha256": "f93bd08e0ff7ddd7d1ae988255cadb74854d6ed154afb8c457ea0dc267977cd5",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "64b5e6ba8bfefaf0d63256803885cfa2d4755f30",
+      "line_endings_only_difference": true,
+      "original_path": "agent_backend/tools/email.py",
+      "repository": "gsiros/saga",
+      "sha256": "135371e1613f67b193b3c3442722a2eeb5d870bce50b85aa3ece0065cf185d0b"
+    },
+    "config.yaml": {
+      "archived_reference_sha256": "61d237caa2db2d783ac7d4d4e92a63a8a3c5efa28df30a22dbbe1e7addb68ecd",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "502ed9bbf013bb4be8d9a1d9beab8bc4284f6c6f",
+      "line_endings_only_difference": true,
+      "original_path": "config.yaml",
+      "repository": "gsiros/saga",
+      "sha256": "94298d69a291141eec57e8ec58a9bc43e940d57fc9f4be9605034c17c8ed0d91"
+    },
+    "requirements.txt": {
+      "archived_reference_sha256": "7a0a1faf670195422b18f8922d093084182774fbb6e24ccdd22aaa0a1d618597",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "ae797ea5c1824f53b2e53e9d0ef81dbb62205b47",
+      "line_endings_only_difference": true,
+      "original_path": "requirements.txt",
+      "repository": "gsiros/saga",
+      "sha256": "64e8f1ac0ccc855f168a169fd61f439e56c108c5931b069095020a28061a5da6"
+    },
+    "saga/__init__.py": {
+      "archived_reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "line_endings_only_difference": false,
+      "original_path": "saga/__init__.py",
+      "repository": "gsiros/saga",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "saga/agent.py": {
+      "archived_reference_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "6c06245e21a33d4f54a7da625a76c7b87aa02cac",
+      "line_endings_only_difference": true,
+      "original_path": "saga/agent.py",
+      "repository": "gsiros/saga",
+      "sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189"
+    },
+    "saga/attack_models/adversaries/A1.py": {
+      "archived_reference_sha256": "40b1820714af7eeafbe734d30a8998d4cc3dec425f774e246023b6143cf5462e",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "4602b352afebed298b6bc5d91f8d8e979ca280a0",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A1.py",
+      "repository": "gsiros/saga",
+      "sha256": "845dd4bb5ba7fc0399223e143d2a330d10d0f622cba43a577e474b239924a7ee"
+    },
+    "saga/attack_models/adversaries/A2.py": {
+      "archived_reference_sha256": "bbbb2e6b9c86abb2e61e9ec5ace1c4f2a4d18852329999dcadb880e2dbb73795",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "95f58b6bd0f87e4dbe52590d3edd58a10830d6eb",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A2.py",
+      "repository": "gsiros/saga",
+      "sha256": "70836987f9417032491952183ad6c3784adefc16371684fba7535560426ba52c"
+    },
+    "saga/attack_models/adversaries/A3.py": {
+      "archived_reference_sha256": "722b8aa0caa302537fe21ab688780d547949e1c01b46d69658cfc7766c7488cd",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "b030c9edae9a0900ae7dfa90028943fc5a47efc9",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A3.py",
+      "repository": "gsiros/saga",
+      "sha256": "fbe9fbd8cc7756d63601a12e6adefe4c92ac68637958c7ea5471c2c650610eaa"
+    },
+    "saga/attack_models/adversaries/A4.py": {
+      "archived_reference_sha256": "9d08ad522e9306a7edca0de9df880b3c6a2f49b2d3a23f78181984fc2382da6b",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "82285bf4f8c530319cd5def35ee653dce341d85b",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A4.py",
+      "repository": "gsiros/saga",
+      "sha256": "b7d5cae5359b46b04b69e9fda3deb4dffc6c5234901833d4923d7423bd3878f9"
+    },
+    "saga/attack_models/adversaries/A5.py": {
+      "archived_reference_sha256": "73de564c507f09686f5dfa976edd82f409e3dfdb154825031c9f2a6be55f7b78",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "207d39f135d4459437117b007f34641541e4266a",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A5.py",
+      "repository": "gsiros/saga",
+      "sha256": "1b15dd71fd70c818f803f300f4a872f6bcc895f47ac24cc5d3a5af9f3a285215"
+    },
+    "saga/attack_models/adversaries/A6.py": {
+      "archived_reference_sha256": "5533f318a56bee3fc0a42f509fff34a6134deb02cc25ab4b6b8faf79ba62cde7",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "bc6e1e8d2492486e67a8a3cfb67172af1f05f199",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A6.py",
+      "repository": "gsiros/saga",
+      "sha256": "8e99d8bfd8677d3f0d57276cdf3f61c401095359a46acfd2197f58eead2f8220"
+    },
+    "saga/attack_models/adversaries/A8.py": {
+      "archived_reference_sha256": "c1f601ba91007348afaadde5bab3c17d4cb7fd58fcffd1d4e6d9e9e7f82b753a",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "f23a17f325c4e1715ef84b817d448b4fce86edb3",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/adversaries/A8.py",
+      "repository": "gsiros/saga",
+      "sha256": "9285b7b1fd03633e3063d56403ac98cdc5e42e3ad40173ae0d9fe49177c91ca3"
+    },
+    "saga/attack_models/benign/A5.py": {
+      "archived_reference_sha256": "b368b21b8d70e77df8a2831f9beb2e4d6e203476ab38fafb8093073d0ec4407b",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "cb9c65e5366dbf281e4a8b92e8a0dc1ee831e920",
+      "line_endings_only_difference": true,
+      "original_path": "saga/attack_models/benign/A5.py",
+      "repository": "gsiros/saga",
+      "sha256": "79a5cb027b7b0d75cc3fa868bafc2d7003abd9dbfae027f21b975f7f1bc30860"
+    },
+    "saga/ca/CA.py": {
+      "archived_reference_sha256": "c27b9e81b7db1dcbccdb54c52d4de2ce3ab883c82aefa2503dd0b6e714819480",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "441d408ba7df3f8fd0bdc1e2832cd86314024492",
+      "line_endings_only_difference": true,
+      "original_path": "saga/ca/CA.py",
+      "repository": "gsiros/saga",
+      "sha256": "92c9b1c4adb45b88abdc1c3140e0d85c1e6dbdd1905db088b808b2692d2bb02f"
+    },
+    "saga/common/contact_policy.py": {
+      "archived_reference_sha256": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "1a472ea3fc4a4c7cd41b62dda33c13513150c00b",
+      "line_endings_only_difference": true,
+      "original_path": "saga/common/contact_policy.py",
+      "repository": "gsiros/saga",
+      "sha256": "c95b91e2d9bfa99d562423c4356e8e2532b202fe33e4d84da4b8059abe8e60b5"
+    },
+    "saga/common/crypto.py": {
+      "archived_reference_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "fa5e53da802b38449ba1511022f3c194d528ec69",
+      "line_endings_only_difference": true,
+      "original_path": "saga/common/crypto.py",
+      "repository": "gsiros/saga",
+      "sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9"
+    },
+    "saga/common/logger.py": {
+      "archived_reference_sha256": "07f22cf22244d5dfc9afca3d2e549ee01a5be7474a98acc493f0c4ea3e04afc9",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "4e0698a7929032c42237fc87954df93424b01c06",
+      "line_endings_only_difference": true,
+      "original_path": "saga/common/logger.py",
+      "repository": "gsiros/saga",
+      "sha256": "32eb6333df4228ddc5073281a94640630192853d7a343cacae3fb676ff773d00"
+    },
+    "saga/common/overhead.py": {
+      "archived_reference_sha256": "f3e1a37f5a3625a890ca7d3464fb79c2cd3e49b49fec99735ca07682215ae5e3",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "4ca4c1d858a6f542be36036b40b64632ca0fa6ee",
+      "line_endings_only_difference": true,
+      "original_path": "saga/common/overhead.py",
+      "repository": "gsiros/saga",
+      "sha256": "c1419896b2808c2b421c7b172f022f457e72d6fccbcd1d3f240f3d1c8a51b339"
+    },
+    "saga/config.py": {
+      "archived_reference_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "e5d9265cb832153a7ce63f6cc1a53c4c034cdeb9",
+      "line_endings_only_difference": true,
+      "original_path": "saga/config.py",
+      "repository": "gsiros/saga",
+      "sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d"
+    },
+    "saga/local_agent.py": {
+      "archived_reference_sha256": "af0d127f5de32505dca768297418559332fea111fb5828abbf2fe2c4b2421166",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "11571ff55d7095e6ba2044cafe7ad38d0793b603",
+      "line_endings_only_difference": true,
+      "original_path": "saga/local_agent.py",
+      "repository": "gsiros/saga",
+      "sha256": "4c20260c021ffbc241f2ccac0325997ca5caa0fe66cdea595c139625bf1bdb3b"
+    },
+    "saga/logger.py": {
+      "archived_reference_sha256": "f2ce01f910a3331d21028ce63fcb0fa306bd69245b6443ceacfd15313515b625",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "28e6e40ed5165568a946efad20cb0d36054f2fc5",
+      "line_endings_only_difference": true,
+      "original_path": "saga/logger.py",
+      "repository": "gsiros/saga",
+      "sha256": "bb8a4791dcfb4f7521ae23f227f34aaf7fcec353d5c74a1e254464c4cac4eab3"
+    },
+    "saga/provider/provider.py": {
+      "archived_reference_sha256": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "fcb6212b422065b1788e86dfc686b40442bdfe65",
+      "line_endings_only_difference": true,
+      "original_path": "saga/provider/provider.py",
+      "repository": "gsiros/saga",
+      "sha256": "e41619f38d7e09d44b8ae3f186af098b8ca153367ef480a331335cf98d5e4c85"
+    },
+    "saga/user/__init__.py": {
+      "archived_reference_sha256": "6f44a0a2dfaab874cdcf30326cea7f6d691756e6313885ab540c9eadfc6fcfaa",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "c86878da1eeed5b38dee97285c4c4db52942d1d4",
+      "line_endings_only_difference": true,
+      "original_path": "saga/user/__init__.py",
+      "repository": "gsiros/saga",
+      "sha256": "0c2e79d6ea75390f3260a401d1ac4542992deec71d7edeef42cb1622f747ad3e"
+    },
+    "saga/user/user.py": {
+      "archived_reference_sha256": "50d7fcaf000672dc20a1a5e8b6ffa3861164a95a658c96b959e330e7a9eb7daf",
+      "commit": "7372111bea150e32cee390a616849316d2780bfc",
+      "git_blob_sha1": "f42f0eb56644b7f02e6dba9cfe715b9bd4cb7ff7",
+      "line_endings_only_difference": true,
+      "original_path": "saga/user/user.py",
+      "repository": "gsiros/saga",
+      "sha256": "53d6c4b6599dd4c31e3abb2a224682a7bae3be826aec6adac0c955a4269b215d"
+    }
+  },
+  "repository": "gsiros/saga"
+}

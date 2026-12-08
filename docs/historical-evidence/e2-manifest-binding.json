@@ -1,0 +1,6 @@
+{
+  "local_original_mongodb_log_matches_historical_sha256": true,
+  "manifest_original_location": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/manifest.json",
+  "manifest_sha256": "52fa5ead5f02fed0f68bbc90bf02beec862beef538d7d582dcc09b764a7afe7f",
+  "mongodb_log_sha256": "1d0d87d9f5e6bb3d6629ffd41fe426147f50057bc04f11670aeb8ea6b562a98b"
+}
