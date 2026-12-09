@@ -183,39 +183,75 @@
   ],
   "consumer": [
     {
+      "act_decoding_recorded": true,
       "case_id": "aa",
       "execution_status": "completed",
       "expectations_met": true,
-      "pair": "A/A"
+      "observed_provider_access_http_status": 200,
+      "pair": "A/A",
+      "source_result": {
+        "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/aa/result.json",
+        "sha256": "a1f8e03e4eb377c905457338ad0bf4baf8f2427f88dfac9cc38559bc205469a8"
+      }
     },
     {
+      "act_decoding_recorded": false,
       "case_id": "dd",
       "execution_status": "completed",
       "expectations_met": true,
-      "pair": "D/D"
+      "observed_provider_access_http_status": 403,
+      "pair": "D/D",
+      "source_result": {
+        "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/dd/result.json",
+        "sha256": "9f86c813af397953d520cab2688d2e8b00cef21c88945614546a14e3f3344891"
+      }
     },
     {
+      "act_decoding_recorded": true,
       "case_id": "da",
       "execution_status": "completed",
       "expectations_met": true,
-      "pair": "D/A"
+      "observed_provider_access_http_status": 200,
+      "pair": "D/A",
+      "source_result": {
+        "path": "proofs/consumer_validation/evidence/20260926T070021921746Z-d64c8064/cases/da/result.json",
+        "sha256": "ee278226f29e25831cd4200e9a2428e3f85d1517961a0afa0018cab7d2f676b0"
+      }
     }
   ],
   "otk": [
     {
       "case_id": "scenario_A_budget1",
+      "distinct_otks_successfully_used_by_C": 2,
       "execution_status": "completed",
-      "observed_C_application_success_count": 2
+      "observed_C_application_success_count": 2,
+      "provider_issued_otks_to_C": 1,
+      "source_result": {
+        "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_A_budget1/result.json",
+        "sha256": "164c7dccd2b26abb70fe54e2341e40b703dd1896d55476a2741892722e46b7c9"
+      }
     },
     {
       "case_id": "scenario_B_budget0",
+      "distinct_otks_successfully_used_by_C": 1,
       "execution_status": "completed",
-      "observed_C_application_success_count": 1
+      "observed_C_application_success_count": 1,
+      "provider_issued_otks_to_C": 0,
+      "source_result": {
+        "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/scenario_B_budget0/result.json",
+        "sha256": "d39a580ef63c27ccf2e85fd649e972443605e7b19d4f1fb2be744eac8215a953"
+      }
     },
     {
       "case_id": "control_receiver_denies",
+      "distinct_otks_successfully_used_by_C": 0,
       "execution_status": "completed",
-      "observed_C_application_success_count": 0
+      "observed_C_application_success_count": 0,
+      "provider_issued_otks_to_C": 0,
+      "source_result": {
+        "path": "proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/cases/control_receiver_denies/result.json",
+        "sha256": "7def0190ced303041570078c4e53eacaf1c1d45edba09e0c6ccc6cbec6840aa0"
+      }
     }
   ],
   "source_commit": "d9600cb7fe62d56b59d0d207e975cb5c9f867371",
